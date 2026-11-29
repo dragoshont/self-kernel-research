@@ -1,0 +1,175 @@
+# Self-kernel experiment: analyst handoff
+
+**Date:** 2026-11-29, refreshed 2026-11-30  
+**Decision:** Accept the bounded prototype result. Keep direct-LAN transport open as a separate, unpassed experiment.  
+**Scope:** Original charter [§8: mandatory-review scenario][charter-8], [§9: conformance][charter-9], and [§12: implementation assignment][charter-12].
+
+## Executive summary
+
+The TypeScript/Node prototype enforced the mandatory review gate on the recorded Darwin, native Linux, and Linux-container profiles. Across two physical machines, the Mac worker reached a protected milestone and stayed blocked when the native Linux reviewer stopped with no result. The worker timed out without advancing. After both processes restarted, it resumed the original task, snapshot and attempt, accepted the assigned reviewer's signed result, and advanced exactly once. This run used mutual TLS over SSH-forwarded loopback.
+
+The native Pi experiment also passed for one pinned, non-interactive extension: Pi 1.7.0 and the kernel adapter loaded identical upstream source, returned matching denial reasons, and called their instrumented executors only for the allowed case. In the current 2026-11-30 reference run all 110 tests pass on native Linux and in the container with zero skips; Darwin passes 108 with the two platform-gated Linux process-isolation suites skipped. The GitHub workflow passed on both hosted runners.
+
+The outstanding failure was **direct TCP to the new Linux test listener**. Follow-up diagnostics confirmed that the listener worked locally on Linux and that connection requests from both Mac interfaces reached Linux, but no handshake reply came back. The host runs an inbound default-deny firewall; the observations point to the Linux ingress policy, though no individual drop rule was attributed. The existing SSH workaround remains verified. No firewall, routing, Kubernetes, or Flux changes were made. Direct-LAN ingress repair is explicitly out of scope for this phase; the SSH transport profile stays the supported route.
+
+## 1. Revisions and environment
+
+| Item | Recorded value |
+|---|---|
+| Implementation | [self-kernel at `5de8c72`][implementation]; first public evidence at `a565d87`/`cb10a49` |
+| Research records | [self-kernel-research][research] at `main` |
+| Current evidence source digest | `0e3fd892a5d54bb56f4a5465f0edb1e73b78bc1cdf88819cb5d8c0b3fc26809a` (2026-11-30) |
+| Superseded reference digest | `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29, retained for lineage) |
+| Digest scope | Canonical relative paths and raw bytes of package metadata, lockfile, TypeScript/Vitest configuration, `packages/`, and `scripts/` |
+| Darwin | arm64, Darwin kernel 27.2.0, Node 26.10.0 |
+| Native Linux | Ubuntu 24.04.5, x86-64, Linux 6.8.0-149-generic, Node 22.23.1 |
+| Container | Docker 29.5.2 (Colima, Apple Silicon), arm64, Alpine/Node 26.10.0; the earlier [x86-64 record][container-x64] under Docker 29.1.3 is retained |
+| Native Pi | `@earendil-works/pi-coding-agent` and `@earendil-works/pi-ai` 1.7.0; upstream extension and MIT license pinned, described in [provenance][provenance] |
+
+The current digest matches across the Darwin, native Linux, and container records, and the [paired comparison][comparison] reports no failures. The physical two-machine runs are retained under their own runtime digests as historical evidence; they predate the current source digest and have not been re-run at it.
+
+## 2. What was exercised
+
+| Profile | Test outcome | End-to-end scenario |
+|---|---|---|
+| [Darwin][darwin] | 108 passed, 0 failed, 2 platform-gated Linux suites skipped | Single-host, two logical kernels over loopback mTLS; approval, one advance, and zero tool effects after veto |
+| [Native Linux][linux] | 110 passed, 0 failed, 0 skipped | Same protected trace; additionally, local work advances independently while a remote review with overlapping run and milestone IDs is pending |
+| [Linux container][container] | 110 passed, 0 failed | Same protected trace in Docker/Alpine recorded as the unprivileged image user; separate result from the native Linux run |
+| [Physical Mac–Linux][physical] | Scenario passed through SSH | Native processes on separate machines; pending reviewer stop, worker timeout, restart, approval, and negative cases (earlier revision `e04fda57…`) |
+| [GitHub CI][ci] | Success on hosted macOS and Ubuntu | Build/typecheck, conformance, evidence validation, and loopback demo |
+
+The three local profiles share this protected event order: `milestone.proposed → review.dispatched → review.received → milestone.advanced → tool.denied`. Task identifiers, certificate fingerprints, timings and ports are allowed to differ. The [paired comparison][comparison] verifies source identity, ordered traces, and current Linux-only conformance assertions.
+
+### Physical restart and gate behavior
+
+Recorded 2026-11-29 at runtime digest `e04fda57c8c22ada4a08a68bf4f5a3acdaa40ba2da9674895fa062eb4fbc0d10`, retained as historical; not re-run at the current digest.
+
+- Run `physical-current-restart`, milestone `review`, attempt `1`.
+- Task `task_d78be4b2-ccce-4fd0-acc1-de5ac28af032`; successful signed review `rev_e1ad9c1b-524e-4e7c-8f2e-096605e00286`.
+- Snapshot SHA-256 `2c994682f3179d31daeac57afdecd0c39be1955b18a869dbee3b8f31ac8459ed`.
+- The worker paired a certificate for `reviewer-1`. The ES256 result bound the assigned reviewer, task, run, milestone, snapshot digest, attempt, and required evidence. The worker counted one approval, satisfying the one-review requirement.
+
+| UTC on 2026-11-29 | Recorded observation |
+|---|---|
+| 20:17:57.359 | Reviewer `reviewing` with no result. Worker `blocked`; milestone `awaiting_review`; zero advances and effects. |
+| 20:17:57.966 | Reviewer stopped. The durable task still had the same ID, digest, attempt, state and no result. |
+| 20:18:16.927 | Worker returned `E_TIMEOUT` while still blocked. Zero advances and effects. |
+| 20:18:18.108 | Restarted reviewer reported ready after the resumed worker started listening. |
+| 20:18:18.166 | Original task completed. The worker's durable advance count was one. The tool veto recorded zero `tool.effect` events. |
+
+This establishes recovery from an observed pending stop and worker timeout for one SQLite-backed workflow. It does not establish distributed exactly-once execution or general behavior under simultaneous crashes, clock skew, or network partitions. The worker timeout under a reviewer outage is fail-closed by design; the taxonomy treats it as an expected denial, not a defect.
+
+### Expected denials
+
+| Probe | Observed result | Interpretation |
+|---|---|---|
+| Reviewer stopped before producing a result | `E_TIMEOUT`; milestone remained blocked | Expected fail-closed behavior; no retry should bypass policy |
+| Required `test-trace` evidence missing | Reviewer signed `reject`; milestone recorded `rejected`, with zero advances and effects | Expected policy outcome |
+| Duplicate signed approval | `E_DUPLICATE` | Replay was rejected |
+| Approval signed under an unrelated key | `E_INVALID_RESULT` | The signing key did not match the pairing |
+| Validly signed result for a superseded snapshot/attempt | `E_STALE_APPROVAL` | Editing the snapshot invalidated the old approval |
+| Worker attempted self-approval | `E_DENIED` | The worker could not act as its own reviewer |
+| Unpaired TLS client | Connection rejected; no successful application response | Authenticated pairing remained mandatory |
+| Vetoed tool call | `denied`, no executor effect recorded | Policy ran before execution |
+
+Loopback tests separately cover certificate pin mismatch, peer revocation and role exclusions, wrong identity binding, unassigned reviewers, budget limits, and cancellation. Those results are not presented as fresh physical fault injections.
+
+### Native Pi differential test
+
+The unchanged upstream `permission-gate.ts` from Pi commit `fb0fe823539f6d04850f6e34748c01f01f212e1f` was loaded into the real Pi SDK extension host and into the kernel's headless `tool_call` adapter. The vendored source hash was `e32086ba9dd9b4ba0fd308b65241d9affa0b5ecd3f90ef7ea1b9f2b30cab8cc1`. The [test][pi-test] uses a scripted model provider and instrumented executors. This isolates host/adapter behavior without a live model or a destructive shell command.
+
+- The blocked case produced a Pi tool error and a kernel `denied` outcome, with matching denial text and zero executor calls.
+- The allowed case called each instrumented executor once.
+- Unsupported native hook registration and input rewriting were tested and refused. Interactive UI, tool-result rewriting and general Pi compatibility were outside this profile.
+
+### Timing samples
+
+| Profile | Worker startup | Review latency | Policy decisions: review / Pi | Peak RSS | User / system CPU |
+|---|---:|---:|---:|---:|---:|
+| Darwin | 48.2 ms | 95.1 ms | 1 / 0 ms | 100,784 KiB | 311.8 / 46.1 ms |
+| Native Linux | 204.2 ms | 193.1 ms | 1 / 0 ms | 102,724 KiB | 983.6 / 82.9 ms |
+| Linux container | 40.7 ms | 89.2 ms | 1 / 0 ms | 121,988 KiB | 365.4 / 69.1 ms |
+
+Startup covers worker initialization through extension activation. Review latency is proposal through acceptance of the signed result. Policy timings are per milestone decision at millisecond resolution; a zero means below the measured resolution. CPU and peak RSS cover the demo process, including both logical kernels. Each row is one observation under a different host/runtime profile; these figures do not establish comparative performance, throughput or tail latency.
+
+## 3. Direct-LAN failure and follow-up
+
+The original [direct-LAN probe][direct-lan] timed out. A follow-up separated ordinary LAN reachability from admission on the new inbound service port:
+
+| Diagnostic | Result |
+|---|---|
+| ICMP between the Linux host and both active Mac interfaces | Successful in both directions |
+| Mac direct TCP to the Linux host's already-configured SSH service | Connected, showing that LAN TCP is possible for an admitted service |
+| Authenticated login to the configured SSH destination, with forwarding disabled | Succeeded; the remote host reported Linux x86-64 |
+| Linux self-connection to a temporary listener bound to its LAN address | Returned the expected response |
+| Mac to that same listener, with the system route and with each interface explicitly selected | All three attempts timed out |
+| Linux interface capture filtered to the test connection | Incoming TCP SYNs from both Mac addresses; no SYN-ACK or reset during the sample |
+| Linux firewall status | UFW active, default-deny inbound; no matching per-packet UFW log was available for this sample |
+
+**Interpretation:** The TCP requests reached the Linux network interface. A broken route or non-listening application does not fit those observations. Default-deny host ingress is the leading explanation. The capture did not identify an individual filtering rule or prove that UFW was the only relevant policy layer.
+
+**Remediation decision:** Direct-LAN ingress repair is out of scope for this phase by explicit assignment boundary; the SSH-forwarded transport stays the verified profile. If direct application traffic becomes a required acceptance criterion later, it needs the host owner's authorization for a temporary, source-restricted allowance for the test endpoints: same source digest and pairing checks, confirmed direct TCP in each required direction, then the authenticated review and pending restart re-run without SSH forwards, collecting before/during/after state, confirming one advance after approval and zero effects after veto, and removing the allowances afterwards. Use an isolated test network instead if host policy cannot be changed.
+
+There is no evidence that a code change is needed to resolve this ingress condition. The deliberate worker timeout, denied results and platform-gated suites are not outstanding failures. Increasing the worker timeout or relaxing the gate would invalidate the corresponding safety check.
+
+## 4. Charter coverage and changes after review
+
+| Charter deliverable | Result |
+|---|---|
+| D1 / architecture decision | [ADR][adr] compares extension boundaries, protocol seams, admission control, RPC, and capability-oriented Wasm. |
+| D2 / experimental contract | [Contract][contract] covers manifest and interface versions, capability grants, lifecycle, ordering, failure handling and trust classes. |
+| D3 / kernel and D4 / mandatory review policy | SQLite-backed review obligations and protected transitions tested for fail-closed behavior, restart and idempotency. |
+| D5 / authenticated peer module | mTLS, explicit pairing and signed review verified over loopback and SSH-forwarded physical hosts. Direct LAN remains blocked; the wire API is custom and A2A-inspired, not A2A-conformant. |
+| D6 / Pi adapter | One upstream headless veto path compared natively; broader Pi compatibility remains out of scope. |
+| D7 / conformance and D8 / evidence register | [C09 row map][conformance] and [claim-to-evidence register][claims] tie results to exact revisions and boundaries. |
+| D9 / Wasm evaluation | [Wasmtime/Extism evaluation][wasm] delivered; the prototype refuses an unsupported confinement requirement. |
+| D10 / standards comparison | [Standards comparison][standards] documents overlap and interoperability boundaries for ACP, AHP, A2A and compositional agent frameworks. |
+| D11 / Linux execution | Native Linux and Docker execution verified separately, with timings and protected traces. |
+
+The [adversarial review][review] found and corrected cancellation that could race past authorization, mutable grant objects shared with modules, incomplete assignment/evidence checks, and expiry handling that could close a still-live review. Peer pin verification now runs before HTTP data is sent. The reviewer recomputes the manifest digest and verifies required artifact bytes. Regression tests cover these changes and overlapping work on the Linux reviewer.
+
+The public README was also corrected after a clean checkout exposed a missing build step: `npm ci` installs workspace dependencies, but the CLI needs the compiled packages. The updated `npm ci → npm run build → npm run demo -- --state-dir .demo-run` sequence passed from a clean checkout.
+
+## 5. Acceptance boundaries and open questions
+
+1. **Accept:** Protected, experimental review mechanics for the named scenarios, runtimes and source digest, including the physical restart over SSH (labeled as an earlier revision).
+2. **Decide:** Is direct LAN a required acceptance criterion, or is tunneled physical execution sufficient? Under the current assignment it is out of scope; if it is required, assign a network owner for the narrowly scoped follow-up.
+3. **Keep separate:** A valid reviewer signature proves authority and binding. The procedural `test-trace` fixture does not measure how accurately a live model reviews code.
+4. **Do not generalize:** Trusted native modules and same-user subprocesses retain ordinary OS privileges. No hostile-code sandbox, Wasm confinement, platform-wide compatibility, production availability, or full A2A/ACP/AHP interoperability was demonstrated.
+
+The report contains no private keys, runtime databases, personal paths, SSH destinations, LAN addresses or packet payloads. It is suitable for forwarding with the public records below.
+
+## 6. 2026-11-30 evidence refresh
+
+The reference evidence was re-recorded end to end at source digest `0e3fd892…`, replacing the 2026-11-29 paired run `d70f4da…`:
+
+- **Failure-to-skip eliminated.** The artifact symlink-rejection conformance test had been gated behind a runtime capability probe, which would silently drop the check on a Linux host that forbids symlink creation. It now always runs and fails loudly if its fixture cannot be created. This is the only runtime-source change in the refresh; Darwin and Linux now execute identical code paths (Linux: 110 passed, zero skips).
+- **Record-time hygiene.** JSON test reports embed absolute checkout paths; the recorder now normalizes them to `<checkout>/` while recording, so publication no longer depends on a later redaction pass. Sanitization remains as an independent verification step.
+- **Unprivileged container recording.** `Dockerfile.linux` copies the tree as the image's `node` user, so the container reference record is produced without root; the run was re-recorded under Docker 29.5.2 on arm64, with the prior x86-64 record preserved under its own dated directory.
+- **Truthful labeling.** The physical two-machine runs are explicitly marked as an earlier revision (`e04fda57…`) rather than implying current-digest coverage, and the container row names its actual engine and architecture.
+- **Retracted audit claim.** An internal working note claimed CI was failing and build outputs were tracked; both traces came from misusing `git ls-files` with a non-matching pattern in an ad-hoc check. Continuous integration has been green across the published revisions. The lesson and the retraction are recorded in the [post-publication findings][review].
+
+[review] now also carries the post-publication findings table from this refresh.
+
+[charter-8]: ../RESEARCH.md#8-what-the-mandatory-review-demo-must-actually-prove
+[charter-9]: ../RESEARCH.md#9-portability-and-conformance-tests-suggested-by-the-research
+[charter-12]: ../RESEARCH.md#12-architecture-charter-and-addition-to-the-overnight-assignment
+[implementation]: https://github.com/dragoshont/self-kernel/tree/5de8c72
+[research]: https://github.com/dragoshont/self-kernel-research/tree/main
+[provenance]: provenance.md
+[container-x64]: ../evidence/linux-container/2026-11-29-x86-64/latest.json
+[darwin]: https://github.com/dragoshont/self-kernel/blob/5de8c72/evidence/latest.json
+[linux]: https://github.com/dragoshont/self-kernel/blob/5de8c72/evidence/native-linux/latest.json
+[container]: ../evidence/linux-container/latest.json
+[physical]: ../evidence/physical-mac-linux/2026-11-29-run2/latest.json
+[direct-lan]: ../evidence/physical-mac-linux/2026-11-29-run2/direct-lan.json
+[comparison]: https://github.com/dragoshont/self-kernel/blob/5de8c72/evidence/platform-comparison.json
+[pi-test]: https://github.com/dragoshont/self-kernel/blob/5de8c72/packages/conformance/test/pi-native.test.ts
+[ci]: https://github.com/dragoshont/self-kernel/actions/runs/46317041832
+[adr]: adr-0001-extension-boundary.md
+[contract]: https://github.com/dragoshont/self-kernel/blob/5de8c72/docs/contract.md
+[conformance]: https://github.com/dragoshont/self-kernel/blob/5de8c72/docs/conformance.md
+[claims]: https://github.com/dragoshont/self-kernel/blob/5de8c72/docs/claim-to-evidence.md
+[wasm]: wasm-evaluation.md
+[standards]: comparison-existing-standards.md
+[review]: adversarial-review.md

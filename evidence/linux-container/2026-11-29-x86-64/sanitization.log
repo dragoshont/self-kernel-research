@@ -1,0 +1,7 @@
+{
+  "evidenceDir": "evidence/linux-container",
+  "sanitizedFiles": [
+    "evidence/linux-container/vitest.json",
+    "evidence/linux-container/vitest.log"
+  ]
+}

@@ -3,8 +3,8 @@
   "physicalMachinesClaimed": false,
   "environment": {
     "platform": "linux",
-    "release": "6.8.0-149-generic",
-    "arch": "x64",
+    "release": "6.8.0-117-generic",
+    "arch": "arm64",
     "node": "v26.10.0",
     "experimentalContract": "self.kernel@0.1.0"
   },
@@ -15,12 +15,12 @@
     "roles": [
       "worker"
     ],
-    "fingerprint": "2e9a728c4f16f54f3828f8b58477c8b4aaf7f7ab8baab2e61b1564b191d4c55a",
-    "endpoint": "https://127.0.0.1:34139"
+    "fingerprint": "5212f40c77a3bd0afccb6ecaaba7fa81597303bd08a9ebcd8925ca327b672bff",
+    "endpoint": "https://127.0.0.1:37027"
   },
   "reviewer": {
     "kernelId": "reviewer-1",
-    "endpoint": "https://127.0.0.1:44799"
+    "endpoint": "https://127.0.0.1:34827"
   },
   "proposal": {
     "state": "awaiting_review",
@@ -28,13 +28,13 @@
     "snapshotDigest": "ef594c332092a50e7ab1be4b8134485221e61834b1e2e773e23baf1b7a075310",
     "blocked": true,
     "resumed": false,
-    "taskId": "task_3a540929-2462-4824-bbbd-c935a2d8788c"
+    "taskId": "task_9c94ef52-a240-49d5-8069-40cc1f9a633f"
   },
   "review": {
-    "reviewId": "rev_8ce30b33-d1b5-4ccc-a175-e372fb5320eb",
-    "taskId": "task_3a540929-2462-4824-bbbd-c935a2d8788c",
+    "reviewId": "rev_4019373b-d954-459a-8b1d-cb015872ddf0",
+    "taskId": "task_9c94ef52-a240-49d5-8069-40cc1f9a633f",
     "verdict": "approve",
-    "runId": "run_1795983358597",
+    "runId": "run_1795990602689",
     "milestoneId": "demo",
     "snapshotDigest": "ef594c332092a50e7ab1be4b8134485221e61834b1e2e773e23baf1b7a075310",
     "attempt": 1,
@@ -45,7 +45,7 @@
     },
     "signature": {
       "alg": "ES256",
-      "kid": "dce50e3cc8d6d533cfc50553d08518317049a4df3e766a1e07828f9c3e54bc51"
+      "kid": "895fafcd2defeea6ac69f12f18fb11591641ccf4e47c63f2d8ec791d2c932df1"
     }
   },
   "submission": {
@@ -58,7 +58,7 @@
   "advance": {
     "advanced": true,
     "state": "advanced",
-    "effectId": "advance:run_1795983358597:demo:ef594c332092a50e7ab1be4b8134485221e61834b1e2e773e23baf1b7a075310:1",
+    "effectId": "advance:run_1795990602689:demo:ef594c332092a50e7ab1be4b8134485221e61834b1e2e773e23baf1b7a075310:1",
     "alreadyApplied": false
   },
   "veto": {
@@ -82,21 +82,21 @@
     "tool.denied"
   ],
   "measurements": {
-    "workerStartupMs": 259.90608599999996,
-    "reviewElapsedMs": 210.6298270000001,
+    "workerStartupMs": 40.73086900000001,
+    "reviewElapsedMs": 89.23829300000003,
     "policyDecisions": [
       {
         "extensionId": "org.self.milestone-review",
-        "elapsedMs": 2
+        "elapsedMs": 1
       },
       {
         "extensionId": "org.self.pi-bounded-adapter",
         "elapsedMs": 0
       }
     ],
-    "processPeakRssKiB": 126204,
-    "processCpuUserMs": 966.843,
-    "processCpuSystemMs": 222.648
+    "processPeakRssKiB": 121988,
+    "processCpuUserMs": 365.381,
+    "processCpuSystemMs": 69.072
   },
   "observations": {
     "emitted": 12,
@@ -108,7 +108,7 @@
     "id": "org.self.milestone-review",
     "classification": "authorization"
   },
-  "runDirName": "local-demo-MMFpkE",
+  "runDirName": "local-demo-fLNkmp",
   "evidenceFile": "evidence.json",
   "localOnly": true
 }

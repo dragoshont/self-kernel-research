@@ -2,7 +2,7 @@
 
 What can an agent kernel enforce when extensions fail, reviewers disconnect, or approvals are replayed? This repository holds the original charter, design decisions, and execution records for the [TypeScript reference implementation](https://github.com/dragoshont/self-kernel).
 
-Start with the [platform results](docs/platform-evidence.md), [current physical restart record](evidence/physical-mac-linux/2026-11-29-run2/latest.json), or [adversarial review](docs/adversarial-review.md). Code paths such as `packages/`, `scripts/`, and `Dockerfile.linux` refer to the implementation repository.
+Start with the [platform results](docs/platform-evidence.md), [physical restart record](evidence/physical-mac-linux/2026-11-29-run2/latest.json) (earlier revision, historical), or [adversarial review](docs/adversarial-review.md). Code paths such as `packages/`, `scripts/`, and `Dockerfile.linux` refer to the implementation repository.
 
 ## Contents
 
@@ -13,14 +13,15 @@ Start with the [platform results](docs/platform-evidence.md), [current physical 
 - [`docs/wasm-evaluation.md`](docs/wasm-evaluation.md) — Wasmtime/Component Model versus Extism evidence plan and reasons for deferral.
 - [`docs/provenance.md`](docs/provenance.md) — license, pinned revisions and upstream dependency record.
 - [`docs/platform-evidence.md`](docs/platform-evidence.md) — Darwin, native Linux, Docker, native Pi and physical restart results.
-- [`docs/adversarial-review.md`](docs/adversarial-review.md) — contract findings, fixes and remaining gaps.
+- [`docs/adversarial-review.md`](docs/adversarial-review.md) — contract findings, fixes and remaining gaps, plus post-publication findings from the 2026-11-30 evidence refresh.
+- [`docs/experiment-report.md`](docs/experiment-report.md) — analyst handoff report: decisions, charter coverage, direct-LAN diagnostics and acceptance boundaries.
 - [`evidence/`](evidence/) — sanitized machine-readable evidence, including the physical Mac↔Linux run.
 
 ## Evidence discipline
 
 Every claim is tied to a source digest, command/test, environment and transport profile:
 
-- current source digest: `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8`;
+- current source digest: `0e3fd892a5d54bb56f4a5465f0edb1e73b78bc1cdf88819cb5d8c0b3fc26809a` (2026-11-30), superseding `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29);
 - historical physical digest: `e04fda57c8c22ada4a08a68bf4f5a3acdaa40ba2da9674895fa062eb4fbc0d10`;
 - physical path boundary: native Mac and Linux kernel processes over SSH-forwarded loopback, not direct LAN and not Kubernetes.
 

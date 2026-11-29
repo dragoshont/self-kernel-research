@@ -4,7 +4,7 @@ Evidence is scoped to the runtime source digest printed by `scripts/source-diges
 
 ## Current runtime runs
 
-All current runs used source digest `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8`.
+All current runs used source digest `0e3fd892a5d54bb56f4a5465f0edb1e73b78bc1cdf88819cb5d8c0b3fc26809a` (recorded 2026-11-30). They supersede the 2026-11-29 paired run `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8`, retained for lineage: the artifact symlink-rejection check is no longer platform-gated, so hosts that cannot create symlinks fail the conformance test instead of silently skipping it.
 
 | Attribute | Darwin | Native Linux |
 |---|---|---|
@@ -21,7 +21,7 @@ The generated runtime state and private test keys are removed after recording. P
 
 ## Physical Mac ↔ Linux run
 
-Status: **PASSED at the current source digest**. See the [run summary](../evidence/physical-mac-linux/2026-11-29-run2/latest.json) and [direct-LAN probe](../evidence/physical-mac-linux/2026-11-29-run2/direct-lan.json).
+Status: **PASSED at an earlier revision** (runtime digest `e04fda57c8c22ada4a08a68bf4f5a3acdaa40ba2da9674895fa062eb4fbc0d10`, recorded 2026-11-29). It is retained as historical and has **not** been re-run at the current source digest. See the [run summary](../evidence/physical-mac-linux/2026-11-29-run2/latest.json) and [direct-LAN probe](../evidence/physical-mac-linux/2026-11-29-run2/direct-lan.json).
 
 - Worker: macOS arm64, Node 26.10.0.
 - Reviewer: Ubuntu 24.04.5, native Linux x86-64, Node 22.23.1.
@@ -30,11 +30,11 @@ Status: **PASSED at the current source digest**. See the [run summary](../eviden
 - The reviewer stopped with no result recorded. The Mac worker hit its deadline without advancing. Both sides restarted; the worker resumed the same task, snapshot digest and attempt, and advanced exactly once.
 - Missing evidence, duplicate, forged, self and stale results, and an unpaired TLS client were rejected.
 
-The [earlier physical run](../evidence/physical-mac-linux/2026-11-29-run1/latest.json) is historical at runtime digest `e04fda57c8c22ada4a08a68bf4f5a3acdaa40ba2da9674895fa062eb4fbc0d10`. Neither run proves direct LAN routing or Kubernetes reachability.
+The [earlier physical run](../evidence/physical-mac-linux/2026-11-29-run1/latest.json) has its own historical runtime digest. Neither run proves direct LAN routing or Kubernetes reachability.
 
 ## Linux container path
 
-Status: **PASSED** with Docker 29.1.3, x86-64 and Alpine/Node 26.10.0. Typecheck and all 110 tests passed; the loopback protected trace matched Darwin and native Linux.
+Status: **PASSED** on 2026-11-30 with Docker 29.5.2 (Colima on Apple Silicon), arm64 and Alpine/Node 26.10.0. Typecheck and all 110 tests passed; the loopback protected trace matched Darwin and native Linux. The recorder runs as the image's unprivileged `node` user. The earlier x86-64 run under Docker 29.1.3 at `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` is retained under [`2026-11-29-x86-64/`](../evidence/linux-container/2026-11-29-x86-64/latest.json).
 
 - `Dockerfile.linux` (Node 26.10.0 Alpine, immutable `sha256:0b36e8c136b94cd4fcf02188228e76c31ad5872eef3fec8cbd2eee500cfd9e80` base);
 - `scripts/run-linux.sh` (build, conformance, loopback demo, separate evidence output).
@@ -51,9 +51,9 @@ These are single runs with different hosts and runtimes, not comparative perform
 
 | Profile | Worker startup | Review latency | Policy decisions (review / Pi) | Peak RSS | User / system CPU |
 |---|---:|---:|---:|---:|---:|
-| Darwin | 48.3 ms | 96.0 ms | 1 / 0 ms | 110,432 KiB | 348.7 / 57.2 ms |
-| Native Linux | 214.4 ms | 196.0 ms | 2 / 0 ms | 119,360 KiB | 1025.9 / 81.0 ms |
-| Linux container | 259.9 ms | 210.6 ms | 2 / 0 ms | 126,204 KiB | 966.8 / 222.6 ms |
+| Darwin | 48.2 ms | 95.1 ms | 1 / 0 ms | 100,784 KiB | 311.8 / 46.1 ms |
+| Native Linux | 204.2 ms | 193.1 ms | 1 / 0 ms | 102,724 KiB | 983.6 / 82.9 ms |
+| Linux container | 40.7 ms | 89.2 ms | 1 / 0 ms | 121,988 KiB | 365.4 / 69.1 ms |
 
 ## Evidence invariant
 

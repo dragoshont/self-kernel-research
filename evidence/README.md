@@ -1,6 +1,6 @@
 # Executed evidence
 
-This directory contains the [paired Darwin and native Linux records](platform-comparison.json), the [Linux container run](linux-container/latest.json), and the [current physical Mac–Linux restart](physical-mac-linux/2026-11-29-run2/latest.json). The physical run used SSH-forwarded loopback; its [direct-LAN probe](physical-mac-linux/2026-11-29-run2/direct-lan.json) timed out. The [earlier physical run](physical-mac-linux/2026-11-29-run1/latest.json) has its own historical digest.
+This directory contains the [paired Darwin and native Linux records](platform-comparison.json), the [Linux container run](linux-container/latest.json) (2026-11-30, arm64; the earlier [x86-64 run](linux-container/2026-11-29-x86-64/latest.json) is retained), and the [current physical Mac–Linux restart](physical-mac-linux/2026-11-29-run2/latest.json). The physical run used SSH-forwarded loopback; its [direct-LAN probe](physical-mac-linux/2026-11-29-run2/direct-lan.json) timed out. The physical runs predate the current source digest and are retained as historical; the [earlier run](physical-mac-linux/2026-11-29-run1/latest.json) has its own historical digest.
 
 To regenerate the local records, run from a checkout of [self-kernel](https://github.com/dragoshont/self-kernel):
 
