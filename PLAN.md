@@ -22,13 +22,13 @@ Delegated tasks were isolated to explicit files/interfaces and required local te
 | D2 | Contract: interfaces, manifest, grants, trust, lifecycle, order, cancellation, failure | Written: `docs/contract.md`; implemented under `packages/contracts` |
 | D3 | Kernel mechanism and durable gate | Implemented; C09-03/05/06/07/08/09/10/11 tests |
 | D4 | Mandatory review policy | Implemented under `packages/modules/review-policy` |
-| D5 | Authenticated peer module | Implemented and exercised in paired local runs; historical physical Mac–Linux review and pending restart ran over SSH-forwarded loopback |
-| D6 | Bounded pinned Pi adapter | Implemented; veto/unsupported/data-edge evidence; no native Pi differential result |
+| D5 | Authenticated peer module | Paired local runs and a current-source Mac–Linux review and pending restart over SSH-forwarded mTLS |
+| D6 | Bounded pinned Pi adapter | Pi 1.7.0 and the adapter ran one byte-identical upstream extension; denial reason, allowed call and effect count match in the headless profile |
 | D7 | §9 conformance mapping | `docs/conformance.md`; every row has executed/partial/not-executed status |
 | D8 | Claim/evidence and unsupported list | `docs/claim-to-evidence.md`, `docs/unsupported.md` |
 | D9 | Wasmtime/Extism evaluation | `docs/wasm-evaluation.md`; implementation intentionally refused |
 | D10 | ACP/AHP/framework comparison | `docs/comparison-existing-standards.md` |
-| D11 | Linux path | Native Linux execution recorded (see `docs/platform-evidence.md` in this repository); the `Dockerfile.linux` / `scripts/run-linux.sh` container path remains not executed |
+| D11 | Linux path | Native Linux and Docker/Alpine executions recorded separately, with runtime measurements |
 
 ## Evidence checkpoints
 

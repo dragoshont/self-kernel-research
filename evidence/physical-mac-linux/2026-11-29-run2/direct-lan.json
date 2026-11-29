@@ -1,0 +1,7 @@
+{
+  "recordedAt": "2026-11-29T20:16:07.432Z",
+  "probe": "Mac TCP client to a Linux listener bound to its LAN interface",
+  "port": 34577,
+  "result": "timed_out",
+  "networkConfigurationChanged": false
+}

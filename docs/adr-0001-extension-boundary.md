@@ -190,7 +190,7 @@ This establishes source reuse through a bounded adapter, not equivalence to the 
 
 - The prototype has no OS hostile-code isolation, marketplace, update framework or signing service.
 - Native modules inherit kernel/account authority.
-- A2A compatibility and native Pi-host equivalence are not claims. Mac/Linux equivalence is recorded only for the exact paired source digest, while physical review/restart is recorded historically through an SSH tunnel.
+- The A2A-inspired wire API is custom. Native Pi evidence covers one headless veto extension; Mac/Linux results cover the recorded digest and environments. Current physical review/restart used mTLS over SSH-forwarded loopback.
 - A manually paired self-signed certificate model is not SPIRE and needs explicit rotation/revocation procedures.
 - Polling signed results is simple and durable but is not a full remote task protocol.
 - Large stable APIs and hot reload are intentionally deferred until more implementations exercise 0.1.

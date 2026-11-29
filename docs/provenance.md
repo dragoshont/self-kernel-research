@@ -11,7 +11,8 @@ Pinned module revisions are identifiers, not immutable cryptographic release sig
 | Artifact | Manifest/source revision | Digest status |
 |---|---|---|
 | Review policy | `reference-2026-11-29` | Manifest explicitly says `unverified:review-policy-0.1.0-reference`; not a release artifact hash |
-| Pi bounded adapter | `pi-fixture@9f3c2a1` | `PI_ADAPTER_MANIFEST` SHA-256 matches the pinned local fixture bytes in C09-02; this is not an independently verified upstream Pi release |
+| Pi CLI fixture | `pi-fixture@9f3c2a1` | `PI_ADAPTER_MANIFEST` SHA-256 matches the local fixture |
+| Native Pi comparison | Pi 1.7.0, [upstream `permission-gate.ts`](https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/examples/extensions/permission-gate.ts) | Vendored bytes match `e32086ba9dd9b4ba0fd308b65241d9affa0b5ecd3f90ef7ea1b9f2b30cab8cc1`; the MIT notice is included with the source |
 | Kernel/contract | repository source at this checkpoint | No signed/tagged source archive is claimed |
 | Snapshot | `SnapshotRef.digest` | Content-addressed SHA-256 over canonical file manifest and copied file hashes; test evidence |
 
@@ -27,6 +28,7 @@ The Pi fixture's `artifactDigest` is a test-verified SHA-256 of the checked-in s
 | `semver` | 7.8.6 | ISC |
 | `typescript` | 5.9.3 | Apache-2.0 |
 | `vitest` | 5.1.2 | MIT |
+| `@earendil-works/pi-ai`, `@earendil-works/pi-coding-agent` | 1.7.0 | MIT; conformance dependencies |
 | `tsx` | recorded in lockfile | inspect `package-lock.json` and its package license field |
 | `@types/node`, `@types/semver` | recorded in lockfile | development-only; inspect lockfile before redistribution |
 

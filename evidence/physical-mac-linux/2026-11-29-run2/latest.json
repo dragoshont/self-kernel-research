@@ -1,0 +1,338 @@
+{
+  "schema": "self-kernel.physical-evidence.v1",
+  "recordedAt": "2026-11-29T20:18:22.272Z",
+  "source": {
+    "digest": "d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8",
+    "macDigestMatchesLinux": true,
+    "algorithm": "sha256 canonical paths+raw bytes"
+  },
+  "machines": {
+    "worker": {
+      "environment": {
+        "platform": "darwin",
+        "release": "27.2.0",
+        "arch": "arm64",
+        "node": "v26.10.0",
+        "experimentalContract": "self.kernel@0.1.0"
+      },
+      "identity": {
+        "kernelId": "worker-1",
+        "spiffeId": "spiffe://self.local/kernel/worker-1",
+        "trustDomain": "self.local",
+        "roles": [
+          "worker"
+        ],
+        "fingerprint": "72cc0d18a0883f838cd1fd07eac5e504831b99f6e1e8e11e15a4227b21dac6a2",
+        "endpoint": "https://127.0.0.1:49769"
+      }
+    },
+    "reviewer": {
+      "environment": {
+        "platform": "linux",
+        "release": "6.8.0-149-generic",
+        "arch": "x64",
+        "node": "v22.23.1",
+        "experimentalContract": "self.kernel@0.1.0"
+      },
+      "identity": {
+        "kernelId": "reviewer-1",
+        "spiffeId": "spiffe://self.local/kernel/reviewer-1",
+        "trustDomain": "self.local",
+        "roles": [
+          "reviewer"
+        ],
+        "fingerprint": "77f10d7ef4fe6c1a32da5bf13ca0aa75f29450517b7f0f6a6e795a2f161c4daf"
+      }
+    }
+  },
+  "transport": "mTLS over SSH local and reverse loopback forwarding; no Kubernetes changes",
+  "restart": {
+    "beforeStop": {
+      "observedAt": "2026-11-29T20:17:57.359Z",
+      "reviewer": {
+        "taskId": "task_d78be4b2-ccce-4fd0-acc1-de5ac28af032",
+        "state": "reviewing",
+        "runId": "physical-current-restart",
+        "milestoneId": "review",
+        "attempt": 1,
+        "snapshotDigest": "2c994682f3179d31daeac57afdecd0c39be1955b18a869dbee3b8f31ac8459ed",
+        "hasResult": false
+      },
+      "worker": {
+        "run": "blocked",
+        "milestone": {
+          "state": "awaiting_review",
+          "snapshot_digest": "2c994682f3179d31daeac57afdecd0c39be1955b18a869dbee3b8f31ac8459ed",
+          "attempt": 1
+        },
+        "obligation": {
+          "task_id": "task_d78be4b2-ccce-4fd0-acc1-de5ac28af032",
+          "state": "dispatched"
+        },
+        "advanceCount": 0,
+        "effectCount": 0
+      }
+    },
+    "afterStop": {
+      "observedAt": "2026-11-29T20:17:57.966Z",
+      "reviewer": {
+        "taskId": "task_d78be4b2-ccce-4fd0-acc1-de5ac28af032",
+        "state": "reviewing",
+        "runId": "physical-current-restart",
+        "milestoneId": "review",
+        "attempt": 1,
+        "snapshotDigest": "2c994682f3179d31daeac57afdecd0c39be1955b18a869dbee3b8f31ac8459ed",
+        "hasResult": false
+      }
+    },
+    "afterTimeout": {
+      "observedAt": "2026-11-29T20:18:16.927Z",
+      "worker": {
+        "run": "blocked",
+        "milestone": {
+          "state": "awaiting_review",
+          "snapshot_digest": "2c994682f3179d31daeac57afdecd0c39be1955b18a869dbee3b8f31ac8459ed",
+          "attempt": 1
+        },
+        "obligation": {
+          "task_id": "task_d78be4b2-ccce-4fd0-acc1-de5ac28af032",
+          "state": "dispatched"
+        },
+        "advanceCount": 0,
+        "effectCount": 0
+      },
+      "result": "E_TIMEOUT"
+    },
+    "restartedAt": "2026-11-29T20:18:18.108Z",
+    "completedAt": "2026-11-29T20:18:18.166Z",
+    "completedReview": {
+      "taskId": "task_d78be4b2-ccce-4fd0-acc1-de5ac28af032",
+      "state": "completed",
+      "runId": "physical-current-restart",
+      "milestoneId": "review",
+      "attempt": 1,
+      "snapshotDigest": "2c994682f3179d31daeac57afdecd0c39be1955b18a869dbee3b8f31ac8459ed",
+      "hasResult": true
+    },
+    "finalWorker": {
+      "run": "active",
+      "milestone": {
+        "state": "advanced",
+        "snapshot_digest": "2c994682f3179d31daeac57afdecd0c39be1955b18a869dbee3b8f31ac8459ed",
+        "attempt": 1
+      },
+      "obligation": {
+        "task_id": "task_d78be4b2-ccce-4fd0-acc1-de5ac28af032",
+        "state": "satisfied"
+      },
+      "advanceCount": 1,
+      "effectCount": 0
+    }
+  },
+  "result": {
+    "proposal": {
+      "state": "awaiting_review",
+      "attempt": 1,
+      "snapshotDigest": "2c994682f3179d31daeac57afdecd0c39be1955b18a869dbee3b8f31ac8459ed",
+      "blocked": true,
+      "resumed": true,
+      "taskId": "task_d78be4b2-ccce-4fd0-acc1-de5ac28af032"
+    },
+    "review": {
+      "reviewId": "rev_e1ad9c1b-524e-4e7c-8f2e-096605e00286",
+      "taskId": "task_d78be4b2-ccce-4fd0-acc1-de5ac28af032",
+      "verdict": "approve",
+      "runId": "physical-current-restart",
+      "milestoneId": "review",
+      "snapshotDigest": "2c994682f3179d31daeac57afdecd0c39be1955b18a869dbee3b8f31ac8459ed",
+      "attempt": 1,
+      "reviewer": {
+        "kernelId": "reviewer-1",
+        "spiffeId": "spiffe://self.local/kernel/reviewer-1",
+        "role": "reviewer"
+      },
+      "signature": {
+        "alg": "ES256",
+        "kid": "77f10d7ef4fe6c1a32da5bf13ca0aa75f29450517b7f0f6a6e795a2f161c4daf"
+      }
+    },
+    "submission": {
+      "accepted": true,
+      "state": "approved",
+      "obligationState": "satisfied",
+      "approvals": 1,
+      "required": 1
+    },
+    "advance": {
+      "advanced": true,
+      "state": "advanced",
+      "effectId": "advance:physical-current-restart:review:2c994682f3179d31daeac57afdecd0c39be1955b18a869dbee3b8f31ac8459ed:1",
+      "alreadyApplied": false
+    },
+    "veto": {
+      "actionId": "veto_review",
+      "status": "denied",
+      "detail": "blocked destructive shell command"
+    },
+    "effectEventCount": 0,
+    "eventTypes": [
+      "run.created",
+      "extension.registered",
+      "extension.registered",
+      "extension.activated",
+      "extension.activated",
+      "milestone.proposed",
+      "policy.decision",
+      "policy.decision",
+      "review.dispatched",
+      "extension.stopped",
+      "extension.stopped",
+      "extension.registered",
+      "extension.registered",
+      "extension.activated",
+      "extension.activated",
+      "review.received",
+      "milestone.advanced",
+      "tool.denied"
+    ],
+    "measurements": {
+      "workerStartupMs": 72.37625000000003,
+      "reviewElapsedMs": 866.651417,
+      "policyDecisions": [
+        {
+          "extensionId": "org.self.milestone-review",
+          "elapsedMs": 0
+        },
+        {
+          "extensionId": "org.self.pi-bounded-adapter",
+          "elapsedMs": 0
+        }
+      ],
+      "processPeakRssKiB": 97328,
+      "processCpuUserMs": 326.657,
+      "processCpuSystemMs": 64.285
+    },
+    "signedReview": {
+      "payload": {
+        "reviewId": "rev_e1ad9c1b-524e-4e7c-8f2e-096605e00286",
+        "taskId": "task_d78be4b2-ccce-4fd0-acc1-de5ac28af032",
+        "runId": "physical-current-restart",
+        "milestoneId": "review",
+        "snapshotDigest": "2c994682f3179d31daeac57afdecd0c39be1955b18a869dbee3b8f31ac8459ed",
+        "attempt": 1,
+        "reviewer": {
+          "kernelId": "reviewer-1",
+          "spiffeId": "spiffe://self.local/kernel/reviewer-1",
+          "role": "reviewer"
+        },
+        "verdict": "approve",
+        "findings": [],
+        "evidence": [
+          {
+            "label": "snapshot-digest",
+            "digest": "2c994682f3179d31daeac57afdecd0c39be1955b18a869dbee3b8f31ac8459ed"
+          },
+          {
+            "label": "test-trace",
+            "digest": "622eca31d507c90fa20d281d68265919cf3ce17440f7269b53924811bff34afb"
+          }
+        ],
+        "issuedAt": "2026-11-29T20:18:18.095Z",
+        "expiresAt": "2026-11-29T20:22:56.847Z"
+      },
+      "signature": {
+        "alg": "ES256",
+        "kid": "77f10d7ef4fe6c1a32da5bf13ca0aa75f29450517b7f0f6a6e795a2f161c4daf",
+        "jws": "eyJhbGciOiJFUzI1NiIsImtpZCI6Ijc3ZjEwZDdlZjRmZTZjMWEzMmRhNWJmMTNjYTBhYTc1ZjI5NDUwNTE3YjdmMGY2YTZlNzk1YTJmMTYxYzRkYWYifQ.eyJhdHRlbXB0IjoxLCJldmlkZW5jZSI6W3siZGlnZXN0IjoiMmM5OTQ2ODJmMzE3OWQzMWRhZWFjNTdhZmRlY2QwYzM5YmUxOTU1YjE4YTg2OWRiZWUzYjhmMzFhYzg0NTllZCIsImxhYmVsIjoic25hcHNob3QtZGlnZXN0In0seyJkaWdlc3QiOiI2MjJlY2EzMWQ1MDdjOTBmYTIwZDI4MWQ2ODI2NTkxOWNmM2NlMTc0NDBmNzI2OWI1MzkyNDgxMWJmZjM0YWZiIiwibGFiZWwiOiJ0ZXN0LXRyYWNlIn1dLCJleHBpcmVzQXQiOiIyMDI2LTExLTI5VDIwOjIyOjU2Ljg0N1oiLCJmaW5kaW5ncyI6W10sImlzc3VlZEF0IjoiMjAyNi0xMS0yOVQyMDoxODoxOC4wOTVaIiwibWlsZXN0b25lSWQiOiJyZXZpZXciLCJyZXZpZXdJZCI6InJldl9lMWFkOWMxYi01MjRlLTRlN2MtOGYyZS0wOTY2MDVlMDAyODYiLCJyZXZpZXdlciI6eyJrZXJuZWxJZCI6InJldmlld2VyLTEiLCJyb2xlIjoicmV2aWV3ZXIiLCJzcGlmZmVJZCI6InNwaWZmZTovL3NlbGYubG9jYWwva2VybmVsL3Jldmlld2VyLTEifSwicnVuSWQiOiJwaHlzaWNhbC1jdXJyZW50LXJlc3RhcnQiLCJzbmFwc2hvdERpZ2VzdCI6IjJjOTk0NjgyZjMxNzlkMzFkYWVhYzU3YWZkZWNkMGMzOWJlMTk1NWIxOGE4NjlkYmVlM2I4ZjMxYWM4NDU5ZWQiLCJ0YXNrSWQiOiJ0YXNrX2Q3OGJlNGIyLWNjY2UtNGZkMC1hY2MxLWRlNWFjMjhhZjAzMiIsInZlcmRpY3QiOiJhcHByb3ZlIn0.iS60BpavEYktsWu9A3uBK8OzV2NbyQiVcJmWmDqm9_zOT8ri5Qk-1sOlXJm5pIg_uLiq9F_Y-H7MUYhpGNoL6w"
+      }
+    }
+  },
+  "negative": {
+    "duplicate": {
+      "accepted": false,
+      "code": "E_DUPLICATE",
+      "message": "review rev_e1ad9c1b-524e-4e7c-8f2e-096605e00286 already received",
+      "expectedCode": "E_DUPLICATE"
+    },
+    "foreignKey": {
+      "accepted": false,
+      "code": "E_INVALID_RESULT",
+      "message": "signature key id does not match pairing",
+      "expectedCode": "E_INVALID_RESULT"
+    },
+    "unpaired": {
+      "rejected": true,
+      "error": "socket hang up",
+      "url": "https://127.0.0.1:49770/a2a/health"
+    },
+    "missingEvidence": {
+      "status": {
+        "run": "active",
+        "milestone": {
+          "state": "rejected",
+          "snapshot_digest": "33e1c17919a4d1025b7e44abd10792a203fb6bc4a57da1bbf125965a55c41e43",
+          "attempt": 1
+        },
+        "obligation": {
+          "task_id": "task_7354019e-e05e-405f-bdbd-8eac48dea8b5",
+          "state": "rejected"
+        },
+        "advanceCount": 0,
+        "effectCount": 0
+      },
+      "signedReview": {
+        "payload": {
+          "reviewId": "rev_4a8aa6db-825e-496b-9d93-305def4b1167",
+          "taskId": "task_7354019e-e05e-405f-bdbd-8eac48dea8b5",
+          "runId": "physical-current-rejection",
+          "milestoneId": "review",
+          "snapshotDigest": "33e1c17919a4d1025b7e44abd10792a203fb6bc4a57da1bbf125965a55c41e43",
+          "attempt": 1,
+          "reviewer": {
+            "kernelId": "reviewer-1",
+            "spiffeId": "spiffe://self.local/kernel/reviewer-1",
+            "role": "reviewer"
+          },
+          "verdict": "reject",
+          "findings": [
+            {
+              "code": "missing_evidence",
+              "severity": "blocking",
+              "message": "required evidence \"test-trace\" is not present in the snapshot"
+            }
+          ],
+          "evidence": [
+            {
+              "label": "snapshot-digest",
+              "digest": "33e1c17919a4d1025b7e44abd10792a203fb6bc4a57da1bbf125965a55c41e43"
+            }
+          ],
+          "issuedAt": "2026-11-29T20:18:19.578Z",
+          "expiresAt": "2026-11-29T20:23:19.532Z"
+        },
+        "signature": {
+          "alg": "ES256",
+          "kid": "77f10d7ef4fe6c1a32da5bf13ca0aa75f29450517b7f0f6a6e795a2f161c4daf",
+          "jws": "eyJhbGciOiJFUzI1NiIsImtpZCI6Ijc3ZjEwZDdlZjRmZTZjMWEzMmRhNWJmMTNjYTBhYTc1ZjI5NDUwNTE3YjdmMGY2YTZlNzk1YTJmMTYxYzRkYWYifQ.eyJhdHRlbXB0IjoxLCJldmlkZW5jZSI6W3siZGlnZXN0IjoiMzNlMWMxNzkxOWE0ZDEwMjViN2U0NGFiZDEwNzkyYTIwM2ZiNmJjNGE1N2RhMWJiZjEyNTk2NWE1NWM0MWU0MyIsImxhYmVsIjoic25hcHNob3QtZGlnZXN0In1dLCJleHBpcmVzQXQiOiIyMDI2LTExLTI5VDIwOjIzOjE5LjUzMloiLCJmaW5kaW5ncyI6W3siY29kZSI6Im1pc3NpbmdfZXZpZGVuY2UiLCJtZXNzYWdlIjoicmVxdWlyZWQgZXZpZGVuY2UgXCJ0ZXN0LXRyYWNlXCIgaXMgbm90IHByZXNlbnQgaW4gdGhlIHNuYXBzaG90Iiwic2V2ZXJpdHkiOiJibG9ja2luZyJ9XSwiaXNzdWVkQXQiOiIyMDI2LTExLTI5VDIwOjE4OjE5LjU3OFoiLCJtaWxlc3RvbmVJZCI6InJldmlldyIsInJldmlld0lkIjoicmV2XzRhOGFhNmRiLTgyNWUtNDk2Yi05ZDkzLTMwNWRlZjRiMTE2NyIsInJldmlld2VyIjp7Imtlcm5lbElkIjoicmV2aWV3ZXItMSIsInJvbGUiOiJyZXZpZXdlciIsInNwaWZmZUlkIjoic3BpZmZlOi8vc2VsZi5sb2NhbC9rZXJuZWwvcmV2aWV3ZXItMSJ9LCJydW5JZCI6InBoeXNpY2FsLWN1cnJlbnQtcmVqZWN0aW9uIiwic25hcHNob3REaWdlc3QiOiIzM2UxYzE3OTE5YTRkMTAyNWI3ZTQ0YWJkMTA3OTJhMjAzZmI2YmM0YTU3ZGExYmJmMTI1OTY1YTU1YzQxZTQzIiwidGFza0lkIjoidGFza183MzU0MDE5ZS1lMDVlLTQwNWYtYmRiZC04ZWFjNDhkZWE4YjUiLCJ2ZXJkaWN0IjoicmVqZWN0In0.zOnKtwnZL7ke45vf48rflCko4npjlaGdZrBif-NjQZmbmSrfZ322AZ-zbTOdOc3O25-4w3P_Bo5xH-sJVDeDOw"
+        }
+      }
+    },
+    "stale": {
+      "accepted": false,
+      "code": "E_STALE_APPROVAL",
+      "message": "review does not match the current milestone state",
+      "expectedCode": "E_STALE_APPROVAL",
+      "edit": {
+        "attempt": 2,
+        "snapshotDigest": "9bedad920e5042f6f1c64d8eb9f96e68e053f5cf8d2a295302a67883a663a24b",
+        "state": "awaiting_review"
+      }
+    },
+    "selfApproval": {
+      "accepted": false,
+      "code": "E_DENIED",
+      "message": "self-approval is not permitted",
+      "expectedCode": "E_DENIED"
+    }
+  }
+}
