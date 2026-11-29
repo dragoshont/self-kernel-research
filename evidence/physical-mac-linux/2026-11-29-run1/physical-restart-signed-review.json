@@ -1,0 +1,34 @@
+{
+  "payload": {
+    "reviewId": "rev_bf87c610-20e1-4d3e-831f-6a1770ef1aeb",
+    "taskId": "task_b4cce090-19cc-43ab-90bd-508fefd8d751",
+    "runId": "physical-restart-run",
+    "milestoneId": "physical-restart-m1",
+    "snapshotDigest": "fc080b3ce1088a9cf9264556da326f2b30cadb4e80305145dc371ec44416dee4",
+    "attempt": 1,
+    "reviewer": {
+      "kernelId": "reviewer-1",
+      "spiffeId": "spiffe://self.local/kernel/reviewer-1",
+      "role": "reviewer"
+    },
+    "verdict": "approve",
+    "findings": [],
+    "evidence": [
+      {
+        "label": "snapshot-digest",
+        "digest": "fc080b3ce1088a9cf9264556da326f2b30cadb4e80305145dc371ec44416dee4"
+      },
+      {
+        "label": "test-trace",
+        "digest": "47790f8fbae2e60d1447acd8c9be152b8ddcba5808a79815c53e438e58ee7a2c"
+      }
+    ],
+    "issuedAt": "2026-11-29T16:26:20.754Z",
+    "expiresAt": "2026-11-29T16:31:06.906Z"
+  },
+  "signature": {
+    "alg": "ES256",
+    "kid": "00b9308a9f705f8cc271d4f6c0a74e1b074f7d31a2f84ba775bf17cdff372480",
+    "jws": "eyJhbGciOiJFUzI1NiIsImtpZCI6IjAwYjkzMDhhOWY3MDVmOGNjMjcxZDRmNmMwYTc0ZTFiMDc0ZjdkMzFhMmY4NGJhNzc1YmYxN2NkZmYzNzI0ODAifQ.eyJhdHRlbXB0IjoxLCJldmlkZW5jZSI6W3siZGlnZXN0IjoiZmMwODBiM2NlMTA4OGE5Y2Y5MjY0NTU2ZGEzMjZmMmIzMGNhZGI0ZTgwMzA1MTQ1ZGMzNzFlYzQ0NDE2ZGVlNCIsImxhYmVsIjoic25hcHNob3QtZGlnZXN0In0seyJkaWdlc3QiOiI0Nzc5MGY4ZmJhZTJlNjBkMTQ0N2FjZDhjOWJlMTUyYjhkZGNiYTU4MDhhNzk4MTVjNTNlNDM4ZTU4ZWU3YTJjIiwibGFiZWwiOiJ0ZXN0LXRyYWNlIn1dLCJleHBpcmVzQXQiOiIyMDI2LTExLTI5VDE2OjMxOjA2LjkwNloiLCJmaW5kaW5ncyI6W10sImlzc3VlZEF0IjoiMjAyNi0xMS0yOVQxNjoyNjoyMC43NTRaIiwibWlsZXN0b25lSWQiOiJwaHlzaWNhbC1yZXN0YXJ0LW0xIiwicmV2aWV3SWQiOiJyZXZfYmY4N2M2MTAtMjBlMS00ZDNlLTgzMWYtNmExNzcwZWYxYWViIiwicmV2aWV3ZXIiOnsia2VybmVsSWQiOiJyZXZpZXdlci0xIiwicm9sZSI6InJldmlld2VyIiwic3BpZmZlSWQiOiJzcGlmZmU6Ly9zZWxmLmxvY2FsL2tlcm5lbC9yZXZpZXdlci0xIn0sInJ1bklkIjoicGh5c2ljYWwtcmVzdGFydC1ydW4iLCJzbmFwc2hvdERpZ2VzdCI6ImZjMDgwYjNjZTEwODhhOWNmOTI2NDU1NmRhMzI2ZjJiMzBjYWRiNGU4MDMwNTE0NWRjMzcxZWM0NDQxNmRlZTQiLCJ0YXNrSWQiOiJ0YXNrX2I0Y2NlMDkwLTE5Y2MtNDNhYi05MGJkLTUwOGZlZmQ4ZDc1MSIsInZlcmRpY3QiOiJhcHByb3ZlIn0.-6hSg2s7bF8kKq-o0T8ZUMmVsspJv9XSDql26FgP3G6NoBFbgxOjfB0A311uR-QGP0ffU6iRQx3_vHV6SoB5dg"
+  }
+}

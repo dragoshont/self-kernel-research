@@ -1,0 +1,11 @@
+{
+  "accepted": false,
+  "code": "E_STALE_APPROVAL",
+  "message": "review does not match the current milestone state",
+  "expectedCode": "E_STALE_APPROVAL",
+  "edit": {
+    "attempt": 2,
+    "snapshotDigest": "fc080b3ce1088a9cf9264556da326f2b30cadb4e80305145dc371ec44416dee4",
+    "state": "awaiting_review"
+  }
+}

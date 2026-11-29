@@ -1,0 +1,5 @@
+{
+  "rejected": true,
+  "error": "Client network socket disconnected before secure TLS connection was established",
+  "url": "https://127.0.0.1:9443/a2a/artifacts/e43312971bead28e3fc847ff378303d4d50301051c9e1ed63565703ca37664a6/manifest?taskId=task_a7043f77-8272-4d1a-97eb-51d2e5f8036a"
+}

@@ -1,0 +1,6 @@
+{
+  "accepted": false,
+  "code": "E_INVALID_RESULT",
+  "message": "signature key id does not match pairing",
+  "expectedCode": "E_INVALID_RESULT"
+}

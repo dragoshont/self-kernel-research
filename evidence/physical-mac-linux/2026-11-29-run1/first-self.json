@@ -1,0 +1,6 @@
+{
+  "accepted": false,
+  "code": "E_DENIED",
+  "message": "self-approval is not permitted",
+  "expectedCode": "E_DENIED"
+}

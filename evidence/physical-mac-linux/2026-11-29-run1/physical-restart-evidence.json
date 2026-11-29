@@ -1,0 +1,94 @@
+{
+  "scenario": "two-kernel authenticated review (single worker process)",
+  "physicalMachinesClaimed": false,
+  "environment": {
+    "platform": "darwin",
+    "release": "27.2.0",
+    "arch": "arm64",
+    "node": "v26.10.0",
+    "experimentalContract": "self.kernel@0.1.0"
+  },
+  "worker": {
+    "kernelId": "worker-1",
+    "spiffeId": "spiffe://self.local/kernel/worker-1",
+    "trustDomain": "self.local",
+    "roles": [
+      "worker"
+    ],
+    "fingerprint": "c93b031c186018f713044f6063b862d85969d7b010122306003692e763e92d7d",
+    "endpoint": "https://127.0.0.1:9443"
+  },
+  "reviewer": {
+    "kernelId": "reviewer-1",
+    "endpoint": "https://127.0.0.1:9444"
+  },
+  "proposal": {
+    "state": "awaiting_review",
+    "attempt": 1,
+    "snapshotDigest": "fc080b3ce1088a9cf9264556da326f2b30cadb4e80305145dc371ec44416dee4",
+    "blocked": true,
+    "resumed": false,
+    "taskId": "task_b4cce090-19cc-43ab-90bd-508fefd8d751"
+  },
+  "review": {
+    "reviewId": "rev_bf87c610-20e1-4d3e-831f-6a1770ef1aeb",
+    "taskId": "task_b4cce090-19cc-43ab-90bd-508fefd8d751",
+    "verdict": "approve",
+    "runId": "physical-restart-run",
+    "milestoneId": "physical-restart-m1",
+    "snapshotDigest": "fc080b3ce1088a9cf9264556da326f2b30cadb4e80305145dc371ec44416dee4",
+    "attempt": 1,
+    "reviewer": {
+      "kernelId": "reviewer-1",
+      "spiffeId": "spiffe://self.local/kernel/reviewer-1",
+      "role": "reviewer"
+    },
+    "signature": {
+      "alg": "ES256",
+      "kid": "00b9308a9f705f8cc271d4f6c0a74e1b074f7d31a2f84ba775bf17cdff372480"
+    }
+  },
+  "submission": {
+    "accepted": true,
+    "state": "approved",
+    "obligationState": "satisfied",
+    "approvals": 1,
+    "required": 1
+  },
+  "advance": {
+    "advanced": true,
+    "state": "advanced",
+    "effectId": "advance:physical-restart-run:physical-restart-m1:fc080b3ce1088a9cf9264556da326f2b30cadb4e80305145dc371ec44416dee4:1",
+    "alreadyApplied": false
+  },
+  "veto": {
+    "actionId": "veto_physical-restart-m1",
+    "status": "denied",
+    "detail": "blocked destructive shell command"
+  },
+  "effectEventCount": 0,
+  "eventTypes": [
+    "run.created",
+    "extension.registered",
+    "extension.registered",
+    "extension.activated",
+    "extension.activated",
+    "milestone.proposed",
+    "policy.decision",
+    "policy.decision",
+    "review.dispatched",
+    "review.received",
+    "milestone.advanced",
+    "tool.denied"
+  ],
+  "observations": {
+    "emitted": 12,
+    "dropped": 0,
+    "bytes": 6018,
+    "rotations": 0
+  },
+  "policyManifest": {
+    "id": "org.self.milestone-review",
+    "classification": "authorization"
+  }
+}

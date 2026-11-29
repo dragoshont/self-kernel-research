@@ -1,0 +1,9 @@
+{
+  "output": "<redacted>",
+  "reviewId": "rev_physical_restart_forged",
+  "taskId": "task_b4cce090-19cc-43ab-90bd-508fefd8d751",
+  "snapshotDigest": "fc080b3ce1088a9cf9264556da326f2b30cadb4e80305145dc371ec44416dee4",
+  "signerKid": "92a5e51eda4ee1a24a4380d7e8de81fc08efc98fb4ddbf80fed15975d853a97e",
+  "claimedReviewer": "reviewer-1",
+  "claimSigner": false
+}

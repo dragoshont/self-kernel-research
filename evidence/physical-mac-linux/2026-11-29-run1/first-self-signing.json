@@ -1,0 +1,9 @@
+{
+  "output": "<redacted>",
+  "reviewId": "rev_physical_self_current",
+  "taskId": "task_eb5cee9d-9fd1-4927-bdeb-0115b089025b",
+  "snapshotDigest": "fc080b3ce1088a9cf9264556da326f2b30cadb4e80305145dc371ec44416dee4",
+  "signerKid": "c93b031c186018f713044f6063b862d85969d7b010122306003692e763e92d7d",
+  "claimedReviewer": "worker-1",
+  "claimSigner": true
+}

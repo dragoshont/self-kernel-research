@@ -1,0 +1,11 @@
+{
+  "kernelId": "stranger-1",
+  "spiffeId": "spiffe://self.local/kernel/stranger-1",
+  "trustDomain": "self.local",
+  "roles": [
+    "reviewer"
+  ],
+  "fingerprint": "92a5e51eda4ee1a24a4380d7e8de81fc08efc98fb4ddbf80fed15975d853a97e",
+  "cert": "<redacted>",
+  "privateKeyKeptAt": "<redacted>"
+}

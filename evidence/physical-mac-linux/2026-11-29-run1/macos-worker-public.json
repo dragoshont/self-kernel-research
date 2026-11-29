@@ -1,0 +1,11 @@
+{
+  "kernelId": "worker-1",
+  "spiffeId": "spiffe://self.local/kernel/worker-1",
+  "trustDomain": "self.local",
+  "roles": [
+    "worker"
+  ],
+  "fingerprint": "c93b031c186018f713044f6063b862d85969d7b010122306003692e763e92d7d",
+  "cert": "<redacted>",
+  "privateKeyKeptAt": "<redacted>"
+}

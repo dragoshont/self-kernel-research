@@ -1,0 +1,24 @@
+{
+  "endpoint": "https://127.0.0.1:9444",
+  "identity": {
+    "kernelId": "reviewer-1",
+    "spiffeId": "spiffe://self.local/kernel/reviewer-1",
+    "trustDomain": "self.local",
+    "roles": [
+      "reviewer"
+    ],
+    "fingerprint": "00b9308a9f705f8cc271d4f6c0a74e1b074f7d31a2f84ba775bf17cdff372480"
+  },
+  "worker": {
+    "peerId": "worker-1",
+    "endpoint": "https://127.0.0.1:9443"
+  },
+  "reviewDelayMs": 0,
+  "environment": {
+    "platform": "linux",
+    "release": "6.8.0-149-generic",
+    "arch": "x64",
+    "node": "v22.23.1",
+    "experimentalContract": "self.kernel@0.1.0"
+  }
+}

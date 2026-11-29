@@ -1,0 +1,108 @@
+{
+  "schema": "self-kernel.physical-evidence.v1",
+  "recordedAt": "2026-11-29T16:27:34Z",
+  "source": {
+    "runtimeDigestAlgorithm": "sha256 canonical package/config paths and raw bytes",
+    "runtimeDigest": "e04fda57c8c22ada4a08a68bf4f5a3acdaa40ba2da9674895fa062eb4fbc0d10",
+    "macDigestMatchesLinux": true,
+    "runtimeIncludes": [
+      "package.json",
+      "package-lock.json",
+      "tsconfig.base.json",
+      "tsconfig.json",
+      "vitest.config.ts",
+      "packages"
+    ]
+  },
+  "machines": {
+    "worker": {
+      "os": "Darwin arm64",
+      "node": "v26.10.0",
+      "kernelId": "worker-1",
+      "spiffeId": "spiffe://self.local/kernel/worker-1",
+      "fingerprint": "c93b031c186018f713044f6063b862d85969d7b010122306003692e763e92d7d"
+    },
+    "reviewer": {
+      "os": "Ubuntu 24.04.5 LTS x86_64",
+      "node": "v22.23.1",
+      "kernelId": "reviewer-1",
+      "spiffeId": "spiffe://self.local/kernel/reviewer-1",
+      "fingerprint": "00b9308a9f705f8cc271d4f6c0a74e1b074f7d31a2f84ba775bf17cdff372480"
+    }
+  },
+  "transport": {
+    "physicalMachinesUsed": true,
+    "nativeLinuxProcess": true,
+    "nativeMacProcess": true,
+    "mtlsEndToEnd": true,
+    "peerProtocol": "self.peer-review.v1",
+    "path": "SSH local 127.0.0.1:9444 -> Linux reviewer, SSH reverse Linux 127.0.0.1:9443 -> Mac worker",
+    "directLanReachable": false,
+    "directLanProbe": "Mac <private-address> -> Linux <private-address>:19444 timed out while a raw TCP server was listening",
+    "publicServicePortsOpened": false,
+    "kubernetesNetworkingChanged": false,
+    "fluxResourcesChanged": false,
+    "claimBoundary": "physical two-machine mTLS through an SSH tunnel, not direct-LAN or Kubernetes exposure"
+  },
+  "baselineRun": {
+    "runId": "physical-run",
+    "milestoneId": "physical-m1",
+    "taskId": "task_a7043f77-8272-4d1a-97eb-51d2e5f8036a",
+    "reviewId": "rev_2793698a-fe14-4e98-8921-0029b86b8f0b",
+    "snapshotDigest": "e43312971bead28e3fc847ff378303d4d50301051c9e1ed63565703ca37664a6",
+    "attempt": 1,
+    "proposalState": "awaiting_review",
+    "submissionState": "approved",
+    "advanceState": "advanced",
+    "toolVetoState": "denied",
+    "toolEffectEvents": 0,
+    "restartWhilePendingProven": false,
+    "honestyNote": "The reviewer completed about two seconds before the attempted stop; this run proves physical review, not restart recovery."
+  },
+  "restartRun": {
+    "runId": "physical-restart-run",
+    "milestoneId": "physical-restart-m1",
+    "taskId": "task_b4cce090-19cc-43ab-90bd-508fefd8d751",
+    "reviewId": "rev_bf87c610-20e1-4d3e-831f-6a1770ef1aeb",
+    "snapshotDigest": "fc080b3ce1088a9cf9264556da326f2b30cadb4e80305145dc371ec44416dee4",
+    "attempt": 1,
+    "stateBeforeStop": "reviewing",
+    "taskResultBeforeStop": null,
+    "stateAfterStop": "reviewing",
+    "taskResultAfterStop": null,
+    "stateAfterRestart": "completed",
+    "proposalState": "awaiting_review",
+    "submissionState": "approved",
+    "advanceState": "advanced",
+    "toolVetoState": "denied",
+    "toolEffectEvents": 0,
+    "sameTaskAndDigestAfterRestart": true,
+    "restartWhilePendingProven": true,
+    "workerTimedOut": false
+  },
+  "negativeEvidence": {
+    "unpairedClient": {
+      "rejected": true,
+      "transportError": "Client network socket disconnected before secure TLS connection was established"
+    },
+    "duplicateReview": "E_DUPLICATE",
+    "forgedKey": "E_INVALID_RESULT",
+    "selfApproval": "E_DENIED",
+    "staleReviewAfterNewSnapshot": "E_STALE_APPROVAL"
+  },
+  "conformance": {
+    "C09-07": "passed-physical-mtls-tunneled",
+    "C09-10": "passed-physical-restart-while-pending",
+    "C09-11": "passed-physical-duplicate-self-stale",
+    "C09-12": "passed-physical-unpaired-and-forged-key",
+    "C09-14": "not physical-parallel-local-task-load; native Linux task-separation covered separately"
+  },
+  "excludedClaims": [
+    "direct-LAN Mac-to-Linux connectivity",
+    "Kubernetes or Flux deployment evidence",
+    "full A2A conformance",
+    "reviewer semantic correctness",
+    "native-code sandboxing",
+    "physical network availability outside the recorded SSH transport"
+  ]
+}
