@@ -1,6 +1,6 @@
 # Executed evidence
 
-All current records in this directory share source digest `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620` (2026-11-30; records name revision `d73e071`, evidence commit `c4b6bda`) unless a record names its own historical digest. The paired records are summarised by [`platform-comparison.json`](platform-comparison.json); the Linux container run is under [`linux-container/`](linux-container/latest.json).
+All current records in this directory share source digest `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44` (2026-11-30; every record names that digest and the experiment records also name implementation revision `1365596`) unless a record names its own historical digest. The paired records are summarised by [`platform-comparison.json`](platform-comparison.json); the Linux container run is under [`linux-container/`](linux-container/latest.json).
 
 ## Runtime records
 
@@ -11,14 +11,14 @@ All current records in this directory share source digest `385c09b7083f3c657c4bd
 
 ## Experiment records
 
-- [`experiments/experiment-a3.json`](experiments/experiment-a3.json) — installed OpenCode CLI `v2.0.31` plus a git-installed bridge plugin: 14/14 cases, real gated allow/deny effects, host-native deny and four fail-closed faults;
+- [`experiments/experiment-a3.json`](experiments/experiment-a3.json) — installed OpenCode CLI `v2.0.31` plus a git-installed bridge plugin: 24/24 cases — nine strict host-enforcement cases (real gated allow/deny effects, host-native deny, four fail-closed faults) and fifteen shared-matrix replays that record the kernel ledger decision and the measured host outcome separately;
 - [`experiments/experiment-b.json`](experiments/experiment-b.json) — three matched gated/ungated milestone pairs on one machine, 14/14 invariants;
-- [`experiments/experiment-b3.json`](experiments/experiment-b3.json) — 30 two-machine advance pairs plus a reject control over SSH-forwarded mTLS, with a derived outbox, after-advance and pending-kill crashes, and one applied idempotency-keyed effect per pair (duplicate deliveries are recorded separately);
+- [`experiments/experiment-b3.json`](experiments/experiment-b3.json) — 30 two-machine advance pairs plus one reject control and three setup-kill negatives over SSH-forwarded mTLS, with a derived outbox, after-advance and pending-kill crashes, and one applied idempotency-keyed effect per advance pair (duplicate deliveries are recorded separately);
 - [`experiments/experiment-c.json`](experiments/experiment-c.json) — live pre-request routing on the installed CLI, two distinct local models, 2/2 lanes and 7/7 zero-funded negative controls.
 
 ## Physical Mac ↔ Linux
 
-- [`physical-mac-linux/2026-11-30-b3/latest.json`](physical-mac-linux/2026-11-30-b3/latest.json) — current Phase 3 two-machine effect run at digest `385c09b7…`.
+- [`physical-mac-linux/2026-11-30-b3/latest.json`](physical-mac-linux/2026-11-30-b3/latest.json) — current Phase 3 two-machine effect run at digest `dfa1a147…`. The directory keeps its 2026-11-30 name from the first Phase 3 publication; the record inside carries its own `recordedAt` stamp.
 - [`physical-mac-linux/2026-11-29-run2/latest.json`](physical-mac-linux/2026-11-29-run2/latest.json) — historical restart run at `d70f4dae…`; its [direct-LAN probe](physical-mac-linux/2026-11-29-run2/direct-lan.json) timed out.
 - [`physical-mac-linux/2026-11-29-run1/latest.json`](physical-mac-linux/2026-11-29-run1/latest.json) — earlier historical run at `e04fda57…`.
 

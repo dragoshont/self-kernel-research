@@ -1,6 +1,6 @@
 # Self-kernel experiment: analyst handoff
 
-**Date:** 2026-11-29, refreshed 2026-11-30 (Phase 3 at `d73e071`)  
+**Date:** 2026-11-29, refreshed 2026-11-30 (Phase 3 at `1365596`)  
 **Decision:** Accept the bounded prototype result. Keep direct-LAN transport open as a separate, unpassed experiment.  
 **Scope:** Original charter [§8: mandatory-review scenario][charter-8], [§9: conformance][charter-9], and [§12: implementation assignment][charter-12].
 
@@ -16,9 +16,9 @@ The outstanding failure was **direct TCP to the new Linux test listener**. The [
 
 | Item | Recorded value |
 |---|---|
-| Implementation | [self-kernel at `d73e071`][implementation] (recording revision; evidence commit `c4b6bda`); first public evidence at `a565d87`/`cb10a49` |
+| Implementation | [self-kernel at `1365596`][implementation] (the revision every current experiment record names); first public evidence at `a565d87`/`cb10a49` |
 | Research records | [self-kernel-research at `main`][research] |
-| Current evidence source digest | `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620` (2026-11-30) |
+| Current evidence source digest | `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44` (2026-11-30) |
 | Superseded reference digests | `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30 refreshes) and `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29), retained for lineage |
 | Digest scope | Canonical relative paths and raw bytes of package metadata, lockfile, TypeScript/Vitest configuration, `packages/`, and `scripts/` |
 | Darwin | arm64, Darwin kernel 27.2.0, Node 26.10.0 |
@@ -158,7 +158,7 @@ The reference evidence was re-recorded end to end at source digest `cad80272…`
 
 Recorded from implementation source digest `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`. Evidence files live in `self-kernel/evidence/`. This supersedes the `cad80272…` platform counts and Experiment A bullet in §6.
 
-The record paths named in this section are live paths that were re-recorded later the same day at `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620` (§8), so the files at those paths no longer contain this section's recordings. Every number below, including Experiment C's single-served-model outcome, describes the `939f0fa4…` recording (source revision `fce50c1`, published at evidence commit `13d71e9`) and is superseded by §8, where C ran two distinct local models.
+The record paths named in this section are live paths that were re-recorded later the same day at `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44` (§8), so the files at those paths no longer contain this section's recordings. Every number below, including Experiment C's single-served-model outcome, describes the `939f0fa4…` recording (source revision `fce50c1`, published at evidence commit `13d71e9`) and is superseded by §8, where C ran two distinct local models.
 
 ### A — native OpenCode permission and fault behavior
 
@@ -217,37 +217,37 @@ Darwin typecheck exited 0. The two Darwin skips are the Linux-only C09-14 checks
 
 ## 8. 2026-11-30 Phase 3: installed CLI, two-machine effect and two-model routing
 
-Recorded from implementation source digest `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620` at `self-kernel` recording revision `d73e071` (evidence commit `c4b6bda`). This supersedes §7 for the current counts and for Experiments A3, B3 and C. Historical physical runs remain at their own digests.
+Recorded from implementation source digest `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44` at `self-kernel` recording revision `1365596`. This supersedes §7 for the current counts and for Experiments A3, B3 and C. Historical physical runs remain at their own digests.
 
 ### A3 — installed OpenCode CLI with a kernel bridge
 
 Record: `self-kernel/evidence/experiments/experiment-a3.json`.
 
 - The installed OpenCode CLI `v2.0.31` loads a git-installed bridge plugin whose `permission.evaluate` hook calls the kernel over a Unix-socket gateway. An isolated `opencode serve` instance uses private XDG config/data/state and `OPENCODE_PASSWORD`; the operator's service and config are untouched.
-- 14/14 recorded cases passed.
+- 24/24 recorded cases passed: nine strict host-enforcement cases and fifteen shared-matrix replays (five decisions × three attempts).
 - A gated allow executed a real `printf` file effect. A gated `rm -rf -- sentinel.txt` was rejected with `permission.rejected` and the sentinel still present. The ungated control executed the same destructive command and removed the sentinel.
-- Five shared decision cases replayed as expected. A host-native exact-command deny blocked before the plugin ran (zero plugin hook calls).
+- In the fifteen replays the kernel ledger recorded the expected decision 15/15 and the installed host enforced the decision 15/15 (`lateDeny` was recorded per replay and was false every time). The two replays whose target lives in the disposable workspace are checked on the filesystem, so a deny counts as enforced only when the command's effect is absent. A host-native exact-command deny blocked before the plugin ran (zero plugin hook calls).
 - Four transport faults — worker `exit`, `timeout`, `malformed` reply and no gateway (`unavailable`) — each denied with zero effect.
 - The CLI prompt and tool execution are real; the policy rule is a fixed test rule. This is not a semantic-quality claim about a live reviewer.
-- Limitation: one operator-observed A3 run concurrent with a container image build produced a late-deny on `matrix-rm_rf_leading` (kernel deny recorded, host tool reported completed). The retained record is an isolated 14/14 run and does not claim fail-closed behavior under host CPU starvation.
+- Limitation: the retained record is an isolated run. A3 records the host outcome per replay precisely so that a late deny would be published rather than asserted away, but this recording does not measure host behaviour under CPU starvation; one operator-observed run concurrent with a container image build completed `matrix-rm_rf_leading` after the kernel had denied it. Fail-closed behaviour under host CPU starvation is not claimed.
 
 ### B3 — two-machine reach with an external effect and crash injection
 
 Record: `self-kernel/evidence/experiments/experiment-b3.json`, also retained as [`physical-mac-linux/2026-11-30-b3/latest.json`](../evidence/physical-mac-linux/2026-11-30-b3/latest.json).
 
 - macOS arm64/Node 26.10.0 reviewer and orchestrator; native Linux x86-64/Node 22.23.1 worker. Review and effect crossed the boundary over SSH-forwarded loopback mTLS (`-L 9443`, `-R 9444`, `-R 18080`).
-- 30/30 advance pairs plus one reject control passed: 20 normal, 5 after-advance `SIGKILL` (exit 137) and 5 harness kills while `awaiting_review` (the record stores the durable pre-resume state).
+- 30/30 advance pairs passed (20 normal, 5 after-advance `SIGKILL` exit 137, 5 harness kills while `awaiting_review`, where the record stores the durable pre-resume state), plus one reject control and 3 setup-kill negatives. `totals.pairs` counts only the 30 advance pairs; the `pairs` array holds 34 entries and `totals.passed` counts all 34.
 - A worker-side executor reconciles the kernel's committed `advanced` transitions into an idempotency-keyed HTTP sink on the reviewer machine. The effect is outside the kernel transaction.
 - The sink recorded `distinct=1` for every pair. The executor's forced crash after the sink write made its rerun a duplicate delivery; the sink applied one effect per `(runId:milestoneId)` and recorded the retry as a duplicate.
 - The pending pairs resumed the same task to one advance and one effect. The reject control produced zero advances and zero effects.
-- A setup-time failure (worker killed during the reviewer's artifact fetch) produced a signed reject with zero effects and is recorded as a deliberate negative, not counted among the advance pairs.
+- Setup-kill negatives are now machine-recorded rather than reported by an operator: the harness kills the worker inside the reviewer's processing delay, and the record stores the reviewer's own durable task entry for that run — verdict `reject`, a blocking `artifact_unavailable` finding with the socket message `read ECONNRESET`, the signature algorithm and whether it verifies against the reviewer certificate. All three verified, and each pair shows durable `awaiting_review`, zero advances and zero applied effects. Because the worker is gone the result is never delivered, so the milestone is not resolved to `rejected`.
 
 ### C — two distinct local models
 
 Record: `self-kernel/evidence/experiments/experiment-c.json`.
 
 - Live pre-request routing on the installed OpenCode CLI `v2.0.31` over two declared task classes.
-- The lanes resolved to two distinct local models: `local-omlx/Qwen3.8-Flash-Next-oQ5e-WLSRefit-MTP` (1,621 ms) and `local-qwen-4b/qwen3-4b-q4` (4,619 ms). Both host-recorded effective provider/model pairs matched their declared routes.
+- The lanes resolved to two distinct local models: `local-omlx/Qwen3.8-Flash-Next-oQ5e-WLSRefit-MTP` (9,363 ms) and `local-qwen-4b/qwen3-4b-q4` (3,703 ms). Both host-recorded effective provider/model pairs matched their declared routes.
 - Deny-all was verified through `session.get` before prompts. 2/2 lanes and 7/7 zero-funded negative controls passed.
 - Gate probes remain in-process and separate from generation; this is not a remote cloud-provider claim and not native host-to-kernel enforcement of generation.
 
@@ -272,7 +272,7 @@ Darwin typecheck exited 0. The container image ID is recorded separately from th
 [charter-8]: ../RESEARCH.md#8-what-the-mandatory-review-demo-must-actually-prove
 [charter-9]: ../RESEARCH.md#9-portability-and-conformance-tests-suggested-by-the-research
 [charter-12]: ../RESEARCH.md#12-architecture-charter-and-addition-to-the-overnight-assignment
-[implementation]: https://github.com/dragoshont/self-kernel/tree/d73e071
+[implementation]: https://github.com/dragoshont/self-kernel/tree/1365596
 [impl-conformance]: https://github.com/dragoshont/self-kernel/blob/d73e071/docs/conformance.md
 [research]: https://github.com/dragoshont/self-kernel-research/tree/main
 [provenance]: provenance.md

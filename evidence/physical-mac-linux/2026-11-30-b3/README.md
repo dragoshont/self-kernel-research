@@ -1,6 +1,6 @@
 # Experiment B3: two-machine gated advance with an external effect
 
-Source digest `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620`, recording revision `d73e071`; evidence commit `c4b6bda`, recorded 2026-11-30. The machine-readable record is [`latest.json`](latest.json); the implementation copy is `self-kernel/evidence/experiments/experiment-b3.json`.
+Source digest `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44`, recording revision `1365596`, recorded 2026-11-30 (UTC). The directory keeps its 2026-11-30 name from the first Phase 3 publication; the record inside is re-stamped on every re-recording. The machine-readable record is [`latest.json`](latest.json); the implementation copy is `self-kernel/evidence/experiments/experiment-b3.json`.
 
 ## Topology
 
@@ -16,10 +16,11 @@ Source digest `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620`
 | after-advance | 5 | worker exit 137 after the durable advance; executor recovered from committed state |
 | pending | 5 | worker killed in `awaiting_review`; `--resume` completed to one advance and one effect |
 | reject control | 1 | rejected source; zero advances and zero applied effects |
+| setup-kill | 3 | worker killed inside the reviewer's delay, so the reviewer's artifact fetch failed; the reviewer's own durable task record holds a verified signed reject with a blocking `artifact_unavailable` finding, and the worker shows durable `awaiting_review`, zero advances and zero applied effects |
 
 ## Reading the record
 
-`totals.pairs` counts advance pairs only (20 + 5 + 5 = 30). The `pairs` array has 31 entries because it also carries the reject control, and `totals.passed` counts all 31 entries; `totals.rejectControls` separates the control from the advance pairs.
+`totals.pairs` counts advance pairs only (20 + 5 + 5 = 30). The `pairs` array has 34 entries because it also carries the reject control and the three setup-kill negatives, and `totals.passed` counts all 34 entries; `totals.rejectControls` and `totals.setupKills` separate those two groups from the advance pairs.
 
 ## Boundary
 
