@@ -13,7 +13,7 @@ Start with the [platform results](docs/platform-evidence.md), [physical restart 
 - [`docs/wasm-evaluation.md`](docs/wasm-evaluation.md) — Wasmtime/Component Model versus Extism evidence plan and reasons for deferral.
 - [`docs/provenance.md`](docs/provenance.md) — license, pinned revisions and upstream dependency record.
 - [`docs/platform-evidence.md`](docs/platform-evidence.md) — Darwin, native Linux, Docker, native Pi and physical restart results.
-- [`docs/adversarial-review.md`](docs/adversarial-review.md) — contract findings, fixes and remaining gaps, plus post-publication findings from the 2026-11-30 evidence refresh.
+- [`docs/adversarial-review.md`](docs/adversarial-review.md) — contract findings, the post-publication 2026-11-30 refresh, the Experiment A audit, A/B/C acceptance criteria and their resolution status.
 - [`docs/experiment-report.md`](docs/experiment-report.md) — analyst handoff report: decisions, charter coverage, direct-LAN diagnostics and acceptance boundaries.
 - [`evidence/`](evidence/) — sanitized machine-readable evidence, including the physical Mac↔Linux run.
 
@@ -21,8 +21,8 @@ Start with the [platform results](docs/platform-evidence.md), [physical restart 
 
 Every claim is tied to a source digest, command/test, environment and transport profile:
 
-- current source digest: `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30), superseding `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29);
-- historical physical digest: `e04fda57c8c22ada4a08a68bf4f5a3acdaa40ba2da9674895fa062eb4fbc0d10`;
+- current source digest: `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` (2026-11-30), superseding `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` and `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29);
+- historical physical digests: run 1 `e04fda57…`; restart run 2 `d70f4dae…`. See the [record for each run](docs/platform-evidence.md#physical-mac--linux-run).
 - physical path boundary: native Mac and Linux kernel processes over SSH-forwarded loopback, not direct LAN and not Kubernetes.
 
 The Pi comparison covers one pinned, headless veto extension. The physical run used SSH-forwarded mTLS; the direct-LAN probe timed out. Full A2A/ACP/AHP interoperability, Wasm confinement, marketplace/update integrity, native-code isolation, and review semantic correctness remain outside the evidence.

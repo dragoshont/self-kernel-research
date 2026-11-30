@@ -1,6 +1,6 @@
 {
-  "evidenceDir": "evidence/native-linux",
+  "evidenceDir": "evidence-native",
   "sanitizedFiles": [
-    "evidence/native-linux/vitest.log"
+    "evidence-native/vitest.log"
   ]
 }
