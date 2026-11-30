@@ -7,10 +7,10 @@ Repository note: file paths such as `packages/…`, `scripts/…`, `Dockerfile.l
 ## Ownership actually used
 
 - **MAI Code 2 (lead/integrator):** contracts, mechanism, review gate, authenticated peer integration, CLI, ADR, contract/evidence reconciliation.
-- **Local Qwen `local-omlx/Qwen3.8-Flash-Next-oQ5e-mtp` (Q5e):** bounded budget primitives/tests and adapter-edge conformance tests only. Results were reviewed and integrated by MAI; unsafe adapter gaps were fixed rather than accepted.
+- **Local Qwen `local-omlx/Qwen3.8-Flash-Next-oQ5e-WLSRefit-MTP` (Q5e WLSRefit, MTP):** bounded budget primitives/tests and adapter-edge conformance tests only. Results were reviewed and integrated by MAI; unsafe adapter gaps were fixed rather than accepted.
 - **OpenCode Beam (free):** bounded observability module/tests and an initial standards-comparison draft. MAI reconciled it to current executed evidence.
 - **Planned independent OpenCode reviewer:** bounded read-only audit against §12 and the claim register; no authority to alter the core.
-- **Q6:** not exposed/configured and never used. No Q6 claim is implied.
+- **No `Q6` model.** An early draft mislabeled the local Qwen above as "Q6"; it was always the Q5e WLSRefit MTP model shown here. No separate Q6 model was exposed, configured or used, and no Q6 claim is implied.
 
 Delegated tasks were isolated to explicit files/interfaces and required local tests. No delegated result was treated as platform or security evidence without integration review.
 

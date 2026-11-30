@@ -8,7 +8,7 @@
 
 The TypeScript/Node prototype enforced the mandatory review gate on the recorded Darwin, native Linux, and Linux-container profiles. Across two physical machines, the Mac worker reached a protected milestone and stayed blocked when the native Linux reviewer stopped with no result. The worker timed out without advancing. After both processes restarted, it resumed the original task, snapshot and attempt, accepted the assigned reviewer's signed result, and advanced exactly once. This run used mutual TLS over SSH-forwarded loopback.
 
-The native Pi experiment also passed for one pinned, non-interactive extension: Pi 1.7.0 and the kernel adapter loaded identical upstream source, returned matching denial reasons, and called their instrumented executors only for the allowed case. In the current 2026-11-30 reference run all 110 tests pass on native Linux and in the container with zero skips; Darwin passes 108 with the two platform-gated Linux process-isolation suites skipped. The GitHub workflow passed on both hosted runners.
+The native Pi experiment also passed for one pinned, non-interactive extension: Pi 1.7.0 and the kernel adapter loaded identical upstream source, returned matching denial reasons, and called their instrumented executors only for the allowed case. In the current 2026-11-30 reference run all 114 tests pass on native Linux and in the container with zero skips; Darwin passes 108 with the two platform-gated Linux process-isolation suites skipped. The GitHub workflow passed on both hosted runners.
 
 The outstanding failure was **direct TCP to the new Linux test listener**. Follow-up diagnostics confirmed that the listener worked locally on Linux and that connection requests from both Mac interfaces reached Linux, but no handshake reply came back. The host runs an inbound default-deny firewall; the observations point to the Linux ingress policy, though no individual drop rule was attributed. The existing SSH workaround remains verified. No firewall, routing, Kubernetes, or Flux changes were made. Direct-LAN ingress repair is explicitly out of scope for this phase; the SSH transport profile stays the supported route.
 
@@ -16,9 +16,9 @@ The outstanding failure was **direct TCP to the new Linux test listener**. Follo
 
 | Item | Recorded value |
 |---|---|
-| Implementation | [self-kernel at `5de8c72`][implementation]; first public evidence at `a565d87`/`cb10a49` |
+| Implementation | [self-kernel at `05c9fbd`][implementation]; first public evidence at `a565d87`/`cb10a49` |
 | Research records | [self-kernel-research][research] at `main` |
-| Current evidence source digest | `0e3fd892a5d54bb56f4a5465f0edb1e73b78bc1cdf88819cb5d8c0b3fc26809a` (2026-11-30) |
+| Current evidence source digest | `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30) |
 | Superseded reference digest | `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29, retained for lineage) |
 | Digest scope | Canonical relative paths and raw bytes of package metadata, lockfile, TypeScript/Vitest configuration, `packages/`, and `scripts/` |
 | Darwin | arm64, Darwin kernel 27.2.0, Node 26.10.0 |
@@ -32,9 +32,9 @@ The current digest matches across the Darwin, native Linux, and container record
 
 | Profile | Test outcome | End-to-end scenario |
 |---|---|---|
-| [Darwin][darwin] | 108 passed, 0 failed, 2 platform-gated Linux suites skipped | Single-host, two logical kernels over loopback mTLS; approval, one advance, and zero tool effects after veto |
-| [Native Linux][linux] | 110 passed, 0 failed, 0 skipped | Same protected trace; additionally, local work advances independently while a remote review with overlapping run and milestone IDs is pending |
-| [Linux container][container] | 110 passed, 0 failed | Same protected trace in Docker/Alpine recorded as the unprivileged image user; separate result from the native Linux run |
+| [Darwin][darwin] | 112 passed, 0 failed, 2 platform-gated Linux suites skipped | Single-host, two logical kernels over loopback mTLS; approval, one advance, and zero tool effects after veto |
+| [Native Linux][linux] | 114 passed, 0 failed, 0 skipped | Same protected trace; additionally, local work advances independently while a remote review with overlapping run and milestone IDs is pending |
+| [Linux container][container] | 114 passed, 0 failed | Same protected trace in Docker/Alpine recorded as the unprivileged image user; separate result from the native Linux run |
 | [Physical Mac–Linux][physical] | Scenario passed through SSH | Native processes on separate machines; pending reviewer stop, worker timeout, restart, approval, and negative cases (earlier revision `e04fda57…`) |
 | [GitHub CI][ci] | Success on hosted macOS and Ubuntu | Build/typecheck, conformance, evidence validation, and loopback demo |
 
@@ -141,35 +141,37 @@ The report contains no private keys, runtime databases, personal paths, SSH dest
 
 ## 6. 2026-11-30 evidence refresh
 
-The reference evidence was re-recorded end to end at source digest `0e3fd892…`, replacing the 2026-11-29 paired run `d70f4da…`:
+The reference evidence was re-recorded end to end at source digest `cad80272…`, superseding the same-day run at `0e3fd892…`, which had itself replaced the 2026-11-29 paired run `d70f4da…`:
 
-- **Failure-to-skip eliminated.** The artifact symlink-rejection conformance test had been gated behind a runtime capability probe, which would silently drop the check on a Linux host that forbids symlink creation. It now always runs and fails loudly if its fixture cannot be created. This is the only runtime-source change in the refresh; Darwin and Linux now execute identical code paths (Linux: 110 passed, zero skips).
+- **Failure-to-skip eliminated.** The artifact symlink-rejection conformance test had been gated behind a runtime capability probe, which would silently drop the check on a Linux host that forbids symlink creation. It now always runs and fails loudly if its fixture cannot be created. This changed existing runtime behavior so Darwin and Linux execute identical code paths (Linux: 114 passed, zero skips).
 - **Record-time hygiene.** JSON test reports embed absolute checkout paths; the recorder now normalizes them to `<checkout>/` while recording, so publication no longer depends on a later redaction pass. Sanitization remains as an independent verification step.
 - **Unprivileged container recording.** `Dockerfile.linux` copies the tree as the image's `node` user, so the container reference record is produced without root; the run was re-recorded under Docker 29.5.2 on arm64, with the prior x86-64 record preserved under its own dated directory.
 - **Truthful labeling.** The physical two-machine runs are explicitly marked as an earlier revision (`e04fda57…`) rather than implying current-digest coverage, and the container row names its actual engine and architecture.
 - **Retracted audit claim.** An internal working note claimed CI was failing and build outputs were tracked; both traces came from misusing `git ls-files` with a non-matching pattern in an ad-hoc check. Continuous integration has been green across the published revisions. The lesson and the retraction are recorded in the [post-publication findings][review].
+- **Cross-harness portability (Experiment A).** A second bounded adapter was added for the OpenCode host, translating its `permission.evaluate` veto into the same `policy.evaluate.v1` the Pi adapter uses. A shared decision matrix is replayed through both the Pi and OpenCode adapters against one kernel and reaches **identical** allow/deny decisions (C09-21); unsupported second-host surface (`ask`, tool/chat hooks) fails closed rather than downgrading (C09-20/C09-22). A digest-sealed native differential was captured from a **real in-process OpenCode 2.4.3 host** (`@opencode/sdk`, `OpenCode.create`), and the adapter reproduces that engine's decisions and protected-effect set exactly (C09-23). These are new source files; they do not change the existing gate semantics. The ~400 MB OpenCode SDK is intentionally kept out of the CI dependency graph, so the native engine is recorded out-of-band — the same role the pinned Pi artifact plays. Coverage is one gate rule and the `permission.evaluate` surface only; no statistical or cross-provider claim. See C09-20–C09-23 in the [conformance matrix][impl-conformance].
 
 [review] now also carries the post-publication findings table from this refresh.
 
 [charter-8]: ../RESEARCH.md#8-what-the-mandatory-review-demo-must-actually-prove
 [charter-9]: ../RESEARCH.md#9-portability-and-conformance-tests-suggested-by-the-research
 [charter-12]: ../RESEARCH.md#12-architecture-charter-and-addition-to-the-overnight-assignment
-[implementation]: https://github.com/dragoshont/self-kernel/tree/5de8c72
+[implementation]: https://github.com/dragoshont/self-kernel/tree/05c9fbd
+[impl-conformance]: https://github.com/dragoshont/self-kernel/blob/05c9fbd/docs/conformance.md
 [research]: https://github.com/dragoshont/self-kernel-research/tree/main
 [provenance]: provenance.md
 [container-x64]: ../evidence/linux-container/2026-11-29-x86-64/latest.json
-[darwin]: https://github.com/dragoshont/self-kernel/blob/5de8c72/evidence/latest.json
-[linux]: https://github.com/dragoshont/self-kernel/blob/5de8c72/evidence/native-linux/latest.json
+[darwin]: https://github.com/dragoshont/self-kernel/blob/05c9fbd/evidence/latest.json
+[linux]: https://github.com/dragoshont/self-kernel/blob/05c9fbd/evidence/native-linux/latest.json
 [container]: ../evidence/linux-container/latest.json
 [physical]: ../evidence/physical-mac-linux/2026-11-29-run2/latest.json
 [direct-lan]: ../evidence/physical-mac-linux/2026-11-29-run2/direct-lan.json
-[comparison]: https://github.com/dragoshont/self-kernel/blob/5de8c72/evidence/platform-comparison.json
-[pi-test]: https://github.com/dragoshont/self-kernel/blob/5de8c72/packages/conformance/test/pi-native.test.ts
+[comparison]: https://github.com/dragoshont/self-kernel/blob/05c9fbd/evidence/platform-comparison.json
+[pi-test]: https://github.com/dragoshont/self-kernel/blob/05c9fbd/packages/conformance/test/pi-native.test.ts
 [ci]: https://github.com/dragoshont/self-kernel/actions/runs/46317041832
 [adr]: adr-0001-extension-boundary.md
-[contract]: https://github.com/dragoshont/self-kernel/blob/5de8c72/docs/contract.md
-[conformance]: https://github.com/dragoshont/self-kernel/blob/5de8c72/docs/conformance.md
-[claims]: https://github.com/dragoshont/self-kernel/blob/5de8c72/docs/claim-to-evidence.md
+[contract]: https://github.com/dragoshont/self-kernel/blob/05c9fbd/docs/contract.md
+[conformance]: https://github.com/dragoshont/self-kernel/blob/05c9fbd/docs/conformance.md
+[claims]: https://github.com/dragoshont/self-kernel/blob/05c9fbd/docs/claim-to-evidence.md
 [wasm]: wasm-evaluation.md
 [standards]: comparison-existing-standards.md
 [review]: adversarial-review.md

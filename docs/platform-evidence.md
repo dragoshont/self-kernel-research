@@ -4,7 +4,7 @@ Evidence is scoped to the runtime source digest printed by `scripts/source-diges
 
 ## Current runtime runs
 
-All current runs used source digest `0e3fd892a5d54bb56f4a5465f0edb1e73b78bc1cdf88819cb5d8c0b3fc26809a` (recorded 2026-11-30). They supersede the 2026-11-29 paired run `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8`, retained for lineage: the artifact symlink-rejection check is no longer platform-gated, so hosts that cannot create symlinks fail the conformance test instead of silently skipping it.
+All current runs used source digest `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (recorded 2026-11-30). They supersede the 2026-11-29 paired run `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8`, retained for lineage: the artifact symlink-rejection check is no longer platform-gated, so hosts that cannot create symlinks fail the conformance test instead of silently skipping it.
 
 | Attribute | Darwin | Native Linux |
 |---|---|---|
@@ -13,7 +13,7 @@ All current runs used source digest `0e3fd892a5d54bb56f4a5465f0edb1e73b78bc1cdf8
 | Profile | `darwin-local` | `native-linux` |
 | Commands | `npm run typecheck`, `npm test`, `npm run evidence` | `npm run typecheck`, `npm test`, `SELF_EVIDENCE_DIR=… SELF_EXECUTION_PROFILE=native-linux npm run evidence` |
 | Typecheck | exit 0 | exit 0 |
-| Conformance | 35 suites, 108 passed, 0 failed, 2 Linux-only checks skipped | 35 suites, 110 passed, 0 failed |
+| Conformance | 37 suites, 112 passed, 0 failed, 2 Linux-only checks skipped | 37 suites, 114 passed, 0 failed |
 | Loopback demo | `awaiting_review → approved → advanced`; veto denied, zero effects | same ordered protected trace; veto denied, zero effects |
 | Records | `evidence/latest.json`, `evidence/vitest.json`, `evidence/local-demo.stdout.json` | `evidence/native-linux/latest.json`, `evidence/native-linux/vitest.json`, `evidence/native-linux/local-demo.stdout.json` |
 
@@ -34,7 +34,7 @@ The [earlier physical run](../evidence/physical-mac-linux/2026-11-29-run1/latest
 
 ## Linux container path
 
-Status: **PASSED** on 2026-11-30 with Docker 29.5.2 (Colima on Apple Silicon), arm64 and Alpine/Node 26.10.0. Typecheck and all 110 tests passed; the loopback protected trace matched Darwin and native Linux. The recorder runs as the image's unprivileged `node` user. The earlier x86-64 run under Docker 29.1.3 at `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` is retained under [`2026-11-29-x86-64/`](../evidence/linux-container/2026-11-29-x86-64/latest.json).
+Status: **PASSED** on 2026-11-30 with Docker 29.5.2 (Colima on Apple Silicon), arm64 and Alpine/Node 26.10.0. Typecheck and all 114 tests passed; the loopback protected trace matched Darwin and native Linux. The recorder runs as the image's unprivileged `node` user. The earlier x86-64 run under Docker 29.1.3 at `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` is retained under [`2026-11-29-x86-64/`](../evidence/linux-container/2026-11-29-x86-64/latest.json).
 
 - `Dockerfile.linux` (Node 26.10.0 Alpine, immutable `sha256:0b36e8c136b94cd4fcf02188228e76c31ad5872eef3fec8cbd2eee500cfd9e80` base);
 - `scripts/run-linux.sh` (build, conformance, loopback demo, separate evidence output).
