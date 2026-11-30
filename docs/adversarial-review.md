@@ -31,9 +31,9 @@ C09-02 now includes a native Pi comparison for one pinned headless veto extensio
 
 ## Follow-up adversarial audit: prototype and Experiment A
 
-**Verdict:** Accept the bounded kernel review-gate and native Pi results. Accept Experiment A as five-case **kernel adapter decision parity**, with an out-of-band **native OpenCode permission-assertion comparison**. The original Experiment A acceptance criterion of native host-to-kernel enforcement remains open. Experiments B and C have not run.
+**Verdict:** Accept the bounded kernel review-gate and native Pi results. Accept Experiment A as five-case **kernel adapter decision parity**, with an out-of-band **native OpenCode permission-assertion comparison**. The original Experiment A acceptance criterion of native host-to-kernel enforcement remains open. Experiments B and C have not run at this audited snapshot (superseded below).
 
-**Audited snapshot:** [implementation `05c9fbd`][audit-impl], [research `f4fce9b`][audit-research], source digest `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13`. This is a follow-up audit of the present work; the independent reviewer sign-off is still due after B and C.
+**Audited snapshot:** [implementation `05c9fbd`][audit-impl], [research `f4fce9b`][audit-research], source digest `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13`. This is a follow-up audit of the present work; the bounded A/B/C pack later passed an independent sign-off review (see the resolution status below).
 
 ### What held up
 
@@ -82,7 +82,7 @@ Recorded at source digest `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002
 
 A final evidence-integrity pass narrowed the Experiment B stderr filter to the exact Node notice shapes, scoped Experiment C's `sourceDirty` check to the digest's source-of-truth paths, and made validation bind Experiment C's lanes and coverage to the manifest and require the exact seven negative controls. All records were then re-recorded at digest `939f0fa4…` (`self-kernel` commit `13d71e9`).
 
-Experiment A now exercises the native custom-tool bridge on real `@opencode/sdk` 2.4.3: five standalone and five bridged decisions agree, configured deny is final (`Permission denied: self_fixture_marker`), and exit, timeout and malformed-reply faults fail closed with `Kernel authorization unavailable` and zero markers. This closes the High "approved bridge is missing" and "native OpenCode effect claim is unsupported" findings for that named custom tool only; built-in tools and the installed CLI remain outside the claim. Experiments B and C have now run, superseding the "have not run" verdict above; the independent reviewer sign-off is still due. The physical Mac–Linux runs remain historical at `d70f4dae…` (restart run 2) and `e04fda57…` (run 1).
+Experiment A now exercises the native custom-tool bridge on real `@opencode/sdk` 2.4.3: five standalone and five bridged decisions agree, configured deny is final (`Permission denied: self_fixture_marker`), and exit, timeout and malformed-reply faults fail closed with `Kernel authorization unavailable` and zero markers. This closes the High "approved bridge is missing" and "native OpenCode effect claim is unsupported" findings for that named custom tool only; built-in tools and the installed CLI remain outside the claim. Experiments B and C have now run, superseding the "have not run" verdict above; the bounded A/B/C pack passed an independent sign-off review on 2026-11-30. The physical Mac–Linux runs remain historical at `d70f4dae…` (restart run 2) and `e04fda57…` (run 1).
 
 [audit-impl]: https://github.com/dragoshont/self-kernel/tree/05c9fbd5c8c4f01cbcc3171f2f3424df8079011b
 [audit-research]: https://github.com/dragoshont/self-kernel-research/tree/f4fce9b
