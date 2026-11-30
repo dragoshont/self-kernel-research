@@ -158,6 +158,8 @@ The reference evidence was re-recorded end to end at source digest `cad80272…`
 
 Recorded from implementation source digest `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`. Evidence files live in `self-kernel/evidence/`. This supersedes the `cad80272…` platform counts and Experiment A bullet in §6.
 
+The record paths named in this section are live paths that were re-recorded later the same day at `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620` (§8), so the files at those paths no longer contain this section's recordings. Every number below, including Experiment C's single-served-model outcome, describes the `939f0fa4…` recording (source revision `fce50c1`, published at evidence commit `13d71e9`) and is superseded by §8, where C ran two distinct local models.
+
 ### A — native OpenCode permission and fault behavior
 
 Record: `self-kernel/evidence/opencode-native/latest.json`.
@@ -208,7 +210,7 @@ Darwin typecheck exited 0. The two Darwin skips are the Linux-only C09-14 checks
 - No built-in OpenCode tool coverage and no installed-CLI claim for Experiment A.
 - No tool-executor effect in Experiment B; only the durable milestone transition is protected.
 - No statistics, population performance, or model-quality result from B's raw single-run samples.
-- No cross-provider or second-model live routing from C; both live lanes used one served model.
+- No cross-provider or second-model live routing from C at this recording; both live lanes used one served model (§8 records two distinct local models).
 - No native host-to-kernel enforcement of generation from C's in-process gate probes.
 - No re-run of the physical Mac–Linux restart at the current digest; those runs remain historical at `d70f4dae…` (restart run 2) and `e04fda57…` (run 1).
 - No direct-LAN, Kubernetes, broad native-compatibility, sandbox, or external-protocol-conformance claim.
