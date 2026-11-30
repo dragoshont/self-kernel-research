@@ -10,7 +10,7 @@ The TypeScript/Node prototype enforced the mandatory review gate on the recorded
 
 The native Pi experiment also passed for one pinned, non-interactive extension: Pi 1.7.0 and the kernel adapter loaded identical upstream source, returned matching denial reasons, and called their instrumented executors only for the allowed case. In the current reference run all 141 tests passed on native Linux and in the container with zero skips; Darwin passed 139 with two Linux-only checks skipped. The GitHub workflow passed on both hosted runners.
 
-The outstanding failure was **direct TCP to the new Linux test listener**. Follow-up diagnostics confirmed that the listener worked locally on Linux and that connection requests from both Mac interfaces reached Linux, but no handshake reply came back. The host runs an inbound default-deny firewall; the observations point to the Linux ingress policy, though no individual drop rule was attributed. The existing SSH workaround remains verified. No firewall, routing, Kubernetes, or Flux changes were made. Direct-LAN ingress repair is explicitly out of scope for this phase; the SSH transport profile stays the supported route.
+The outstanding failure was **direct TCP to the new Linux test listener**. The [retained probe][direct-lan] records a timeout. Operator-run follow-up diagnostics (not retained as machine records) reported that the listener worked locally on Linux and that connection requests from both Mac interfaces reached Linux, but no handshake reply came back. UFW was reported active with default-deny inbound; those observations point to the Linux ingress policy, though no individual drop rule was attributed. The existing SSH workaround remains verified. No firewall, routing, Kubernetes, or Flux changes were made. Direct-LAN ingress repair is explicitly out of scope for this phase; the SSH transport profile stays the supported route.
 
 ## 1. Revisions and environment
 
@@ -38,7 +38,7 @@ The current digest matches across the Darwin, native Linux, and container record
 | [Physical Mac–Linux][physical] | Scenario passed through SSH | Native processes on separate machines; pending reviewer stop, worker timeout, restart, approval, and negative cases (historical source digest `d70f4dae…`) |
 | [GitHub CI][ci] | Success on hosted macOS and Ubuntu | Build/typecheck, conformance, evidence validation, and loopback demo |
 
-The three local profiles share this protected event order: `milestone.proposed → review.dispatched → review.received → milestone.advanced → tool.denied`. Task identifiers, certificate fingerprints, timings and ports are allowed to differ. The [paired comparison][comparison] verifies source identity, ordered traces, and current Linux-only conformance assertions.
+The three local profiles share this protected event order: `milestone.proposed → review.dispatched → review.received → milestone.advanced → tool.denied`. Task identifiers, certificate fingerprints, timings and ports are allowed to differ. The [paired comparison][comparison] verifies source identity, ordered traces, and the C09-01 and C09-14 conformance assertions (C09-14 is Linux-only).
 
 ### Physical restart and gate behavior
 
@@ -54,7 +54,7 @@ Recorded 2026-11-29 at source digest `d70f4daed88b1644677be67102ebb859375fd2b9fe
 | 20:17:57.359 | Reviewer `reviewing` with no result. Worker `blocked`; milestone `awaiting_review`; zero advances and effects. |
 | 20:17:57.966 | Reviewer stopped. The durable task still had the same ID, digest, attempt, state and no result. |
 | 20:18:16.927 | Worker returned `E_TIMEOUT` while still blocked. Zero advances and effects. |
-| 20:18:18.108 | Restarted reviewer reported ready after the resumed worker started listening. |
+| 20:18:18.108 | Reviewer restart recorded (`restart.restartedAt`). |
 | 20:18:18.166 | Original task completed. The worker's durable advance count was one. The tool veto recorded zero `tool.effect` events. |
 
 This establishes recovery from an observed pending stop and worker timeout for one SQLite-backed workflow. It does not establish distributed exactly-once execution or general behavior under simultaneous crashes, clock skew, or network partitions. The worker timeout under a reviewer outage is fail-closed by design; the taxonomy treats it as an expected denial, not a defect.
@@ -90,11 +90,11 @@ The unchanged upstream `permission-gate.ts` from Pi commit `fb0fe823539f6d04850f
 | Native Linux | 234.4 ms | 259.4 ms | 2 / 1 ms | 106,956 KiB | 1,053.6 / 92.1 ms |
 | Linux container | 45.7 ms | 90.9 ms | 0 / 0 ms | 122,084 KiB | 338.1 / 67.2 ms |
 
-Startup covers worker initialization through extension activation. Review latency is proposal through acceptance of the signed result. Policy timings are per milestone decision at millisecond resolution; a zero means below the measured resolution. CPU and peak RSS cover the demo process, including both logical kernels. Each row is one observation under a different host/runtime profile; these figures do not establish comparative performance, throughput or tail latency.
+Values are rounded to 0.1 ms and RSS to the nearest KiB. Startup covers worker initialization through extension activation. Review latency is proposal through acceptance of the signed result. Policy timings are per milestone decision at millisecond resolution; a zero means below the measured resolution. CPU and peak RSS cover the demo process, including both logical kernels. Each row is one observation under a different host/runtime profile; these figures do not establish comparative performance, throughput or tail latency.
 
 ## 3. Direct-LAN failure and follow-up
 
-The original [direct-LAN probe][direct-lan] timed out. A follow-up separated ordinary LAN reachability from admission on the new inbound service port:
+The original [direct-LAN probe][direct-lan] timed out. The table below is an operator observation log from a follow-up that separated ordinary LAN reachability from admission on the new inbound service port; only the original probe JSON is retained as a record, so treat the rows as unrecorded observations rather than machine-verified evidence:
 
 | Diagnostic | Result |
 |---|---|
@@ -104,7 +104,7 @@ The original [direct-LAN probe][direct-lan] timed out. A follow-up separated ord
 | Linux self-connection to a temporary listener bound to its LAN address | Returned the expected response |
 | Mac to that same listener, with the system route and with each interface explicitly selected | All three attempts timed out |
 | Linux interface capture filtered to the test connection | Incoming TCP SYNs from both Mac addresses; no SYN-ACK or reset during the sample |
-| Linux firewall status | UFW active, default-deny inbound; no matching per-packet UFW log was available for this sample |
+| Linux firewall status | UFW reported active with default-deny inbound; no matching per-packet UFW log was available for this sample |
 
 **Interpretation:** The TCP requests reached the Linux network interface. A broken route or non-listening application does not fit those observations. Default-deny host ingress is the leading explanation. The capture did not identify an individual filtering rule or prove that UFW was the only relevant policy layer.
 
@@ -165,7 +165,7 @@ Record: `self-kernel/evidence/opencode-native/latest.json`.
 - Real `@opencode/sdk` 2.4.3 in-process host. The native custom tool writes an in-memory marker only.
 - Five standalone decision cases and five kernel-bridged cases agree.
 - A configured deny is final; the SDK reports `Permission denied: self_fixture_marker`.
-- Three fault cases — worker exit, timeout, and malformed reply — each deny with zero markers.
+- Three fault cases — worker exit, timeout, and malformed reply — each fail closed with `Kernel authorization unavailable` and zero markers.
 - A same-provider `experimental.model.resolve` control resolves `route-entry` → `scripted`, and the request carries `scripted`.
 - No claim about built-in tools or the installed CLI.
 

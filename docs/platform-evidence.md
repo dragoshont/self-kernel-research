@@ -26,7 +26,7 @@ Status: **PASSED at an earlier revision** (source digest `d70f4daed88b1644677be6
 - Worker: macOS arm64, Node 26.10.0.
 - Reviewer: Ubuntu 24.04.5, native Linux x86-64, Node 22.23.1.
 - Both kernel processes ran natively on their respective machines.
-- App endpoints used SSH-forwarded loopback addresses. A raw TCP probe to the LAN address timed out.
+- App endpoints used SSH-forwarded loopback addresses. A raw TCP probe to the LAN address timed out. The retained `ssh-tunnel.log` for run 1 records pre-start retries only, not the established forward; the transport is asserted by each run's `latest.json`, not inferred from that log.
 - The reviewer stopped with no result recorded. The Mac worker hit its deadline without advancing. Both sides restarted; the worker resumed the same task, snapshot digest and attempt, and advanced exactly once.
 - Missing evidence, duplicate, forged, self and stale results, and an unpaired TLS client were rejected.
 
@@ -47,7 +47,7 @@ Status: **PASSED — one headless native comparison** on all three profiles. The
 
 ## Loopback measurements
 
-These are single runs with different hosts and runtimes, not comparative performance estimates. Startup measures worker initialization through extension activation. Review latency covers proposal through acceptance of the signed result. Milestone policy timings are wall-clock measurements at millisecond resolution. Process peak memory and CPU include both logical kernels in the demo.
+These are single runs with different hosts and runtimes, not comparative performance estimates. Values are rounded to 0.1 ms and RSS to the nearest KiB. Startup measures worker initialization through extension activation. Review latency covers proposal through acceptance of the signed result. Milestone policy timings are wall-clock measurements at millisecond resolution. Process peak memory and CPU include both logical kernels in the demo.
 
 | Profile | Worker startup | Review latency | Policy decisions (review / Pi) | Peak RSS | User / system CPU |
 |---|---:|---:|---:|---:|---:|
