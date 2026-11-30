@@ -17,6 +17,10 @@ Source digest `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620`
 | pending | 5 | worker killed in `awaiting_review`; `--resume` completed to one advance and one effect |
 | reject control | 1 | rejected source; zero advances and zero applied effects |
 
+## Reading the record
+
+`totals.pairs` counts advance pairs only (20 + 5 + 5 = 30). The `pairs` array has 31 entries because it also carries the reject control, and `totals.passed` counts all 31 entries; `totals.rejectControls` separates the control from the advance pairs.
+
 ## Boundary
 
 The effect is written by a separate executor that reconciles committed `advanced` transitions into an idempotency-keyed sink. It is not part of the kernel transaction. Exactly-once is observed at the sink ledger: the forced post-sink crash makes the retry a duplicate delivery, and the sink records `distinct=1` for each `(runId:milestoneId)`. The counts are raw observations, not a reliability distribution.
