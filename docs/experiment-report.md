@@ -16,10 +16,10 @@ The outstanding failure was **direct TCP to the new Linux test listener**. Follo
 
 | Item | Recorded value |
 |---|---|
-| Implementation | [self-kernel at `f17c2e7`][implementation]; first public evidence at `a565d87`/`cb10a49` |
+| Implementation | [self-kernel at `13d71e9`][implementation]; first public evidence at `a565d87`/`cb10a49` |
 | Research records | [self-kernel-research at `main`][research] |
-| Current evidence source digest | `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` (2026-11-30) |
-| Superseded reference digests | `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30 refresh) and `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29), retained for lineage |
+| Current evidence source digest | `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250` (2026-11-30) |
+| Superseded reference digests | `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30 refreshes) and `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29), retained for lineage |
 | Digest scope | Canonical relative paths and raw bytes of package metadata, lockfile, TypeScript/Vitest configuration, `packages/`, and `scripts/` |
 | Darwin | arm64, Darwin kernel 27.2.0, Node 26.10.0 |
 | Native Linux | Ubuntu 24.04.5, x86-64, Linux 6.8.0-149-generic, Node 22.23.1 |
@@ -86,9 +86,9 @@ The unchanged upstream `permission-gate.ts` from Pi commit `fb0fe823539f6d04850f
 
 | Profile | Worker startup | Review latency | Policy decisions: review / Pi | Peak RSS | User / system CPU |
 |---|---:|---:|---:|---:|---:|
-| Darwin | 54.2 ms | 97.4 ms | 0 / 0 ms | 101,280 KiB | 303.5 / 46.5 ms |
-| Native Linux | 249.5 ms | 196.5 ms | 1 / 1 ms | 103,504 KiB | 1,039.3 / 82.8 ms |
-| Linux container | 47.7 ms | 95.4 ms | 1 / 0 ms | 122,184 KiB | 335.1 / 76.5 ms |
+| Darwin | 52.9 ms | 95.7 ms | 0 / 0 ms | 100,256 KiB | 291.2 / 43.7 ms |
+| Native Linux | 234.4 ms | 259.4 ms | 2 / 1 ms | 106,956 KiB | 1,053.6 / 92.1 ms |
+| Linux container | 45.7 ms | 90.9 ms | 0 / 0 ms | 122,084 KiB | 338.1 / 67.2 ms |
 
 Startup covers worker initialization through extension activation. Review latency is proposal through acceptance of the signed result. Policy timings are per milestone decision at millisecond resolution; a zero means below the measured resolution. CPU and peak RSS cover the demo process, including both logical kernels. Each row is one observation under a different host/runtime profile; these figures do not establish comparative performance, throughput or tail latency.
 
@@ -141,7 +141,7 @@ The report contains no private keys, runtime databases, personal paths, SSH dest
 
 ## 6. 2026-11-30 evidence refresh
 
-**Historical for platform counts and Experiments A–C:** superseded by §7 at source digest `e7f87119…`. The digest lineage and the fixes below remain part of the record.
+**Historical for platform counts and Experiments A–C:** superseded by §7. The digest lineage and the fixes below remain part of the record.
 
 The reference evidence was re-recorded end to end at source digest `cad80272…`, superseding the same-day run at `0e3fd892…`, which had itself replaced the 2026-11-29 paired run `d70f4da…`:
 
@@ -156,7 +156,7 @@ The reference evidence was re-recorded end to end at source digest `cad80272…`
 
 ## 7. 2026-11-30 A/B/C evidence refresh
 
-Recorded from implementation source digest `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505`. Evidence files live in `self-kernel/evidence/`. This supersedes the `cad80272…` platform counts and Experiment A bullet in §6.
+Recorded from implementation source digest `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`. Evidence files live in `self-kernel/evidence/`. This supersedes the `cad80272…` platform counts and Experiment A bullet in §6.
 
 ### A — native OpenCode permission and fault behavior
 
@@ -190,6 +190,7 @@ Record: `self-kernel/evidence/experiments/experiment-c.json`.
 - Deny-all was verified through `session.get` before any prompt.
 - 2/2 lanes pass against the host-recorded effective model; 7/7 zero-funded negative controls pass.
 - Gate probes run in-process and separately from generation.
+- The record names source revision `fce50c1` with `sourceDirty=false`; the evidence commit `13d71e9` carries the same digest `939f0fa4…`. `sourceDirty` covers only the digest's source-of-truth paths, so writing evidence cannot mark a clean tree dirty.
 - No cross-provider or second-model live claim.
 
 ### Platform refresh
@@ -215,23 +216,23 @@ Darwin typecheck exited 0. The two Darwin skips are the Linux-only C09-14 checks
 [charter-8]: ../RESEARCH.md#8-what-the-mandatory-review-demo-must-actually-prove
 [charter-9]: ../RESEARCH.md#9-portability-and-conformance-tests-suggested-by-the-research
 [charter-12]: ../RESEARCH.md#12-architecture-charter-and-addition-to-the-overnight-assignment
-[implementation]: https://github.com/dragoshont/self-kernel/tree/f17c2e7
-[impl-conformance]: https://github.com/dragoshont/self-kernel/blob/f17c2e7/docs/conformance.md
+[implementation]: https://github.com/dragoshont/self-kernel/tree/13d71e9
+[impl-conformance]: https://github.com/dragoshont/self-kernel/blob/13d71e9/docs/conformance.md
 [research]: https://github.com/dragoshont/self-kernel-research/tree/main
 [provenance]: provenance.md
 [container-x64]: ../evidence/linux-container/2026-11-29-x86-64/latest.json
-[darwin]: https://github.com/dragoshont/self-kernel/blob/f17c2e7/evidence/latest.json
-[linux]: https://github.com/dragoshont/self-kernel/blob/f17c2e7/evidence/native-linux/latest.json
+[darwin]: https://github.com/dragoshont/self-kernel/blob/13d71e9/evidence/latest.json
+[linux]: https://github.com/dragoshont/self-kernel/blob/13d71e9/evidence/native-linux/latest.json
 [container]: ../evidence/linux-container/latest.json
 [physical]: ../evidence/physical-mac-linux/2026-11-29-run2/latest.json
 [direct-lan]: ../evidence/physical-mac-linux/2026-11-29-run2/direct-lan.json
-[comparison]: https://github.com/dragoshont/self-kernel/blob/f17c2e7/evidence/platform-comparison.json
-[pi-test]: https://github.com/dragoshont/self-kernel/blob/f17c2e7/packages/conformance/test/pi-native.test.ts
+[comparison]: https://github.com/dragoshont/self-kernel/blob/13d71e9/evidence/platform-comparison.json
+[pi-test]: https://github.com/dragoshont/self-kernel/blob/13d71e9/packages/conformance/test/pi-native.test.ts
 [ci]: https://github.com/dragoshont/self-kernel/actions/runs/46395636369
 [adr]: adr-0001-extension-boundary.md
-[contract]: https://github.com/dragoshont/self-kernel/blob/f17c2e7/docs/contract.md
-[conformance]: https://github.com/dragoshont/self-kernel/blob/f17c2e7/docs/conformance.md
-[claims]: https://github.com/dragoshont/self-kernel/blob/f17c2e7/docs/claim-to-evidence.md
+[contract]: https://github.com/dragoshont/self-kernel/blob/13d71e9/docs/contract.md
+[conformance]: https://github.com/dragoshont/self-kernel/blob/13d71e9/docs/conformance.md
+[claims]: https://github.com/dragoshont/self-kernel/blob/13d71e9/docs/claim-to-evidence.md
 [wasm]: wasm-evaluation.md
 [standards]: comparison-existing-standards.md
 [review]: adversarial-review.md

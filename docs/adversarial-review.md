@@ -67,7 +67,7 @@ The independent review found that the RPC client accepted malformed version and 
 
 ## Resolution status (2026-11-30)
 
-Recorded at source digest `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505`; raw A/B/C records are in `self-kernel/evidence/`, summarised in [experiment report §7](experiment-report.md#7-2026-11-30-abc-evidence-refresh).
+Recorded at source digest `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`; raw A/B/C records are in `self-kernel/evidence/`, summarised in [experiment report §7](experiment-report.md#7-2026-11-30-abc-evidence-refresh).
 
 | Ref | Fix | File-level pointer | Earlier finding closed |
 |---|---|---|---|
@@ -79,6 +79,8 @@ Recorded at source digest `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c25
 | R6 | Partial `--lane` coverage cannot claim live proof. | `scripts/experiment-c.ts` | Medium: "The evidence checks and publication labels span different scopes"; C claim labelling |
 | R7 | Experiment B restarts are non-vacuous; reviewer identity is verified from the kernel's own `peers` table; matched inputs share `kernelId`/`workerIdentity` and one per-pair key; the dead `harness.no-unexpected-errors` invariant is removed. | `scripts/experiment-b-runner.ts`; `packages/conformance/test/workflow-comparison.test.ts` | B acceptance: matched input, fixed pending restart, reviewer binding; "Audit discipline" |
 | R8 | Evidence validation requires `evidence/experiments/experiment-b.json` and `experiment-c.json` and checks digests, schema, invariants, lanes, transport and claim boundary. | `scripts/validate-evidence.ts` | Medium: evidence checks span different scopes; "Freeze and independently review the evidence pack" |
+
+A final evidence-integrity pass narrowed the Experiment B stderr filter to the exact Node notice shapes, scoped Experiment C's `sourceDirty` check to the digest's source-of-truth paths, and made validation bind Experiment C's lanes and coverage to the manifest and require the exact seven negative controls. All records were then re-recorded at digest `939f0fa4…` (`self-kernel` commit `13d71e9`).
 
 Experiment A now exercises the native custom-tool bridge on real `@opencode/sdk` 2.4.3: five standalone and five bridged decisions agree, configured deny is final (`Permission denied: self_fixture_marker`), and exit, timeout and malformed-reply faults deny with zero markers. This closes the High "approved bridge is missing" and "native OpenCode effect claim is unsupported" findings for that named custom tool only; built-in tools and the installed CLI remain outside the claim. Experiments B and C have now run, superseding the "have not run" verdict above; the independent reviewer sign-off is still due. The physical Mac–Linux runs remain historical at `d70f4dae…` (restart run 2) and `e04fda57…` (run 1).
 

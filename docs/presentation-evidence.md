@@ -1,6 +1,6 @@
 # Presentation evidence: one kernel policy boundary
 
-**Claim:** A TypeScript/Node kernel can require a qualifying review before a named durable transition and deny an unauthorized tool action before its effect; the A/B/C records below are the current evidence at source digest `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505`.
+**Claim:** A TypeScript/Node kernel can require a qualifying review before a named durable transition and deny an unauthorized tool action before its effect; the A/B/C records below are the current evidence at source digest `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`.
 
 Raw records live in `self-kernel/evidence/`. Details and limitations are in the [experiment report §7](experiment-report.md#7-2026-11-30-abc-evidence-refresh).
 
