@@ -4,7 +4,7 @@ Evidence is scoped to the runtime source digest printed by `scripts/source-diges
 
 ## Current runtime runs
 
-All current runs used source digest `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44` (recorded 2026-11-30; every record names that digest, and the experiment records also name implementation revision `1365596`). They supersede the earlier same-day refreshes at `385c09b7…`, `939f0fa4…`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13`, and the 2026-11-29 paired run at `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8`, all retained as historical. The artifact symlink-rejection check is no longer platform-gated, so hosts that cannot create symlinks fail the conformance test instead of silently skipping it.
+All current runs used source digest `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44` (recorded 2026-11-30; every record names that digest, and the Experiment A3, B3 and C records also name implementation revision `1365596`). They supersede the earlier same-day refreshes at `385c09b7…`, `939f0fa4…`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13`, and the 2026-11-29 paired run at `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8`, all retained as historical. The artifact symlink-rejection check is no longer platform-gated, so hosts that cannot create symlinks fail the conformance test instead of silently skipping it.
 
 | Attribute | Darwin | Native Linux |
 |---|---|---|

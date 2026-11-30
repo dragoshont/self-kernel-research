@@ -21,7 +21,7 @@ Start with the [platform results](docs/platform-evidence.md), [physical restart 
 
 Every claim is tied to a source digest, command/test, environment and transport profile:
 
-- current source digest: `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44` (2026-11-30; every record names that digest and the experiment records also name implementation revision `1365596`), superseding `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620`, `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30 refreshes) and `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29);
+- current source digest: `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44` (2026-11-30; every record names that digest and the Experiment A3, B3 and C records also name implementation revision `1365596`), superseding `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620`, `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30 refreshes) and `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29);
 - historical physical digests: run 1 `e04fda57…`; restart run 2 `d70f4dae…`. See the [record for each run](docs/platform-evidence.md#physical-mac--linux-run).
 - physical path boundary: native Mac and Linux kernel processes over SSH-forwarded loopback, not direct LAN and not Kubernetes.
 

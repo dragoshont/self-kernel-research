@@ -1,6 +1,6 @@
 # Executed evidence
 
-All current records in this directory share source digest `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44` (2026-11-30; every record names that digest and the experiment records also name implementation revision `1365596`) unless a record names its own historical digest. The paired records are summarised by [`platform-comparison.json`](platform-comparison.json); the Linux container run is under [`linux-container/`](linux-container/latest.json).
+All current records in this directory share source digest `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44` (2026-11-30; every record names that digest and the Experiment A3, B3 and C records also name implementation revision `1365596`) unless a record names its own historical digest. The paired records are summarised by [`platform-comparison.json`](platform-comparison.json); the Linux container run is under [`linux-container/`](linux-container/latest.json).
 
 ## Runtime records
 
