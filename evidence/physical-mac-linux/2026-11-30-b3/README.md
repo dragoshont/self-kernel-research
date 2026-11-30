@@ -19,4 +19,4 @@ Source digest `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620`
 
 ## Boundary
 
-The effect is written by a separate executor that reconciles committed `advanced` transitions into an idempotency-keyed sink. It is not part of the kernel transaction. Exactly-once is observed at the sink ledger: the forced post-sink crash makes the retry a duplicate delivery, and the sink records one key per `(runId:milestoneId)`. The counts are raw observations, not a reliability distribution.
+The effect is written by a separate executor that reconciles committed `advanced` transitions into an idempotency-keyed sink. It is not part of the kernel transaction. Exactly-once is observed at the sink ledger: the forced post-sink crash makes the retry a duplicate delivery, and the sink records `distinct=1` for each `(runId:milestoneId)`. The counts are raw observations, not a reliability distribution.

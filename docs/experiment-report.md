@@ -26,7 +26,7 @@ The outstanding failure was **direct TCP to the new Linux test listener**. The [
 | Container | Docker 29.5.2 (Colima, Apple Silicon), arm64, Alpine/Node 26.10.0; the earlier [x86-64 record][container-x64] under Docker 29.1.3 is retained |
 | Native Pi | `@earendil-works/pi-coding-agent` and `@earendil-works/pi-ai` 1.7.0; upstream extension and MIT license pinned, described in [provenance][provenance] |
 
-The current digest matches across the Darwin, native Linux, and container records, and the [paired comparison][comparison] reports no failures. The physical two-machine runs are retained under their own runtime digests as historical evidence; they predate the current source digest and have not been re-run at it.
+The current digest matches across the Darwin, native Linux, and container records, and the [paired comparison][comparison] reports no failures. The historical 2026-11-29 restart runs are retained under their own runtime digests and have not been re-run; Experiment B3 is a separate two-machine effect experiment at the current digest.
 
 ## 2. What was exercised
 
@@ -86,9 +86,9 @@ The unchanged upstream `permission-gate.ts` from Pi commit `fb0fe823539f6d04850f
 
 | Profile | Worker startup | Review latency | Policy decisions: review / Pi | Peak RSS | User / system CPU |
 |---|---:|---:|---:|---:|---:|
-| Darwin | 52.9 ms | 95.7 ms | 0 / 0 ms | 100,256 KiB | 291.2 / 43.7 ms |
-| Native Linux | 234.4 ms | 259.4 ms | 2 / 1 ms | 106,956 KiB | 1,053.6 / 92.1 ms |
-| Linux container | 45.7 ms | 90.9 ms | 0 / 0 ms | 122,084 KiB | 338.1 / 67.2 ms |
+| Darwin | 53.5 ms | 94.9 ms | 0 / 1 ms | 100,720 KiB | 299.3 / 45.1 ms |
+| Native Linux | 245.7 ms | 229.3 ms | 5 / 1 ms | 103,748 KiB | 1,014.4 / 96.1 ms |
+| Linux container | 51.7 ms | 102.0 ms | 1 / 0 ms | 122,840 KiB | 441.4 / 119.6 ms |
 
 Values are rounded to 0.1 ms and RSS to the nearest KiB. Startup covers worker initialization through extension activation. Review latency is proposal through acceptance of the signed result. Policy timings are per milestone decision at millisecond resolution; a zero means below the measured resolution. CPU and peak RSS cover the demo process, including both logical kernels. Each row is one observation under a different host/runtime profile; these figures do not establish comparative performance, throughput or tail latency.
 
@@ -234,9 +234,9 @@ Record: `self-kernel/evidence/experiments/experiment-a3.json`.
 Record: `self-kernel/evidence/experiments/experiment-b3.json`, also retained as [`physical-mac-linux/2026-11-30-b3/latest.json`](../evidence/physical-mac-linux/2026-11-30-b3/latest.json).
 
 - macOS arm64/Node 26.10.0 reviewer and orchestrator; native Linux x86-64/Node 22.23.1 worker. Review and effect crossed the boundary over SSH-forwarded loopback mTLS (`-L 9443`, `-R 9444`, `-R 18080`).
-- 30/30 advance pairs plus one reject control passed: 20 normal, 5 after-advance `SIGKILL` (exit 137) and 5 worker kills while `awaiting_review`.
+- 30/30 advance pairs plus one reject control passed: 20 normal, 5 after-advance `SIGKILL` (exit 137) and 5 harness kills while `awaiting_review` (the record stores the durable pre-resume state).
 - A worker-side executor reconciles the kernel's committed `advanced` transitions into an idempotency-keyed HTTP sink on the reviewer machine. The effect is outside the kernel transaction.
-- Every pair produced exactly one distinct sink key. The executor's forced crash after the sink write made its rerun a duplicate delivery; the sink applied one effect per `(runId:milestoneId)` and recorded the retry as a duplicate.
+- The sink recorded `distinct=1` for every pair. The executor's forced crash after the sink write made its rerun a duplicate delivery; the sink applied one effect per `(runId:milestoneId)` and recorded the retry as a duplicate.
 - The pending pairs resumed the same task to one advance and one effect. The reject control produced zero advances and zero effects.
 - A setup-time failure (worker killed during the reviewer's artifact fetch) produced a signed reject with zero effects and is recorded as a deliberate negative, not counted among the advance pairs.
 

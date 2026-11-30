@@ -63,9 +63,9 @@ These are single runs with different hosts and runtimes, not comparative perform
 
 | Profile | Worker startup | Review latency | Policy decisions (review / Pi) | Peak RSS | User / system CPU |
 |---|---:|---:|---:|---:|---:|
-| Darwin | 52.9 ms | 95.7 ms | 0 / 0 ms | 100,256 KiB | 291.2 / 43.7 ms |
-| Native Linux | 234.4 ms | 259.4 ms | 2 / 1 ms | 106,956 KiB | 1,053.6 / 92.1 ms |
-| Linux container | 45.7 ms | 90.9 ms | 0 / 0 ms | 122,084 KiB | 338.1 / 67.2 ms |
+| Darwin | 53.5 ms | 94.9 ms | 0 / 1 ms | 100,720 KiB | 299.3 / 45.1 ms |
+| Native Linux | 245.7 ms | 229.3 ms | 5 / 1 ms | 103,748 KiB | 1,014.4 / 96.1 ms |
+| Linux container | 51.7 ms | 102.0 ms | 1 / 0 ms | 122,840 KiB | 441.4 / 119.6 ms |
 
 ## Evidence invariant
 
