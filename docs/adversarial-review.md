@@ -84,6 +84,23 @@ A final evidence-integrity pass narrowed the Experiment B stderr filter to the e
 
 Experiment A now exercises the native custom-tool bridge on real `@opencode/sdk` 2.4.3: five standalone and five bridged decisions agree, configured deny is final (`Permission denied: self_fixture_marker`), and exit, timeout and malformed-reply faults fail closed with `Kernel authorization unavailable` and zero markers. This closes the High "approved bridge is missing" and "native OpenCode effect claim is unsupported" findings for that named custom tool only; built-in tools and the installed CLI remain outside the claim. Experiments B and C have now run, superseding the "have not run" verdict above; the bounded A/B/C pack passed an independent sign-off review on 2026-11-30. The physical Mac–Linux runs remain historical at `d70f4dae…` (restart run 2) and `e04fda57…` (run 1).
 
+## Phase 3 verification (2026-11-30)
+
+**Snapshot:** implementation `dec559a`, source digest `84e3fb3249348f93703bd79869b57691d365b17248e7bb0738d3c314a042fc97`. Raw records are in `self-kernel/evidence/` and mirrored here; the narrative is [experiment report §8](experiment-report.md#8-2026-11-30-phase-3-installed-cli-two-machine-effect-and-two-model-routing).
+
+| Prior gap | Phase 3 result | Remaining boundary |
+|---|---|---|
+| Experiment A used only an in-process SDK; the installed CLI and built-in tools were outside the claim. | Experiment A3 drives the installed OpenCode CLI `v2.0.31` through a git-installed bridge plugin. A gated allow ran a real file effect, a gated deny preserved its sentinel, the ungated control removed it, a host-native deny blocked before the plugin, and four transport faults denied with zero effect. | One CLI version, one plugin, one host, one fixed policy rule and a scripted prompt. No general harness-compatibility or model-quality claim. |
+| Experiment B protected only the durable milestone transition and had no external effect. | Experiment B3 runs 30 two-machine advance pairs plus a reject control over SSH-forwarded mTLS. A worker-side executor reconciles committed `advanced` transitions into an idempotency-keyed sink; every pair produced one distinct key, including after executor and worker crashes. | The effect is a derived outbox outside the kernel transaction, not an atomic external commit. One sink implementation and one topology. |
+| Experiment C served only one local model and made no second-model live claim. | Experiment C reran with two distinct local models on the installed CLI; both host-recorded effective metadata pairs matched their declared routes, with 2/2 lanes and 7/7 negative controls. | Local models only; no remote cloud-provider claim. Gate probes remain separate from generation. |
+| The evidence validator covered B and C but not installed-CLI or two-machine-effect records. | `scripts/validate-evidence.ts` now rejects A3/B3 records with stale digests, wrong case/pair counts, missing fault outcomes, wrong profile counts or non-passing pairs. | Validation proves record shape and declared observations, not semantic review quality. |
+
+### Negative results retained
+
+- **Session permission resource wildcard is not a shell deny.** During A3 setup, a session permission of `{action:"shell", resource:"*"}` did not deny shell commands; an exact command resource did. `action:"bash"` did not match. With `resource:"*"` the model could bypass a shell restriction by using `write`. The experiment therefore gates the exact command resource and records the wider wildcard as an observed limitation, not as enforcement.
+- **Pending-kill evidence fetch can fail closed.** When the worker was killed while the reviewer was fetching evidence, the reviewer signed `reject` with `evidence_unavailable: read ECONNRESET` and produced zero effects. The B3 pending profile now kills the worker inside the reviewer's configured delay and resumes before the artifact fetch; the earlier failure is recorded as a deliberate negative.
+- **A gated allow still reports host effect `ask`.** The host event says `ask` while the kernel ledger says `allow`; the host's configured allow then executes. Denial is enforced at `evaluate`. The record describes this split rather than presenting it as a native allow.
+
 [audit-impl]: https://github.com/dragoshont/self-kernel/tree/05c9fbd5c8c4f01cbcc3171f2f3424df8079011b
 [audit-research]: https://github.com/dragoshont/self-kernel-research/tree/f4fce9b
 [audit-ci]: https://github.com/dragoshont/self-kernel/actions/runs/46395636369

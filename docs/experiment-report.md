@@ -1,6 +1,6 @@
 # Self-kernel experiment: analyst handoff
 
-**Date:** 2026-11-29, refreshed 2026-11-30  
+**Date:** 2026-11-29, refreshed 2026-11-30 (Phase 3 at `dec559a`)  
 **Decision:** Accept the bounded prototype result. Keep direct-LAN transport open as a separate, unpassed experiment.  
 **Scope:** Original charter [§8: mandatory-review scenario][charter-8], [§9: conformance][charter-9], and [§12: implementation assignment][charter-12].
 
@@ -16,10 +16,10 @@ The outstanding failure was **direct TCP to the new Linux test listener**. The [
 
 | Item | Recorded value |
 |---|---|
-| Implementation | [self-kernel at `13d71e9`][implementation]; first public evidence at `a565d87`/`cb10a49` |
+| Implementation | [self-kernel at `dec559a`][implementation]; first public evidence at `a565d87`/`cb10a49` |
 | Research records | [self-kernel-research at `main`][research] |
-| Current evidence source digest | `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250` (2026-11-30) |
-| Superseded reference digests | `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30 refreshes) and `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29), retained for lineage |
+| Current evidence source digest | `84e3fb3249348f93703bd79869b57691d365b17248e7bb0738d3c314a042fc97` (2026-11-30) |
+| Superseded reference digests | `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30 refreshes) and `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29), retained for lineage |
 | Digest scope | Canonical relative paths and raw bytes of package metadata, lockfile, TypeScript/Vitest configuration, `packages/`, and `scripts/` |
 | Darwin | arm64, Darwin kernel 27.2.0, Node 26.10.0 |
 | Native Linux | Ubuntu 24.04.5, x86-64, Linux 6.8.0-149-generic, Node 22.23.1 |
@@ -213,26 +213,79 @@ Darwin typecheck exited 0. The two Darwin skips are the Linux-only C09-14 checks
 - No re-run of the physical Mac–Linux restart at the current digest; those runs remain historical at `d70f4dae…` (restart run 2) and `e04fda57…` (run 1).
 - No direct-LAN, Kubernetes, broad native-compatibility, sandbox, or external-protocol-conformance claim.
 
+## 8. 2026-11-30 Phase 3: installed CLI, two-machine effect and two-model routing
+
+Recorded from implementation source digest `84e3fb3249348f93703bd79869b57691d365b17248e7bb0738d3c314a042fc97` at `self-kernel` commit `dec559a`. This supersedes §7 for the current counts and for Experiments A3, B3 and C. Historical physical runs remain at their own digests.
+
+### A3 — installed OpenCode CLI with a kernel bridge
+
+Record: `self-kernel/evidence/experiments/experiment-a3.json`.
+
+- The installed OpenCode CLI `v2.0.31` loads a git-installed bridge plugin whose `permission.evaluate` hook calls the kernel over a Unix-socket gateway. An isolated `opencode serve` instance uses private XDG config/data/state and `OPENCODE_PASSWORD`; the operator's service and config are untouched.
+- 14/14 recorded cases passed.
+- A gated allow executed a real `printf` file effect. A gated `rm -rf -- sentinel.txt` was rejected with `permission.rejected` and the sentinel still present. The ungated control executed the same destructive command and removed the sentinel.
+- Five shared decision cases replayed as expected. A host-native exact-command deny blocked before the plugin ran (zero plugin hook calls).
+- Four transport faults — worker `exit`, `timeout`, `malformed` reply and no gateway (`unavailable`) — each denied with zero effect.
+- The CLI prompt and tool execution are real; the policy rule is a fixed test rule. This is not a semantic-quality claim about a live reviewer.
+
+### B3 — two-machine reach with an external effect and crash injection
+
+Record: `self-kernel/evidence/experiments/experiment-b3.json`, also retained as [`physical-mac-linux/2026-11-30-b3/latest.json`](../evidence/physical-mac-linux/2026-11-30-b3/latest.json).
+
+- macOS arm64/Node 26.10.0 reviewer and orchestrator; native Linux x86-64/Node 22.23.1 worker. Review and effect crossed the boundary over SSH-forwarded loopback mTLS (`-L 9443`, `-R 9444`, `-R 18080`).
+- 30/30 advance pairs plus one reject control passed: 20 normal, 5 after-advance `SIGKILL` (exit 137) and 5 worker kills while `awaiting_review`.
+- A worker-side executor reconciles the kernel's committed `advanced` transitions into an idempotency-keyed HTTP sink on the reviewer machine. The effect is outside the kernel transaction.
+- Every pair produced exactly one distinct sink key. The executor's forced crash after the sink write made its rerun a duplicate delivery; the sink applied one effect per `(runId:milestoneId)` and recorded the retry as a duplicate.
+- The pending pairs resumed the same task to one advance and one effect. The reject control produced zero advances and zero effects.
+- A setup-time failure (worker killed during the reviewer's artifact fetch) produced a signed reject with zero effects and is recorded as a deliberate negative, not counted among the advance pairs.
+
+### C — two distinct local models
+
+Record: `self-kernel/evidence/experiments/experiment-c.json`.
+
+- Live pre-request routing on the installed OpenCode CLI `v2.0.31` over two declared task classes.
+- The lanes resolved to two distinct local models: `local-omlx/Qwen3.8-Flash-Next-oQ5e-WLSRefit-MTP` (1,542 ms) and `local-qwen-4b/qwen3-4b-q4` (4,072 ms). Both host-recorded effective provider/model pairs matched their declared routes.
+- Deny-all was verified through `session.get` before prompts. 2/2 lanes and 7/7 zero-funded negative controls passed.
+- Gate probes remain in-process and separate from generation; this is not a remote cloud-provider claim and not native host-to-kernel enforcement of generation.
+
+### Platform refresh
+
+| Profile | Suites | Tests | Passed | Skipped | Failed |
+|---|---:|---:|---:|---:|---:|
+| Darwin arm64, Node 26.10.0 | 42 | 141 | 139 | 2 (C09-14 Linux-only) | 0 |
+| Native Linux x86-64, Node 22.23.1 | 42 | 141 | 141 | 0 | 0 |
+| Linux container, Docker 29.5.2 (Colima) arm64, Alpine/Node 26.10.0 | 42 | 141 | 141 | 0 | 0 |
+
+Darwin typecheck exited 0. The container image ID is recorded separately from the runtime source digest.
+
+### What is not claimed
+
+- No broad installed-harness compatibility: A3 covers one CLI version, one plugin, one host and a fixed policy rule.
+- No atomic external-effect transaction: B3's effect is a derived outbox reconciled after the durable advance, not a write inside the kernel transaction.
+- No production or partition behavior from B3; the transport is SSH-forwarded loopback and the sample sizes are raw counts, not statistics.
+- No remote cloud-provider or cross-provider routing from C; both lanes used local models.
+- No direct-LAN, Kubernetes, sandbox or external-protocol-conformance claim.
+
 [charter-8]: ../RESEARCH.md#8-what-the-mandatory-review-demo-must-actually-prove
 [charter-9]: ../RESEARCH.md#9-portability-and-conformance-tests-suggested-by-the-research
 [charter-12]: ../RESEARCH.md#12-architecture-charter-and-addition-to-the-overnight-assignment
-[implementation]: https://github.com/dragoshont/self-kernel/tree/13d71e9
-[impl-conformance]: https://github.com/dragoshont/self-kernel/blob/13d71e9/docs/conformance.md
+[implementation]: https://github.com/dragoshont/self-kernel/tree/dec559a
+[impl-conformance]: https://github.com/dragoshont/self-kernel/blob/dec559a/docs/conformance.md
 [research]: https://github.com/dragoshont/self-kernel-research/tree/main
 [provenance]: provenance.md
 [container-x64]: ../evidence/linux-container/2026-11-29-x86-64/latest.json
-[darwin]: https://github.com/dragoshont/self-kernel/blob/13d71e9/evidence/latest.json
-[linux]: https://github.com/dragoshont/self-kernel/blob/13d71e9/evidence/native-linux/latest.json
+[darwin]: https://github.com/dragoshont/self-kernel/blob/dec559a/evidence/latest.json
+[linux]: https://github.com/dragoshont/self-kernel/blob/dec559a/evidence/native-linux/latest.json
 [container]: ../evidence/linux-container/latest.json
 [physical]: ../evidence/physical-mac-linux/2026-11-29-run2/latest.json
 [direct-lan]: ../evidence/physical-mac-linux/2026-11-29-run2/direct-lan.json
-[comparison]: https://github.com/dragoshont/self-kernel/blob/13d71e9/evidence/platform-comparison.json
-[pi-test]: https://github.com/dragoshont/self-kernel/blob/13d71e9/packages/conformance/test/pi-native.test.ts
+[comparison]: https://github.com/dragoshont/self-kernel/blob/dec559a/evidence/platform-comparison.json
+[pi-test]: https://github.com/dragoshont/self-kernel/blob/dec559a/packages/conformance/test/pi-native.test.ts
 [ci]: https://github.com/dragoshont/self-kernel/actions/runs/46395636369
 [adr]: adr-0001-extension-boundary.md
-[contract]: https://github.com/dragoshont/self-kernel/blob/13d71e9/docs/contract.md
-[conformance]: https://github.com/dragoshont/self-kernel/blob/13d71e9/docs/conformance.md
-[claims]: https://github.com/dragoshont/self-kernel/blob/13d71e9/docs/claim-to-evidence.md
+[contract]: https://github.com/dragoshont/self-kernel/blob/dec559a/docs/contract.md
+[conformance]: https://github.com/dragoshont/self-kernel/blob/dec559a/docs/conformance.md
+[claims]: https://github.com/dragoshont/self-kernel/blob/dec559a/docs/claim-to-evidence.md
 [wasm]: wasm-evaluation.md
 [standards]: comparison-existing-standards.md
 [review]: adversarial-review.md

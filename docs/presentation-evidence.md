@@ -1,36 +1,35 @@
 # Presentation evidence: one kernel policy boundary
 
-**Claim:** A TypeScript/Node kernel can require a qualifying review before a named durable transition and deny an unauthorized tool action before its effect; the A/B/C records below are the current evidence at source digest `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`.
+**Claim:** A TypeScript/Node kernel can require a qualifying review before a named durable transition, deny an unauthorized tool action before its effect, and enforce the same decision through an installed agent CLI. The Phase 3 records below are current at source digest `84e3fb3249348f93703bd79869b57691d365b17248e7bb0738d3c314a042fc97` (implementation `dec559a`).
 
-Raw records live in `self-kernel/evidence/`. Details and limitations are in the [experiment report §7](experiment-report.md#7-2026-11-30-abc-evidence-refresh).
+Raw records live in `self-kernel/evidence/`. Details and limitations are in the [experiment report §8](experiment-report.md#8-2026-11-30-phase-3-installed-cli-two-machine-effect-and-two-model-routing).
 
 ## The three experiments
 
-**A — native OpenCode permission and fault behavior.** `self-kernel/evidence/opencode-native/latest.json`.
-Real `@opencode/sdk` 2.4.3 in-process host whose native custom tool writes an in-memory marker only. Five standalone decision cases and five kernel-bridged cases agree. A configured deny is final, with SDK text `Permission denied: self_fixture_marker`. Worker exit, timeout and malformed-reply faults each fail closed with `Kernel authorization unavailable` and zero markers. The same-provider `experimental.model.resolve` control resolves `route-entry` → `scripted`, and the request carries `scripted`.
+**A3 — installed OpenCode CLI with a kernel bridge.** `self-kernel/evidence/experiments/experiment-a3.json`.
+Installed OpenCode CLI `v2.0.31` loads a git-installed bridge plugin whose `permission.evaluate` hook calls the kernel over a Unix-socket gateway. 14/14 cases pass. A gated allow executed a real `printf` file effect; a gated destructive command was rejected with `permission.rejected` and the sentinel survived; the ungated control removed it. Five shared decisions replayed, a host-native exact-command deny blocked before the plugin, and `exit`, `timeout`, `malformed` and `unavailable` faults each denied with zero effect.
 
-**B — gated versus ungated procedure.** `self-kernel/evidence/experiments/experiment-b.json`.
-Three matched pairs, one machine, real SQLite saga. The protected effect is the durable milestone transition only; there is no tool executor. Review transport is in-process ES256, and a restart is `Kernel.close()` + `open()` over the same store. Totals: 6 runs, 12 restarts, 30 advance probes, 9 protected transitions. Gated premature/post-rejection effects: 0/0. Ungated control: 3 premature and 3 post-rejection unbound advances. Three approved advances, each exactly once. 14/14 invariants passed.
+**B3 — two-machine gated advance with an external effect.** `self-kernel/evidence/experiments/experiment-b3.json`.
+macOS reviewer and native Linux worker over SSH-forwarded loopback mTLS. 30/30 advance pairs plus a reject control: 20 normal, 5 worker crashes after the durable advance (exit 137) and 5 kills while `awaiting_review` resumed to one advance. A worker-side executor reconciled committed `advanced` transitions into an idempotency-keyed sink on the reviewer machine. Every pair produced exactly one distinct sink key; post-sink executor crashes retried as duplicates. The reject control produced zero advances and zero effects.
 
-**C — live pre-request routing.** `self-kernel/evidence/experiments/experiment-c.json`.
-Installed OpenCode CLI v2.0.31, two declared task classes. At record time only `local-omlx/Qwen3.8-Flash-Next-oQ5e-WLSRefit-MTP` was served, so both lanes resolved to it. Deny-all was verified through `session.get` before any prompt. 2/2 lanes pass against the host-recorded effective model; 7/7 zero-funded negative controls pass. Gate probes run in-process and separately from generation.
+**C — two distinct local models.** `self-kernel/evidence/experiments/experiment-c.json`.
+Installed OpenCode CLI `v2.0.31`, two declared task classes. The lanes resolved to `local-omlx/Qwen3.8-Flash-Next-oQ5e-WLSRefit-MTP` (1,542 ms) and `local-qwen-4b/qwen3-4b-q4` (4,072 ms), and both host-recorded effective metadata pairs matched. Deny-all was verified through `session.get`; 2/2 lanes and 7/7 zero-funded negative controls passed. Gate probes run in-process and separately from generation.
 
 ## Demo sequence
 
-1. **B — gate on versus off.** Show the matched input and verdict, the blocked state across `close()`/`open()`, zero gated premature and post-rejection effects, the ungated 3 + 3 unbound advances, and the three approved advances each exactly once.
-2. **A — same decisions through a native harness.** Show the custom-tool marker, the five standalone/bridged agreements, the final configured deny, and zero markers on exit, timeout and malformed reply.
-3. **C — route before the request.** Show the two task classes, the host-recorded effective model in both lanes, the `session.get` deny-all read-back, and the 7/7 negative controls.
-4. **Historical physical restart.** Show only as historical context at its own digest; it is not a current-digest run.
+1. **A3 — the installed CLI obeys the kernel.** Show the gated allow effect, the denied destructive command with the sentinel intact, the ungated control deleting it, and the four faults denying with zero effect.
+2. **B3 — the boundary crosses machines.** Show one normal pair, the executor crash followed by a duplicate retry with one applied effect, one after-advance crash, one pending-kill resume, and the reject control.
+3. **C — routing before the request.** Show the two task classes, the two distinct host-recorded local models, the `session.get` deny-all read-back, and 7/7 negative controls.
+4. **Historical restart.** Show only as historical context at `d70f4dae…`; it is not a current-digest run.
 
 ## Boundaries
 
-- Experiment B is single-machine; restarts are `Kernel.close()` + `open()` over the same store, not a second machine.
-- Experiment B protects the durable milestone transition only and has no tool executor; it does not establish arbitrary external-effect exactly-once semantics.
-- Experiment C's live run used one served model; there is no cross-provider or second-model live claim. Both fixture lanes also declare that model; distinct-model rejection is exercised only by the synthetic routing tests.
-- Experiment C's gate probes are in-process and separate from generation; they are not native host-to-kernel enforcement of generation.
-- Experiment A covers a native custom tool on SDK 2.4.3 only; built-in tools and the installed CLI are outside the claim.
-- B's results are raw single runs: no statistics and no model-quality claim.
-- The physical Mac–Linux runs are historical at `d70f4dae…` (restart run 2) and `e04fda57…` (run 1); they were not re-run at the current digest.
-- No direct-LAN, Kubernetes, broad native-compatibility, sandbox, or external-protocol-conformance claim is made.
+- A3 covers one installed CLI version, one plugin, one host and a fixed test policy. It is not a broad harness-compatibility or model-quality claim.
+- B3's external effect is derived outside the kernel transaction by a separate executor. It does not establish atomic external exactly-once execution or production partition behavior.
+- B3's 30 pairs are raw counts, not a performance or reliability distribution.
+- C's lanes both used local models; there is no remote cloud-provider live claim.
+- C's gate probes are in-process and separate from generation.
+- The physical restart runs remain historical at `d70f4dae…` (restart run 2) and `e04fda57…` (run 1).
+- No direct-LAN, Kubernetes, sandbox or external-protocol-conformance claim is made.
 
 See the [analyst report](experiment-report.md), [platform evidence](platform-evidence.md) and [adversarial review](adversarial-review.md) for the supporting records.

@@ -1,21 +1,37 @@
 # Executed evidence
 
-This directory contains the [paired Darwin and native Linux records](platform-comparison.json), the [Linux container run](linux-container/latest.json) (2026-11-30, arm64; the earlier [x86-64 run](linux-container/2026-11-29-x86-64/latest.json) is retained), and the [latest recorded physical Mac–Linux restart](physical-mac-linux/2026-11-29-run2/latest.json), retained as historical. The physical run used SSH-forwarded loopback; its [direct-LAN probe](physical-mac-linux/2026-11-29-run2/direct-lan.json) timed out. The physical runs predate the current source digest and are retained as historical; the [earlier run](physical-mac-linux/2026-11-29-run1/latest.json) has its own historical digest.
+All current records in this directory share source digest `84e3fb3249348f93703bd79869b57691d365b17248e7bb0738d3c314a042fc97` (2026-11-30, implementation `dec559a`) unless a record names its own historical digest. The paired records are summarised by [`platform-comparison.json`](platform-comparison.json); the Linux container run is under [`linux-container/`](linux-container/latest.json).
 
-The same source digest also carries the experiment records: [`experiments/experiment-b.json`](experiments/experiment-b.json) (three matched gated/ungated milestone pairs, 14/14 invariants, one machine) and [`experiments/experiment-c.json`](experiments/experiment-c.json) (live pre-request routing, 2/2 lanes, 7/7 negative controls, one served local model at record time — no cross-provider live claim). [`opencode-native/latest.json`](opencode-native/latest.json) is the real OpenCode SDK native-tool record (5 decision cases each bridged to a kernel decision, a separate configured-deny control, 3 faults, same-provider routing control).
+## Runtime records
 
-To regenerate the local records, run from a checkout of [self-kernel](https://github.com/dragoshont/self-kernel):
+- [`latest.json`](latest.json), [`vitest.json`](vitest.json) — Darwin arm64/Node 26.10.0, 139 passed, 2 Linux-only checks skipped;
+- [`native-linux/latest.json`](native-linux/latest.json) — native Linux x86-64/Node 22.23.1, 141 passed;
+- [`linux-container/latest.json`](linux-container/latest.json) — Docker 29.5.2 (Colima) arm64, Alpine/Node 26.10.0, 141 passed; the earlier x86-64 record is retained under [`linux-container/2026-11-29-x86-64/`](linux-container/2026-11-29-x86-64/latest.json);
+- [`opencode-native/latest.json`](opencode-native/latest.json) — OpenCode SDK 2.4.3 native custom-tool record: five native cases bridged to kernel decisions, a configured-deny control, three faults and a same-provider routing control.
+
+## Experiment records
+
+- [`experiments/experiment-a3.json`](experiments/experiment-a3.json) — installed OpenCode CLI `v2.0.31` plus a git-installed bridge plugin: 14/14 cases, real gated allow/deny effects, host-native deny and four fail-closed faults;
+- [`experiments/experiment-b.json`](experiments/experiment-b.json) — three matched gated/ungated milestone pairs on one machine, 14/14 invariants;
+- [`experiments/experiment-b3.json`](experiments/experiment-b3.json) — 30 two-machine advance pairs plus a reject control over SSH-forwarded mTLS, with a derived outbox, after-advance and pending-kill crashes, and one applied idempotency-keyed effect per pair (duplicate deliveries are recorded separately);
+- [`experiments/experiment-c.json`](experiments/experiment-c.json) — live pre-request routing on the installed CLI, two distinct local models, 2/2 lanes and 7/7 zero-funded negative controls.
+
+## Physical Mac ↔ Linux
+
+- [`physical-mac-linux/2026-11-30-b3/latest.json`](physical-mac-linux/2026-11-30-b3/latest.json) — current Phase 3 two-machine effect run at digest `84e3fb32…`.
+- [`physical-mac-linux/2026-11-29-run2/latest.json`](physical-mac-linux/2026-11-29-run2/latest.json) — historical restart run at `d70f4dae…`; its [direct-LAN probe](physical-mac-linux/2026-11-29-run2/direct-lan.json) timed out.
+- [`physical-mac-linux/2026-11-29-run1/latest.json`](physical-mac-linux/2026-11-29-run1/latest.json) — earlier historical run at `e04fda57…`.
+
+The physical runs used SSH-forwarded loopback, not direct LAN and not Kubernetes. The B3 effect is derived outside the kernel transaction; exactly-once is observed at the sink ledger.
+
+## Regenerating the local records
+
+Run from a checkout of [self-kernel](https://github.com/dragoshont/self-kernel):
 
 ```bash
 npm run evidence
 ```
 
-The script executes typecheck, the full Vitest suite, and the loopback two-kernel demo. It writes:
-
-- `latest.json` — environment, exit statuses, test count, claim boundaries and public demo summary;
-- `typecheck.log` — compiler output;
-- `vitest.json` / `vitest.log` — machine-readable and human-readable test output;
-- `local-demo.stdout.json` / `local-demo.stderr.log` — public demo output and errors;
-- `sanitization.log` — files whose machine-local paths, private IP addresses or SSH destinations were redacted.
+The script executes typecheck, the full Vitest suite, and the loopback two-kernel demo. It writes the runtime records above plus `typecheck.log`, `vitest.log`, demo output and `sanitization.log`.
 
 Published records omit runtime private keys, disposable state, and local infrastructure identifiers. Loopback endpoints, source digests, statuses, and public certificate fingerprints are retained.
