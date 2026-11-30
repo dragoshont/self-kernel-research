@@ -4,7 +4,7 @@ Evidence is scoped to the runtime source digest printed by `scripts/source-diges
 
 ## Current runtime runs
 
-All current runs used source digest `84e3fb3249348f93703bd79869b57691d365b17248e7bb0738d3c314a042fc97` (recorded 2026-11-30 at implementation `dec559a`). They supersede the earlier same-day refreshes at `939f0fa4…`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13`, and the 2026-11-29 paired run at `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8`, all retained as historical. The artifact symlink-rejection check is no longer platform-gated, so hosts that cannot create symlinks fail the conformance test instead of silently skipping it.
+All current runs used source digest `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620` (recorded 2026-11-30; records name revision `d73e071`, published at evidence commit `c4b6bda`). They supersede the earlier same-day refreshes at `939f0fa4…`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13`, and the 2026-11-29 paired run at `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8`, all retained as historical. The artifact symlink-rejection check is no longer platform-gated, so hosts that cannot create symlinks fail the conformance test instead of silently skipping it.
 
 | Attribute | Darwin | Native Linux |
 |---|---|---|
@@ -21,7 +21,7 @@ The generated runtime state and private test keys are removed after recording. P
 
 ## Physical Mac ↔ Linux run
 
-Two records exist. The **current** [Experiment B3 run](../evidence/physical-mac-linux/2026-11-30-b3/latest.json) used source digest `84e3fb32…` (implementation `dec559a`, recorded 2026-11-30) and adds 30 gated advance pairs plus a reject control with an external, idempotency-keyed effect. The earlier restart run below remains historical at `d70f4dae…` by design.
+Two records exist. The **current** [Experiment B3 run](../evidence/physical-mac-linux/2026-11-30-b3/latest.json) used source digest `385c09b7…` (recording revision `d73e071`, recorded 2026-11-30) and adds 30 gated advance pairs plus a reject control with an external, idempotency-keyed effect. The earlier restart run below remains historical at `d70f4dae…` by design.
 
 ### Current two-machine effect run (Experiment B3)
 
@@ -46,7 +46,7 @@ The [earlier physical run](../evidence/physical-mac-linux/2026-11-29-run1/latest
 
 ## Linux container path
 
-Status: **PASSED** on 2026-11-30 at source digest `84e3fb3249348f93703bd79869b57691d365b17248e7bb0738d3c314a042fc97`, with Docker 29.5.2 (Colima on Apple Silicon), arm64 and Alpine/Node 26.10.0. Typecheck and all 141 tests passed (42 suites, 0 skipped); the loopback protected trace matched Darwin and native Linux. The recorder runs as the image's unprivileged `node` user. The earlier x86-64 run under Docker 29.1.3 at `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` is retained under [`2026-11-29-x86-64/`](../evidence/linux-container/2026-11-29-x86-64/latest.json).
+Status: **PASSED** on 2026-11-30 at source digest `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620`, with Docker 29.5.2 (Colima on Apple Silicon), arm64 and Alpine/Node 26.10.0. Typecheck and all 141 tests passed (42 suites, 0 skipped); the loopback protected trace matched Darwin and native Linux. The recorder runs as the image's unprivileged `node` user. The earlier x86-64 run under Docker 29.1.3 at `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` is retained under [`2026-11-29-x86-64/`](../evidence/linux-container/2026-11-29-x86-64/latest.json).
 
 - `Dockerfile.linux` (Node 26.10.0 Alpine, immutable `sha256:0b36e8c136b94cd4fcf02188228e76c31ad5872eef3fec8cbd2eee500cfd9e80` base);
 - `scripts/run-linux.sh` (build, conformance, loopback demo, separate evidence output).

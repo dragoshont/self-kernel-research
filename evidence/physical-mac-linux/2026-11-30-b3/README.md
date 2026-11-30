@@ -1,6 +1,6 @@
 # Experiment B3: two-machine gated advance with an external effect
 
-Source digest `84e3fb3249348f93703bd79869b57691d365b17248e7bb0738d3c314a042fc97`, implementation `dec559a`, recorded 2026-11-30. The machine-readable record is [`latest.json`](latest.json); the implementation copy is `self-kernel/evidence/experiments/experiment-b3.json`.
+Source digest `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620`, recording revision `d73e071`; evidence commit `c4b6bda`, recorded 2026-11-30. The machine-readable record is [`latest.json`](latest.json); the implementation copy is `self-kernel/evidence/experiments/experiment-b3.json`.
 
 ## Topology
 

@@ -1,6 +1,6 @@
 # Executed evidence
 
-All current records in this directory share source digest `84e3fb3249348f93703bd79869b57691d365b17248e7bb0738d3c314a042fc97` (2026-11-30, implementation `dec559a`) unless a record names its own historical digest. The paired records are summarised by [`platform-comparison.json`](platform-comparison.json); the Linux container run is under [`linux-container/`](linux-container/latest.json).
+All current records in this directory share source digest `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620` (2026-11-30; records name revision `d73e071`, evidence commit `c4b6bda`) unless a record names its own historical digest. The paired records are summarised by [`platform-comparison.json`](platform-comparison.json); the Linux container run is under [`linux-container/`](linux-container/latest.json).
 
 ## Runtime records
 
@@ -18,7 +18,7 @@ All current records in this directory share source digest `84e3fb3249348f93703bd
 
 ## Physical Mac ↔ Linux
 
-- [`physical-mac-linux/2026-11-30-b3/latest.json`](physical-mac-linux/2026-11-30-b3/latest.json) — current Phase 3 two-machine effect run at digest `84e3fb32…`.
+- [`physical-mac-linux/2026-11-30-b3/latest.json`](physical-mac-linux/2026-11-30-b3/latest.json) — current Phase 3 two-machine effect run at digest `385c09b7…`.
 - [`physical-mac-linux/2026-11-29-run2/latest.json`](physical-mac-linux/2026-11-29-run2/latest.json) — historical restart run at `d70f4dae…`; its [direct-LAN probe](physical-mac-linux/2026-11-29-run2/direct-lan.json) timed out.
 - [`physical-mac-linux/2026-11-29-run1/latest.json`](physical-mac-linux/2026-11-29-run1/latest.json) — earlier historical run at `e04fda57…`.
 

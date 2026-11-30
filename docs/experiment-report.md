@@ -1,6 +1,6 @@
 # Self-kernel experiment: analyst handoff
 
-**Date:** 2026-11-29, refreshed 2026-11-30 (Phase 3 at `dec559a`)  
+**Date:** 2026-11-29, refreshed 2026-11-30 (Phase 3 at `d73e071`)  
 **Decision:** Accept the bounded prototype result. Keep direct-LAN transport open as a separate, unpassed experiment.  
 **Scope:** Original charter [§8: mandatory-review scenario][charter-8], [§9: conformance][charter-9], and [§12: implementation assignment][charter-12].
 
@@ -16,9 +16,9 @@ The outstanding failure was **direct TCP to the new Linux test listener**. The [
 
 | Item | Recorded value |
 |---|---|
-| Implementation | [self-kernel at `dec559a`][implementation]; first public evidence at `a565d87`/`cb10a49` |
+| Implementation | [self-kernel at `d73e071`][implementation] (recording revision; evidence commit `c4b6bda`); first public evidence at `a565d87`/`cb10a49` |
 | Research records | [self-kernel-research at `main`][research] |
-| Current evidence source digest | `84e3fb3249348f93703bd79869b57691d365b17248e7bb0738d3c314a042fc97` (2026-11-30) |
+| Current evidence source digest | `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620` (2026-11-30) |
 | Superseded reference digests | `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30 refreshes) and `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29), retained for lineage |
 | Digest scope | Canonical relative paths and raw bytes of package metadata, lockfile, TypeScript/Vitest configuration, `packages/`, and `scripts/` |
 | Darwin | arm64, Darwin kernel 27.2.0, Node 26.10.0 |
@@ -215,7 +215,7 @@ Darwin typecheck exited 0. The two Darwin skips are the Linux-only C09-14 checks
 
 ## 8. 2026-11-30 Phase 3: installed CLI, two-machine effect and two-model routing
 
-Recorded from implementation source digest `84e3fb3249348f93703bd79869b57691d365b17248e7bb0738d3c314a042fc97` at `self-kernel` commit `dec559a`. This supersedes §7 for the current counts and for Experiments A3, B3 and C. Historical physical runs remain at their own digests.
+Recorded from implementation source digest `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620` at `self-kernel` recording revision `d73e071` (evidence commit `c4b6bda`). This supersedes §7 for the current counts and for Experiments A3, B3 and C. Historical physical runs remain at their own digests.
 
 ### A3 — installed OpenCode CLI with a kernel bridge
 
@@ -227,6 +227,7 @@ Record: `self-kernel/evidence/experiments/experiment-a3.json`.
 - Five shared decision cases replayed as expected. A host-native exact-command deny blocked before the plugin ran (zero plugin hook calls).
 - Four transport faults — worker `exit`, `timeout`, `malformed` reply and no gateway (`unavailable`) — each denied with zero effect.
 - The CLI prompt and tool execution are real; the policy rule is a fixed test rule. This is not a semantic-quality claim about a live reviewer.
+- Limitation: one operator-observed A3 run concurrent with a container image build produced a late-deny on `matrix-rm_rf_leading` (kernel deny recorded, host tool reported completed). The retained record is an isolated 14/14 run and does not claim fail-closed behavior under host CPU starvation.
 
 ### B3 — two-machine reach with an external effect and crash injection
 
@@ -244,7 +245,7 @@ Record: `self-kernel/evidence/experiments/experiment-b3.json`, also retained as 
 Record: `self-kernel/evidence/experiments/experiment-c.json`.
 
 - Live pre-request routing on the installed OpenCode CLI `v2.0.31` over two declared task classes.
-- The lanes resolved to two distinct local models: `local-omlx/Qwen3.8-Flash-Next-oQ5e-WLSRefit-MTP` (1,542 ms) and `local-qwen-4b/qwen3-4b-q4` (4,072 ms). Both host-recorded effective provider/model pairs matched their declared routes.
+- The lanes resolved to two distinct local models: `local-omlx/Qwen3.8-Flash-Next-oQ5e-WLSRefit-MTP` (1,621 ms) and `local-qwen-4b/qwen3-4b-q4` (4,619 ms). Both host-recorded effective provider/model pairs matched their declared routes.
 - Deny-all was verified through `session.get` before prompts. 2/2 lanes and 7/7 zero-funded negative controls passed.
 - Gate probes remain in-process and separate from generation; this is not a remote cloud-provider claim and not native host-to-kernel enforcement of generation.
 
@@ -269,23 +270,23 @@ Darwin typecheck exited 0. The container image ID is recorded separately from th
 [charter-8]: ../RESEARCH.md#8-what-the-mandatory-review-demo-must-actually-prove
 [charter-9]: ../RESEARCH.md#9-portability-and-conformance-tests-suggested-by-the-research
 [charter-12]: ../RESEARCH.md#12-architecture-charter-and-addition-to-the-overnight-assignment
-[implementation]: https://github.com/dragoshont/self-kernel/tree/dec559a
-[impl-conformance]: https://github.com/dragoshont/self-kernel/blob/dec559a/docs/conformance.md
+[implementation]: https://github.com/dragoshont/self-kernel/tree/d73e071
+[impl-conformance]: https://github.com/dragoshont/self-kernel/blob/d73e071/docs/conformance.md
 [research]: https://github.com/dragoshont/self-kernel-research/tree/main
 [provenance]: provenance.md
 [container-x64]: ../evidence/linux-container/2026-11-29-x86-64/latest.json
-[darwin]: https://github.com/dragoshont/self-kernel/blob/dec559a/evidence/latest.json
-[linux]: https://github.com/dragoshont/self-kernel/blob/dec559a/evidence/native-linux/latest.json
+[darwin]: https://github.com/dragoshont/self-kernel/blob/d73e071/evidence/latest.json
+[linux]: https://github.com/dragoshont/self-kernel/blob/d73e071/evidence/native-linux/latest.json
 [container]: ../evidence/linux-container/latest.json
 [physical]: ../evidence/physical-mac-linux/2026-11-29-run2/latest.json
 [direct-lan]: ../evidence/physical-mac-linux/2026-11-29-run2/direct-lan.json
-[comparison]: https://github.com/dragoshont/self-kernel/blob/dec559a/evidence/platform-comparison.json
-[pi-test]: https://github.com/dragoshont/self-kernel/blob/dec559a/packages/conformance/test/pi-native.test.ts
+[comparison]: https://github.com/dragoshont/self-kernel/blob/d73e071/evidence/platform-comparison.json
+[pi-test]: https://github.com/dragoshont/self-kernel/blob/d73e071/packages/conformance/test/pi-native.test.ts
 [ci]: https://github.com/dragoshont/self-kernel/actions/runs/46395636369
 [adr]: adr-0001-extension-boundary.md
-[contract]: https://github.com/dragoshont/self-kernel/blob/dec559a/docs/contract.md
-[conformance]: https://github.com/dragoshont/self-kernel/blob/dec559a/docs/conformance.md
-[claims]: https://github.com/dragoshont/self-kernel/blob/dec559a/docs/claim-to-evidence.md
+[contract]: https://github.com/dragoshont/self-kernel/blob/d73e071/docs/contract.md
+[conformance]: https://github.com/dragoshont/self-kernel/blob/d73e071/docs/conformance.md
+[claims]: https://github.com/dragoshont/self-kernel/blob/d73e071/docs/claim-to-evidence.md
 [wasm]: wasm-evaluation.md
 [standards]: comparison-existing-standards.md
 [review]: adversarial-review.md

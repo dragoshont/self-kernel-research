@@ -86,7 +86,7 @@ Experiment A now exercises the native custom-tool bridge on real `@opencode/sdk`
 
 ## Phase 3 verification (2026-11-30)
 
-**Snapshot:** implementation `dec559a`, source digest `84e3fb3249348f93703bd79869b57691d365b17248e7bb0738d3c314a042fc97`. Raw records are in `self-kernel/evidence/` and mirrored here; the narrative is [experiment report §8](experiment-report.md#8-2026-11-30-phase-3-installed-cli-two-machine-effect-and-two-model-routing).
+**Snapshot:** implementation `d73e071`, source digest `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620`. Raw records are in `self-kernel/evidence/` and mirrored here; the narrative is [experiment report §8](experiment-report.md#8-2026-11-30-phase-3-installed-cli-two-machine-effect-and-two-model-routing).
 
 | Prior gap | Phase 3 result | Remaining boundary |
 |---|---|---|
@@ -99,6 +99,7 @@ Experiment A now exercises the native custom-tool bridge on real `@opencode/sdk`
 
 - **Session permission resource wildcard is not a shell deny.** During A3 setup, a session permission of `{action:"shell", resource:"*"}` did not deny shell commands; an exact command resource did. `action:"bash"` did not match. With `resource:"*"` the model could bypass a shell restriction by using `write`. The experiment therefore gates the exact command resource and records the wider wildcard as an observed limitation, not as enforcement.
 - **Pending-kill evidence fetch can fail closed.** When the worker was killed while the reviewer was fetching evidence, the reviewer signed `reject` with `evidence_unavailable: read ECONNRESET` and produced zero effects. The B3 pending profile now kills the worker inside the reviewer's configured delay and resumes before the artifact fetch; the earlier failure is recorded as a deliberate negative.
+- **One late-deny was observed under concurrent load.** An A3 run concurrent with a container image build recorded a kernel deny for `matrix-rm_rf_leading` while the host tool reported completed. The retained A3 record is an isolated 14/14 run. The observation is listed as an operator report, not a machine record; fail-closed behavior under host CPU starvation is not claimed.
 - **A gated allow still reports host effect `ask`.** The host event says `ask` while the kernel ledger says `allow`; the host's configured allow then executes. Denial is enforced at `evaluate`. The record describes this split rather than presenting it as a native allow.
 
 [audit-impl]: https://github.com/dragoshont/self-kernel/tree/05c9fbd5c8c4f01cbcc3171f2f3424df8079011b
