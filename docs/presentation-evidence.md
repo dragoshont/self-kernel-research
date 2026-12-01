@@ -1,4 +1,8 @@
-# Presentation evidence: one kernel policy boundary
+# Keep your coding tool. Can you take its approval rule with you?
+
+**Opening shot:** Show two terminal lines from the [offline replay](../scripts/replay-talk.ts). Without the bridge, the disposable file is gone. With the bridge, it still contains `still here`. Ask: *If your team changes coding tools tomorrow, what would it take to keep that promise?* This is a real installed-host shell experiment. The durable review experiment that follows is separate.
+
+**Why an open specification matters:** The developer writing a rule, the team running the coding tool, and the person reviewing the work need to agree on what “approved” means. They need not buy the same model or use the same UI. A useful specification gives each of them an observable test: which version was approved, by whom, and which action could still happen after a denial? A tool that can only show a warning can participate as an observer. It cannot advertise that warning as a veto.
 
 **Engineering problem:** A component can load in a different harness and still lose the behavioral guarantee it was written to enforce. This prototype asks whether an adapter can preserve a named decision at the point where a host performs the effect.
 
@@ -20,6 +24,26 @@ flowchart LR
 
 The [experimental contract](https://github.com/dragoshont/self-kernel/blob/4bfb74b/docs/contract.md) separates policy decisions from effect execution, manifest requests from host grants, and signed review results from durable progression. Kubernetes admission is a precedent for placing a decision before an effect; LSP is a precedent for a reusable protocol seam; VS Code and RPC plugins are precedents for extension boundaries. See the [ADR](adr-0001-extension-boundary.md) and [standards comparison](comparison-existing-standards.md). The installed-CLI experiment exercises permission authority over the named shell call. The reference kernel owns review progression; the diagram does not imply that OpenCode owns the same milestone state.
 
+### How someone else could extend it
+
+Consider a release team that requires independent review for a `release` milestone but lets ordinary drafts proceed. This is an adoption example, not a claim that the prototype protects a production deployment. The existing [review module](https://github.com/dragoshont/self-kernel/blob/fae49f8/packages/modules/review-policy/src/index.ts) already accepts `{ milestones: ["release"], evidence: ["snapshot-digest", "test-trace"] }`. The rule asks for review; the kernel owns the frozen version and the decision to advance. Naming `test-trace` requests evidence; it does not prove that the tests are good.
+
+| Who extends what? | Smallest useful contribution | How a consumer can tell it works |
+|---|---|---|
+| A policy author | Supply a `policy.evaluate.v1` extension that can allow, deny, or defer a named action. Declare its required capabilities. | Change the rule while holding the host and input fixed. Observe the corresponding change in the protected effect. A denied required capability must not quietly activate the rule. |
+| A harness author | Connect one supported **before-effect** hook. Identify the exact operation the harness can prevent and which paths are outside it. | Attempt the same action with and without the adapter. Inspect the file or transition itself; a matching message is insufficient. |
+| A team adopting review | Keep its existing harness. Use the kernel as a sidecar for one protected operation, or implement the relevant contract independently. | A sidecar demonstration tests integration. A separate publisher now exercises an unchanged extension with its own barrier and effects. The public contract still does not support a full signed-review comparison without implementation-specific pairing setup. |
+
+**When is the kernel worth adopting?** If the only requirement is to deny one shell command in one tool, start with that tool’s native permission setting; the A3 native-deny control already worked. The case for a common kernel is stronger when the rule must survive a host change, bind approval to immutable work, or remain enforced while an independent reviewer or worker restarts. The experiments demonstrate parts of that case; they do not measure a reduction in integration cost.
+
+### What a second implementer learned
+
+The new independent-host experiment takes the public spec and the unchanged review extension and uses them in a small release publisher. The publisher does not call the reference gate or store. The protected effect is a catalog row containing the frozen bytes, committed with its receipt in the same SQLite transaction. Killing the worker before commit left zero publications. Killing it after commit but before the reply left one; replay added none. This is a local catalog experiment, separate from the installed OpenCode and Mac/Linux runs.
+
+For a reproducible offline shot, run `node --import tsx scripts/independent-host/demo.ts --compare-reference --crash-checks` in a built implementation checkout. Show the catalog and commit counts in `crashEvidence` and the `INDEPENDENT_PASSED_REFERENCE_PARTIAL` result together. The word “partial” is the spec finding the talk should explain.
+
+The handoff also exposed two gaps worth showing on a slide. First, the unchanged extension imports an error class from `@self/kernel`, which loads reference modules even though the publisher never invokes them. Second, the public reference facade could not establish durable reviewer pairing for the comparison, so the two hosts could not execute a full signed-review matrix through public APIs alone. The publisher's pinned key verifier is also distinct from the reference certificate and mTLS profile. The next specification revision should give extension authors a runtime-neutral lifecycle/error API and define a reviewer onboarding profile. Those are concrete changes an adopter can evaluate; neither is implied by the working demo.
+
 ## The three experiments
 
 **A3 — installed OpenCode CLI with a kernel bridge.** `self-kernel/evidence/experiments/experiment-a3.json`.
@@ -35,19 +59,17 @@ Installed OpenCode CLI `v2.0.31`, two declared task classes. The lanes resolved 
 
 ## Five-minute recording script
 
-Use the [recorded publication](https://github.com/dragoshont/self-kernel/tree/4bfb74b048950e77ae4a2ecf6349878ab7b8ad83/evidence). From an implementation checkout, select the records without changing the branch or starting a model:
+From a research checkout containing commit `45506e4`, run the [replay](../scripts/replay-talk.ts) with Node 22.19 or later and Git. It reads the pinned publication rather than the working tree; no network, credentials, model call, or file mutation is needed:
 
 ```sh
-for experiment in a3 b3 b4 c; do
-  git show "4bfb74b:evidence/experiments/experiment-$experiment.json" > "phase3-$experiment.json"
-done
+node --experimental-strip-types scripts/replay-talk.ts
 ```
 
-1. **0:00–0:40 — Explain the boundary.** Show the diagram. A policy decision precedes the named effect; a qualifying signed review is consumed at the durable transition.
+1. **0:00–0:40 — Show the file.** Start with the two replay lines, then point to the diagram: the rule decides, the host acts. Ask who owns the action if the model ignores the rule.
 2. **0:40–1:55 — Show one installed-host veto.** In A3, show `deny-effect` and `ungated-deny-effect` together. Point to terminal status, the bound policy decision where applicable, and sentinel state. This recording stops model continuation after the tool settles.
-3. **1:55–3:20 — Show durable recovery and a negative.** In B3, show one `pending` entry resuming to one advance and one distinct sink delivery. Then show one `setup-kill` entry: recorder-verified reject, retained `awaiting_review` state, no advance and no deliveries.
-4. **3:20–4:20 — Show the workflow and routing comparisons.** Put the three B4 outcomes side by side; equal checks do not prove equivalence or superiority. Show C's declared and effective metadata and distinguish gate probes from generation.
-5. **4:20–5:00 — State the limits and takeaways.** No installed-host review-progression proof, no quality advantage from one matched workflow, and no production durability inference from a fixture sink. Keep the 2026-11-29 physical restart record at its historical digest if showing it as context.
+3. **1:55–3:20 — Show a second implementation.** Show the independent publisher's pending, pre-commit, and post-commit crash checkpoints. Count catalog rows and receipts after restart. Put the partial reference result on the same slide and explain the missing reviewer-pairing API. B3 is backup evidence for a separate, two-machine recovery path.
+4. **3:20–4:20 — Ask what changed for the coding team.** Put the three B4 outcomes side by side; equal checks do not prove equivalence or superiority. Show C's declared and effective metadata and distinguish gate probes from generation.
+5. **4:20–5:00 — Name the promise a team can verify.** Show which effect is protected, what is bound to the reviewed snapshot, and what happens on retry. One controlled run does not show better coding quality, and the adapter does not take control of OpenCode's session progression.
 
 ## Three takeaways
 

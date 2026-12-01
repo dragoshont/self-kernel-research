@@ -122,6 +122,18 @@ Against the original conference assignment, [the report](experiment-report.md#9-
 
 <a id="reviewed-lineage"></a>
 
+## Independent publisher audit
+
+A separate GPT‑6.1 Sol max subsession reviewed the publisher without implementing it. It reproduced three defects in the development version, despite the passing focused suite:
+
+| Finding | Observed consequence | Disposition |
+|---|---|---|
+| The public result validator coerced finding severity into a string. | A correctly signed JSON result with `severity: ["blocking"]` passed the shape check and allowed publication. This was an invalid-result handling flaw, not a signature forgery. | The shared contract guard now requires exact string enum values. The reference-kernel regression also confirms that rejection leaves the task available for a valid result. |
+| Sparse findings or evidence arrays passed an in-memory check. | A sparse result could close a review task but could no longer be verified after JSON persistence; no effect was observed. | The shared guard now rejects missing array slots before accepting a result. |
+| The independent host relied on a timer winning a race. | A synchronous policy could return after the deadline and still permit publication because the timer callback could not run in time. | The host now checks absolute and monotonic elapsed time and fences the instance after overdue returns or throws. Synchronous, microtask-delayed and frozen-clock cases are covered. |
+
+The corrected independent-host recorder reports 91 passed, zero failed and zero pending across the independent publisher, reference gate and contract-boundary suites. A native policy that never returns still cannot be preempted in-process. The audit also reproduced the public reviewer-pairing gap and found the advertised effect boundary accurate: the publisher's catalog row and receipt share one SQLite transaction. A six-process contention probe produced one application and five replays; the crash fixture is separate. This was a non-implementer review within the project, not organizational signoff.
+
 
 [a3-recorder]: https://github.com/dragoshont/self-kernel/blob/1365596/scripts/experiment-a3.ts#L544-L548
 [a3-validator]: https://github.com/dragoshont/self-kernel/blob/1365596/scripts/validate-evidence.ts#L403-L421
