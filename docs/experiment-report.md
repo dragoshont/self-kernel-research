@@ -289,7 +289,7 @@ There was no human intervention and no repair attempt. Usage was unavailable in 
 [charter-9]: ../RESEARCH.md#9-portability-and-conformance-tests-suggested-by-the-research
 [charter-12]: ../RESEARCH.md#12-architecture-charter-and-addition-to-the-overnight-assignment
 [implementation]: https://github.com/dragoshont/self-kernel/tree/fae49f8409181ed7749367da900ac2a8fd6a937c
-[impl-conformance]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/docs/conformance.md
+[impl-conformance]: https://github.com/dragoshont/self-kernel/blob/a21d599/docs/conformance.md
 [research]: https://github.com/dragoshont/self-kernel-research/tree/main
 [provenance]: provenance.md
 [container-x64]: ../evidence/linux-container/2026-11-29-x86-64/latest.json
@@ -303,8 +303,8 @@ There was no human intervention and no repair attempt. Usage was unavailable in 
 [ci]: https://github.com/dragoshont/self-kernel/actions/runs/46639792614
 [adr]: adr-0001-extension-boundary.md
 [contract]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/docs/contract.md
-[conformance]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/docs/conformance.md
-[claims]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/docs/claim-to-evidence.md
+[conformance]: https://github.com/dragoshont/self-kernel/blob/a21d599/docs/conformance.md
+[claims]: https://github.com/dragoshont/self-kernel/blob/a21d599/docs/claim-to-evidence.md
 [wasm]: wasm-evaluation.md
 [standards]: comparison-existing-standards.md
 [review]: adversarial-review.md
