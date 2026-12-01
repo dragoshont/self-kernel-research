@@ -233,7 +233,7 @@ Record: `self-kernel/evidence/experiments/experiment-a3.json`.
 
 ### B3 — two-machine reach with an external effect and crash injection
 
-Record: `self-kernel/evidence/experiments/experiment-b3.json`, also retained as [`physical-mac-linux/2026-11-30-b3/latest.json`](../evidence/physical-mac-linux/2026-11-30-b3/latest.json).
+Phase 3 record: [published B3 at research revision `45506e4`](https://github.com/dragoshont/self-kernel-research/blob/45506e4f33d3a4d0d1d428426cc0a755dc34d98e/evidence/experiments/experiment-b3.json). The [current B3 re-record](../evidence/physical-mac-linux/2026-11-30-b3/latest.json) uses `b2b07c6` and also passed all 34 recorded pairs and controls. See [platform evidence](platform-evidence.md#current-two-machine-effect-run-experiment-b3) for that profile.
 
 - macOS arm64/Node 26.10.0 reviewer and orchestrator; native Linux x86-64/Node 22.23.1 worker. Review and artifact traffic used mTLS; effect delivery used HTTP to the fixture sink. Both paths used SSH-forwarded loopback.
 - 30/30 advance pairs passed (20 normal, 5 after-advance `SIGKILL` exit 137, 5 harness kills while `awaiting_review`, where the record stores the durable pre-resume state), plus one reject control and 3 setup-kill negatives. `totals.pairs` counts only the 30 advance pairs; the `pairs` array holds 34 entries and `totals.passed` counts all 34. The recorder measured the worker's canonical source digest before and after the matrix, and the local post-run digest; all three equal the record's source digest.

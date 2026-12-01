@@ -21,7 +21,7 @@ The generated runtime state and private test keys are removed after recording. P
 
 ## Physical Mac ↔ Linux run
 
-Two records exist. The **current** [Experiment B3 run](../evidence/physical-mac-linux/2026-11-30-b3/latest.json) used source digest `76085a70…` (recording revision `fae49f8`, recorded 2026-12-01) and adds 30 gated advance pairs, one reject control and three setup-kill negatives with an external, idempotency-keyed effect. The earlier restart run below remains historical at `d70f4dae…` by design.
+The **current** [Experiment B3 run](../evidence/physical-mac-linux/2026-11-30-b3/latest.json) used implementation `b2b07c6`, source digest `92b3e873…`, and recorded 30 gated advance pairs, one reject control and three setup-kill negatives with an external, idempotency-keyed effect. The earlier restart run below remains historical at `d70f4dae…`.
 
 ### Current two-machine effect run (Experiment B3)
 
