@@ -1,12 +1,12 @@
 # Experiment B3: two-machine gated advance with an external effect
 
-Source digest `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44`, recording revision `1365596`, recorded 2026-11-30 (UTC). The directory keeps its 2026-11-30 name from the first Phase 3 publication; the record inside is re-stamped on every re-recording. The machine-readable record is [`latest.json`](latest.json); the implementation copy is `self-kernel/evidence/experiments/experiment-b3.json`.
+Source digest `ce4249fc42245852bfbbf1eb0f2f1e581a336c2b562f884fe7078ff6d83701b5`, recording revision `13018da`, recorded 2026-12-01 (UTC). The directory keeps its 2026-11-30 name from the first Phase 3 publication; the record inside is re-stamped on every re-recording. The machine-readable record is [`latest.json`](latest.json); the implementation copy is `self-kernel/evidence/experiments/experiment-b3.json`.
 
 ## Topology
 
 - **Reviewer/orchestrator:** macOS arm64, Node 26.10.0.
 - **Worker:** native Linux x86-64, Node 22.23.1.
-- **Transport:** review and effect over SSH-forwarded loopback mTLS — `-L 9443` (reviewer to worker artifact endpoint), `-R 9444` (worker to reviewer review endpoint), `-R 18080` (worker to reviewer-machine effect sink).
+- **Transport:** mTLS for review and artifact traffic; HTTP for the fixture effect sink. All three endpoints used SSH-forwarded loopback: `-L 9443` (artifacts), `-R 9444` (review), and `-R 18080` (effect sink).
 
 ## Profiles
 
@@ -16,7 +16,7 @@ Source digest `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44`
 | after-advance | 5 | worker exit 137 after the durable advance; executor recovered from committed state |
 | pending | 5 | worker killed in `awaiting_review`; `--resume` completed to one advance and one effect |
 | reject control | 1 | rejected source; zero advances and zero applied effects |
-| setup-kill | 3 | worker killed inside the reviewer's delay, so the reviewer's artifact fetch failed; the reviewer's own durable task record holds a verified signed reject with a blocking `artifact_unavailable` finding, and the worker shows durable `awaiting_review`, zero advances and zero applied effects |
+| setup-kill | 3 | reviewer rejected with a blocking `artifact_unavailable` finding after the worker stopped; the recorder verified the ES256 signature and published the verification flag. The worker remained `awaiting_review` with zero advances and zero sink deliveries |
 
 ## Reading the record
 
