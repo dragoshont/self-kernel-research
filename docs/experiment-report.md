@@ -19,7 +19,7 @@ The outstanding failure was **direct TCP to the new Linux test listener**. The [
 | Implementation | [self-kernel at `fae49f8`][implementation] (the revision named by the A3, B3 and C records); first public evidence at `a565d87`/`cb10a49` |
 | Research records | [self-kernel-research at `main`][research] |
 | Current evidence source digest | `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba` (2026-12-01) |
-| Superseded reference digests | `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba`, `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30 refreshes) and `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29), retained for lineage |
+| Superseded reference digests | `ce4249fc42245852bfbbf1eb0f2f1e581a336c2b562f884fe7078ff6d83701b5` (prior 2026-12-01 publication); `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44`, `385c09b7…`, `939f0fa4…`, `e7f87119…` and `cad80272…` (2026-11-30 refreshes); `d70f4dae…` (2026-11-29 paired run) |
 | Digest scope | Canonical relative paths and raw bytes of package metadata, lockfile, TypeScript/Vitest configuration, `packages/`, and `scripts/` |
 | Darwin | arm64, Darwin kernel 27.2.0, Node 26.10.0 |
 | Native Linux | Ubuntu 24.04.5, x86-64, Linux 6.8.0-149-generic, Node 22.23.1 |
@@ -281,7 +281,7 @@ Darwin typecheck exited 0. The container image ID is recorded separately from th
 | Reference kernel, gate disabled | 12/12 | 17/17 | 0 | 0 |
 | Reference kernel, gate enabled | 12/12 | 17/17 | 0 | 0 |
 
-There was no human intervention and no repair attempt. Usage was unavailable in the recorded transport, so there is no token or cost comparison. The first run completed the three arms but had an invalid grader: expected-error cases did not invoke the candidate. That raw run was retained locally, the grader was corrected and regression-tested, and the published round was run from scratch. The corrected round does not distinguish the arms on application quality or rejection behavior. B/B3 remain separate procedural and failure controls.
+There was no human intervention and no repair attempt. Usage was unavailable in the recorded transport, so there is no token or cost comparison. The first run completed the three arms but had an invalid grader: expected-error cases did not invoke the candidate. The original report is retained locally (SHA-256 `34c0328bbd04c79ecd1544cc7c2c0ca91175c9cbd5e8d8d24790b18986ded8d8`). The grader was corrected and regression-tested, and the published round was run from scratch. The corrected round does not distinguish the arms on application quality or rejection behavior. B/B3 remain separate procedural and failure controls.
 
 **C — router replaceability at the caller boundary.** The comparison selects a fixed route or a task-class route through one interface, before the same host adapter creates a session. Both arms passed the same pinned TypeScript array-trace task, with confirmed distinct local provider/model pairs. The recorder checks the answer separately from the host's effective model metadata. This comparison does not exercise hosted providers, native switching after session initialization, or migration of a run between models. The kernel-gate probes remain separate from generation.
 
