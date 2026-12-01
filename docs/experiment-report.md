@@ -315,6 +315,21 @@ The [next live record](../evidence/experiments/experiment-b6-before-path-fix.jso
 
 The [A5 live matrix](../evidence/experiments/experiment-a5-live.json) used implementation `c9eb125` with the same `92b3e8738f6f74600b6c9efc74698ca5aaab45ec089071d8d95f7c70af0b90f4` source digest as `b2b07c6`: Darwin arm64, Node 26.10.0, installed OpenCode 2.0.31, git-loaded tool, private Unix socket, and MAI Code 2 max. The first placement attempt produced no tool calls; it is retained alongside the corrected git-package run. In the corrected run, nine scenarios bound actual host tool calls to the expected durable outcomes. Valid approval applied once; duplicate calls produced one apply and one replay. Missing approval, rejection, edit invalidation, self-review, scripted failed dispatch, denied kernel policy activation, and insufficient artifacts had no durable advance. For the unauthorized-review scenario, the model made no tool call. The reference-side rejection was observed, but installed-host enforcement for that case remains unexercised. Interruption and initialization are fixture controls for the kernel sidecar; they do not represent a killed live reviewer or failed OpenCode plugin startup.
 
+### B6: completed hosted workflow comparison
+
+The [final B6 record](../evidence/experiments/experiment-b6.json) was captured at implementation `c9d84a1` (source digest `96aa6d5d8bb9a6dac20a3ec4e53da9307e723ff80c4f222b1ae5da343f4c804b`), on Darwin arm64 with Node 26.10.0 and one isolated installed OpenCode 2.0.31 service. All four runnable arms used the same `github-copilot/mai-code-2#max` route, pinned 12-milestone TypeScript state-layer task, and 17 historical plus 27 supplemental application checks. The host-native milestone arm was unavailable because the pinned API does not expose a durable host-owned transition bound to a frozen snapshot and review attempt.
+
+| Configuration | Milestones | Final checks | Reviewer rejects | Submissions | Wall time | Host-reported cost |
+|---|---:|---:|---:|---:|---:|---:|
+| Prompt-only instructions | 12/12 | 44/44 | 0 | 36 | 164.9 s | $0.05953 |
+| Reference kernel, gate disabled | 12/12 | 44/44 | 0 | 36 | 167.9 s | $0.06152 |
+| Reference kernel, gate enabled | 12/12 | 44/44 | 0 | 36 | 158.9 s | $0.06035 |
+| Installed OpenCode with shared review sidecar | 12/12 | 44/44 | 0 | 48 | 221.3 s | $0.08941 |
+
+All 156 call records had matching effective model metadata and verified session permissions; all returned usable usage fields. The host reported 146,296 input, 5,177 output, and 20,221 reasoning tokens and $0.2708 total. The installed arm made 12 additional tool-trigger submissions, taking 41.5 seconds cumulatively. There were no human interventions, unauthorized progressions, or disagreeing reviewed verdicts against the pinned checks. These are counts and timings from one run, not billing receipts or population estimates.
+
+For each of the 12 installed-host milestones, the recorder matched the actual custom tool call to its sidecar receipt, signed approval for the exact snapshot and attempt, and a distinct durable transition. The plugin uses a private Unix socket and the same policy module as the reference gated arm. The recorder owns the decision to dispatch the next task step; OpenCode can still progress its own sessions outside that adapter-owned operation. B6 establishes that the integration can carry a full workflow and quantifies the extra calls in this run. It shows no coding-quality advantage and cannot compare rejection handling because all reviews approved. The separate B5 and A5 controls supply rejection and stale-edit evidence. The two partial B6 recordings remain linked above.
+
 [charter-8]: ../RESEARCH.md#8-what-the-mandatory-review-demo-must-actually-prove
 [charter-9]: ../RESEARCH.md#9-portability-and-conformance-tests-suggested-by-the-research
 [charter-12]: ../RESEARCH.md#12-architecture-charter-and-addition-to-the-overnight-assignment

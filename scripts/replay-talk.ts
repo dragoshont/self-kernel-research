@@ -1,5 +1,6 @@
 /** Replay published measurements without loading a plugin or calling a model. */
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -27,14 +28,25 @@ for (const profile of ['pending', 'reject-control', 'setup-kill']) {
   console.log(`${profile} (first recorded case): milestone=${pair.post.milestones[0].state}, distinct effects=${pair.sink.distinct}`);
 }
 
-console.log('\n3. Did mandatory review improve this coding task?');
-for (const arm of record('b4').arms) {
-  const checks = arm.finalAdmittedChecks;
-  console.log(checks ? `${arm.arm}: ${checks.passed}/${checks.total} final checks` : `${arm.arm}: ${arm.blocked}`);
+console.log('\n3. Four matched MAI Code 2 max arms, including the installed workflow:');
+const workflow = JSON.parse(readFileSync(new URL('../evidence/experiments/experiment-b6.json', import.meta.url), 'utf8'));
+if (workflow.source?.revision !== 'c9d84a17d8dd5a45c54bccf0d6392eb7536accad' || workflow.result !== 'COLLECTED') {
+  throw new Error('The B6 replay needs the collected record at c9d84a1');
 }
+for (const arm of workflow.arms) {
+  const { finalChecks, milestonesAdmitted } = arm.summary;
+  console.log(`${arm.arm}: ${milestonesAdmitted}/12 milestones, ${finalChecks.passed}/${finalChecks.total} checks`);
+}
+const installedArm = workflow.arms.find((arm: { arm: string }) => arm.arm === 'opencode-portable-review');
+const boundAdvances = installedArm.steps.filter((step: { progression: { hostProofComplete: boolean; durableKernelTransition: boolean } }) =>
+  step.progression.hostProofComplete && step.progression.durableKernelTransition).length;
+console.log(`Installed OpenCode: ${boundAdvances} bound durable advances; ${workflow.budgetAccounting.portableAdapterPrompts} added submissions`);
 
 console.log('\n4. Same TypeScript task, different router selected by the caller:');
-for (const arm of record('c').routerComparison.arms) {
-  const observed = arm.live.effective;
-  console.log(`${arm.implementation}: ${observed.providerID}/${observed.modelID}, task=${arm.live.outcome}`);
+const routing = JSON.parse(readFileSync(new URL('../evidence/experiments/experiment-c-hosted.json', import.meta.url), 'utf8'));
+if (routing.source?.revision !== 'b0a5abf74674f351cffaeb40c45011545283d18d' || !routing.ok) {
+  throw new Error('The hosted routing replay needs the verified record at b0a5abf');
+}
+for (const arm of routing.arms) {
+  console.log(`${arm.arm}: ${arm.route}, task=${arm.taskResult}`);
 }

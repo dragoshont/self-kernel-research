@@ -56,12 +56,14 @@ macOS reviewer and native Linux worker over SSH-forwarded loopback. Review and a
 
 **B4 — live workflow comparison.** [The retained record](../evidence/experiments/experiment-b4.json) covers the prompt-only, reference-ungated and reference-gated arms of one 12-milestone TypeScript task-list workflow. Each reached 12/12 milestones and passed 17/17 independent application checks. No reviewer rejected a candidate in this round; it does not demonstrate a quality advantage or live rejection handling. Both installed-host progression arms were unavailable. See the [experiment report](experiment-report.md#9-original-conference-assignment-boundary-and-experiment-plan) for the substitution and comparison limits.
 
+**B6 — full workflow through an installed harness.** At `c9d84a1` (`96aa6d5d…`), [four matched MAI Code 2 max arms](../evidence/experiments/experiment-b6.json) each reached **12/12 milestones and 44/44 checks**. Show the portable arm's 12 installed-tool calls matched to 12 durable sidecar advances. Then show the observed price of the integration: **12 extra submissions and 41.5 seconds of tool-trigger time** in this run. Nobody rejected a candidate, so there is no quality or rejection advantage to infer. In the separate [B5 pressure comparison](../evidence/experiments/experiment-b5.json), a live rejection and a stale edit stopped progression in the gated reference arm. Their attempted advances were deliberate fixture controls.
+
 **C — two distinct local models.** `self-kernel/evidence/experiments/experiment-c.json`.
 Installed OpenCode CLI `v2.0.31`, two declared task classes. The lanes resolved to `local-omlx/Qwen3.8-Flash-Next-oQ5e-WLSRefit-MTP` (17,012 ms) and `local-qwen-4b/qwen3-4b-q4` (4,191 ms), and both host-recorded effective metadata pairs matched. Both the fixed and task-class routers passed the same pinned TypeScript task on distinct, confirmed local routes. Deny-all was verified through `session.get`; 2/2 route probes and 7/7 zero-funded negative controls passed. Gate probes run in-process and separately from generation.
 
 ## Five-minute recording script
 
-From a research checkout containing commit `45506e4`, run the [replay](../scripts/replay-talk.ts) with Node 22.19 or later and Git. It reads the pinned publication rather than the working tree; no network, credentials, model call, or file mutation is needed:
+From a research checkout containing commit `45506e4` and the final A/B/C records, run the [replay](../scripts/replay-talk.ts) with Node 22.19 or later and Git. It reads the Phase 3 shell and recovery examples from that pinned publication, and the final workflow and hosted routing records from their versioned files; no network, credentials, model call, or file mutation is needed:
 
 ```sh
 node --experimental-strip-types scripts/replay-talk.ts
@@ -70,7 +72,7 @@ node --experimental-strip-types scripts/replay-talk.ts
 1. **0:00–0:40 — Show the file.** Start with the two replay lines, then point to the diagram: the rule decides, the host acts. Ask who owns the action if the model ignores the rule.
 2. **0:40–1:55 — Show one installed-host veto.** In A3, show `deny-effect` and `ungated-deny-effect` together. Point to terminal status, the bound policy decision where applicable, and sentinel state. This recording stops model continuation after the tool settles.
 3. **1:55–3:20 — Show a second implementation.** Show the independent publisher's pending, pre-commit, and post-commit crash checkpoints. Count catalog rows and receipts after restart. Put the partial reference result on the same slide and explain the missing reviewer-pairing API. B3 is backup evidence for a separate, two-machine recovery path.
-4. **3:20–4:20 — Ask what changed for the coding team.** Put the three B4 outcomes side by side; equal checks do not prove equivalence or superiority. Show C's declared and effective metadata and distinguish gate probes from generation.
+4. **3:20–4:20 — Ask what changed for the coding team.** Put the four B6 outcomes side by side: equal checks, real installed-tool receipts, and measured extra calls. Then show C's effective MAI and Terra metadata: same task, replaceable route, independent of review. Keep B5 in backup for how the gate behaves under pressure.
 5. **4:20–5:00 — Name the promise a team can verify.** Show which effect is protected, what is bound to the reviewed snapshot, and what happens on retry. One controlled run does not show better coding quality, and the adapter does not take control of OpenCode's session progression.
 
 ## Three takeaways

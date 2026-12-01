@@ -134,6 +134,12 @@ A separate GPT‑6.1 Sol max subsession reviewed the publisher without implement
 
 The corrected independent-host recorder reports 91 passed, zero failed and zero pending across the independent publisher, reference gate and contract-boundary suites. A native policy that never returns still cannot be preempted in-process. The audit also reproduced the public reviewer-pairing gap and found the advertised effect boundary accurate: the publisher's catalog row and receipt share one SQLite transaction. A six-process contention probe produced one application and five replays; the crash fixture is separate. This was a non-implementer review within the project, not organizational signoff.
 
+## Hosted workflow recorder audit
+
+A separate GPT‑6.1 Sol max subsession reviewed B6 before hosted dispatch. It reproduced dropped failed-review usage records, a committed effect reported as absent on later host failure, forced advances after `WAIT`, ambiguous cancellation, and a false-positive label derived from checks that did not cover all requirements. The corrections retain a call ledger and private checkpoints, reconcile durable state independently of host settlement, respect `WAIT`, verify cleanup, and report disagreement with pinned checks rather than model error rates. The fixture adds 27 supplemental checks. Provider-internal retries and dollar limits are not under the recorder's control.
+
+The [first two live attempts](experiment-report.md#b6-first-live-attempt-author-configuration-failure) exposed separate host-configuration and workspace-path defects, and are retained beside the [final recording](../evidence/experiments/experiment-b6.json). At `c9d84a1`, the coordinator independently rechecked all 156 calls for effective model, permissions and cleanup, and all 12 installed-arm milestones for matching signed approval, tool/gateway binding, distinct durable transition and receipt. This is a single workflow comparison, with no live reviewer rejection in the final round. The installed host's native progression and organizationally independent signoff remain outside the result.
+
 
 [a3-recorder]: https://github.com/dragoshont/self-kernel/blob/1365596/scripts/experiment-a3.ts#L544-L548
 [a3-validator]: https://github.com/dragoshont/self-kernel/blob/1365596/scripts/validate-evidence.ts#L403-L421
