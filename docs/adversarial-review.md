@@ -86,7 +86,7 @@ Experiment A now exercises the native custom-tool bridge on real `@opencode/sdk`
 
 ## Phase 3 verification (2026-12-01)
 
-**Snapshot:** implementation `13018da`, source digest `ce4249fc42245852bfbbf1eb0f2f1e581a336c2b562f884fe7078ff6d83701b5`. Raw records are in `self-kernel/evidence/` and mirrored here; the narrative is [experiment report §8](experiment-report.md#8-2026-12-01-phase-3-installed-cli-two-machine-effect-and-two-model-routing).
+**Snapshot:** implementation `fae49f8`, source digest `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba`. Raw records are in `self-kernel/evidence/` and mirrored here; the narrative is [experiment report §8](experiment-report.md#8-2026-12-01-phase-3-installed-cli-two-machine-effect-and-two-model-routing).
 
 | Prior gap | Phase 3 result | Remaining boundary |
 |---|---|---|
@@ -108,11 +108,17 @@ The following review findings applied to `self-kernel@1365596` (source digest `d
 
 1. **A3 mixed status and filesystem evidence.** In the reviewed [recorder][a3-recorder], a host rejection label could override a contradictory probe. **Resolved:** the current recorder retains raw terminal status, requires a single exact shell command, binds gateway cases by action/session/permission-resource evidence, requires probe agreement, and checks the exact matrix ID/attempt set. Contradictions and missing bindings fail the case. The inline case now targets a disposable directory, so the matrix has nine filesystem-probed replays and six status-only replays. Once the matching tool reaches terminal status, the recorder interrupts model post-processing; this is tool-enforcement evidence, not natural model completion or model quality.
 2. **B3 did not enforce all evidence bindings.** The old [reviewer helper][b3-task] exposed a recording-time verification flag without validating run/request identity against the complete worker state, and [the fixture sink][b3-sink] was not tied to the recorder's configured ledger. **Resolved:** the recorder rejects reused run IDs, checks worker source digests before and after the matrix, binds the persisted signed payload to request/run/milestone/attempt/snapshot and pre/post worker state, and verifies the sink ledger identity before any pair. The public record still contains a verification flag, not an independently retained JWS; claims remain scoped to the recorder-verified result. One fixture sink and no sink-host crash are still the boundary.
-3. **Privacy diagnostics could echo a match, and staging/companion trees were not one publication check.** **Resolved:** diagnostics contain only location, recognizer and size; the staged check reads Git index bytes for both repositories and can scan the external container directory. A3 timeout diagnostics emit counts, not raw context or logs. The retained-record scans found no sensitive matches.
+3. **Privacy diagnostics could echo a match, and staging/companion trees were not one publication check.** **Resolved:** diagnostics identify the location and recognizer without printing the value; the staged check reads Git index bytes for both repositories and can scan the external container directory. A3 timeout diagnostics emit counts, not raw context or logs. The retained-record scans found no sensitive matches.
 4. **CI validation did not describe the live-recording boundary.** **Resolved:** CI now validates the staged index as well as the checked-in evidence, while the documentation states that live A3/B3/C and companion-container recordings are separate operator jobs. CI remains a test and retained-record gate; it is not evidence that a live recording was rerun during CI.
 5. **C's validator checked manifest shape and coverage without exact route bindings.** **Resolved:** it recomputes the canonical manifest digest, binds each task class to the exact provider/model route, and requires the host's effective metadata and pre-prompt permission read-back to match the live lane.
 
 A3 CPU-starvation runs and B3 partition or sink-host durability trials remain separate, out-of-scope experiments. The Phase 3 evidence supports only the bounded enforcement, crash-recovery and local-routing claims named in the [experiment report](experiment-report.md).
+
+## Wider assignment and runtime follow-up
+
+At source revision `fae49f8` and digest `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba`, regression coverage checks shutdown joining in-flight activation, exact manual-trigger behavior, failed-review re-dispatch over mTLS, durable diagnostic preservation, bounded reviewer callbacks, RPC response limits, and bounded JSONL archive rotation. These concern the reference runtime and trusted modules; they do not establish OS confinement.
+
+Against the original conference assignment, [the report](experiment-report.md#9-original-conference-assignment-boundary-and-experiment-plan) now separates the installed-host API limitation from the completed shell-veto evidence. The first valid live workflow round covers the three runnable arms and retains both blocked host arms, with no measured advantage for any arm. The router swap is live and caller-side, on two local targets. The invalid first-run grader was corrected and the workflow rerun; its apparent check failures are not evidence about the models or policy. The [presentation pack](presentation-evidence.md) uses saved records so the demonstration needs no live model.
 
 <a id="reviewed-lineage"></a>
 

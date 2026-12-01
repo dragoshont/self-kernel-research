@@ -1,6 +1,6 @@
 # Experiment B3: two-machine gated advance with an external effect
 
-Source digest `ce4249fc42245852bfbbf1eb0f2f1e581a336c2b562f884fe7078ff6d83701b5`, recording revision `13018da`, recorded 2026-12-01 (UTC). The directory keeps its 2026-11-30 name from the first Phase 3 publication; the record inside is re-stamped on every re-recording. The machine-readable record is [`latest.json`](latest.json); the implementation copy is `self-kernel/evidence/experiments/experiment-b3.json`.
+Source digest `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba`, recording revision `fae49f8`, recorded 2026-12-01 (UTC). The directory keeps its 2026-11-30 name from the first Phase 3 publication; the record inside is re-stamped on every re-recording. The machine-readable record is [`latest.json`](latest.json); the implementation copy is `self-kernel/evidence/experiments/experiment-b3.json`.
 
 ## Topology
 

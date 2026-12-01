@@ -4,7 +4,7 @@ Evidence is scoped to the runtime source digest printed by `scripts/source-diges
 
 ## Current runtime runs
 
-All current runs used source digest `ce4249fc42245852bfbbf1eb0f2f1e581a336c2b562f884fe7078ff6d83701b5` (recorded 2026-12-01; every record names that digest, and the Experiment A3, B3 and C records also name implementation revision `13018da`). They supersede the earlier refreshes at `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44`, `385c09b7…`, `939f0fa4…`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13`, and the 2026-11-29 paired run at `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8`, all retained as historical. The artifact symlink-rejection check is no longer platform-gated, so hosts that cannot create symlinks fail the conformance test instead of silently skipping it.
+All current runs used source digest `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba` (recorded 2026-12-01; every record names that digest, and the Experiment A3, B3 and C records also name implementation revision `fae49f8`). They supersede the earlier refreshes at `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba`, `385c09b7…`, `939f0fa4…`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13`, and the 2026-11-29 paired run at `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8`, all retained as historical. The artifact symlink-rejection check is no longer platform-gated, so hosts that cannot create symlinks fail the conformance test instead of silently skipping it.
 
 | Attribute | Darwin | Native Linux |
 |---|---|---|
@@ -13,7 +13,7 @@ All current runs used source digest `ce4249fc42245852bfbbf1eb0f2f1e581a336c2b562
 | Profile | `darwin-local` | `native-linux` |
 | Commands | `npm run typecheck`, `npm test`, `npm run evidence` | `npm run typecheck`, `npm test`, `SELF_EVIDENCE_DIR=… SELF_EXECUTION_PROFILE=native-linux npm run evidence` |
 | Typecheck | exit 0 | exit 0 |
-| Conformance | 42 suites, 141 tests: 139 passed, 0 failed, 2 Linux-only checks skipped | 42 suites, 141 passed, 0 failed, 0 skipped |
+| Conformance | 46 suites, 152 tests: 150 passed, 0 failed, 2 Linux-only checks skipped | 46 suites, 152 passed, 0 failed, 0 skipped |
 | Loopback demo | `awaiting_review → approved → advanced`; veto denied, zero effects | same ordered protected trace; veto denied, zero effects |
 | Records | `evidence/latest.json`, `evidence/vitest.json`, `evidence/local-demo.stdout.json` | `evidence/native-linux/latest.json`, `evidence/native-linux/vitest.json`, `evidence/native-linux/local-demo.stdout.json` |
 
@@ -21,7 +21,7 @@ The generated runtime state and private test keys are removed after recording. P
 
 ## Physical Mac ↔ Linux run
 
-Two records exist. The **current** [Experiment B3 run](../evidence/physical-mac-linux/2026-11-30-b3/latest.json) used source digest `ce4249fc…` (recording revision `13018da`, recorded 2026-12-01) and adds 30 gated advance pairs, one reject control and three setup-kill negatives with an external, idempotency-keyed effect. The earlier restart run below remains historical at `d70f4dae…` by design.
+Two records exist. The **current** [Experiment B3 run](../evidence/physical-mac-linux/2026-11-30-b3/latest.json) used source digest `76085a70…` (recording revision `fae49f8`, recorded 2026-12-01) and adds 30 gated advance pairs, one reject control and three setup-kill negatives with an external, idempotency-keyed effect. The earlier restart run below remains historical at `d70f4dae…` by design.
 
 ### Current two-machine effect run (Experiment B3)
 
@@ -47,7 +47,7 @@ The [earlier physical run](../evidence/physical-mac-linux/2026-11-29-run1/latest
 
 ## Linux container path
 
-Status: **PASSED** on 2026-12-01 at source digest `ce4249fc42245852bfbbf1eb0f2f1e581a336c2b562f884fe7078ff6d83701b5`, with Docker 29.5.2 (Colima on Apple Silicon), arm64 and Alpine/Node 26.10.0. Typecheck and all 141 tests passed (42 suites, 0 skipped); the loopback protected trace matched Darwin and native Linux. The recorder runs as the image's unprivileged `node` user. The earlier x86-64 run under Docker 29.1.3 at `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` is retained under [`2026-11-29-x86-64/`](../evidence/linux-container/2026-11-29-x86-64/latest.json).
+Status: **PASSED** on 2026-12-01 at source digest `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba`, with Docker 29.5.2 (Colima on Apple Silicon), arm64 and Alpine/Node 26.10.0. Typecheck and all 152 tests passed (46 suites, 0 skipped); the loopback protected trace matched Darwin and native Linux. The recorder runs as the image's unprivileged `node` user. The earlier x86-64 run under Docker 29.1.3 at `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` is retained under [`2026-11-29-x86-64/`](../evidence/linux-container/2026-11-29-x86-64/latest.json).
 
 - `Dockerfile.linux` (Node 26.10.0 Alpine, immutable `sha256:0b36e8c136b94cd4fcf02188228e76c31ad5872eef3fec8cbd2eee500cfd9e80` base);
 - `scripts/run-linux.sh` (build, conformance, loopback demo, separate evidence output).
@@ -64,9 +64,9 @@ These are single runs with different hosts and runtimes, not comparative perform
 
 | Profile | Worker startup | Review latency | Policy decisions (review / Pi) | Peak RSS | User / system CPU |
 |---|---:|---:|---:|---:|---:|
-| Darwin | 46.4 ms | 97.1 ms | 0 / 0 ms | 101,424 KiB | 309.6 / 47.3 ms |
-| Native Linux | 250.5 ms | 220.1 ms | 1 / 0 ms | 109,928 KiB | 1,055.6 / 79.5 ms |
-| Linux container | 40.6 ms | 93.9 ms | 1 / 0 ms | 121,448 KiB | 317.2 / 75.6 ms |
+| Darwin | 51.4 ms | 96.2 ms | 0 / 0 ms | 100,448 KiB | 296.1 / 50.4 ms |
+| Native Linux | 211.2 ms | 206.4 ms | 1 / 1 ms | 103,692 KiB | 962.2 / 86.6 ms |
+| Linux container | 45.1 ms | 95.1 ms | 0 / 0 ms | 121,772 KiB | 342.7 / 70.7 ms |
 
 ## Evidence invariant
 

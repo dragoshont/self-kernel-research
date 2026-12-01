@@ -38,6 +38,15 @@ Delegated tasks were isolated to explicit files/interfaces and required local te
 4. The [adversarial review](docs/adversarial-review.md) checks design-to-code gaps and claim overreach against the original charter.
 5. Final report distinguishes `PASSED — local`, `PARTIAL`, and `NOT EXECUTED`.
 
+## Conference experiment prerequisites and stopping conditions
+
+| Experiment | Prerequisite | Resource and acceptance boundary |
+|---|---|---|
+| A: installed-host progression | A supported host-owned veto/defer hook for the actual milestone transition | The API review found a shell permission seam, not a durable progression seam. Retain the negative API finding rather than treat a wrapper as native milestone authority. |
+| B: live workflow | Pinned OpenCode CLI, one verified local provider/model in all supported arms, an immutable twelve-step fixture, fresh workspaces, and independent application checks | The TypeScript task-list substitute is limited to 108 prompts, 90 seconds per lane and 30 minutes per round. It reports unexecuted host arms, failed or incomplete runs, and unavailable usage. Do not retry until a favorable result appears. |
+| C: router swap | Two declared and available local routes, the same dispatch adapter, and a pinned task with an independent expected answer | Two route probes plus the same task on each router, all local. Check read-back and answer separately; preserve the separate kernel-gate fixture. |
+| Platform record refresh | Frozen source revision, Darwin, native Linux and container tooling, and the known SSH-forwarded reviewer profile | Keep historical physical results at their own revisions. Only promote a checked-in bundle after evidence validation, both staged privacy scans, and link verification. |
+
 ## Intentional non-goals
 
 Hot reload, hostile native-code sandbox, marketplace, automatic peer install, whole-session migration, confined-Wasm runtime, real SPIRE, signed distribution/TUF updates, native Pi-host equivalence, general Mac/Linux parity, and production physical-network operation.

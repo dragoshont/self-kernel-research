@@ -15,13 +15,14 @@ Start with the [platform results](docs/platform-evidence.md), [physical restart 
 - [`docs/platform-evidence.md`](docs/platform-evidence.md) — Darwin, native Linux, Docker, native Pi and physical restart results.
 - [`docs/adversarial-review.md`](docs/adversarial-review.md) — contract findings, the post-publication 2026-11-30 refresh, the Experiment A audit, A/B/C acceptance criteria, and the Phase 3 installed-CLI and two-machine results.
 - [`docs/experiment-report.md`](docs/experiment-report.md) — analyst handoff report: decisions, charter coverage, direct-LAN diagnostics and acceptance boundaries.
+- [`docs/presentation-evidence.md`](docs/presentation-evidence.md) — conference claims, recording-friendly demo and the remaining assignment gaps.
 - [`evidence/`](evidence/) — sanitized machine-readable evidence, including the physical Mac↔Linux run.
 
 ## Evidence discipline
 
 Every claim is tied to a source digest, command/test, environment and transport profile:
 
-- current source digest: `ce4249fc42245852bfbbf1eb0f2f1e581a336c2b562f884fe7078ff6d83701b5` (2026-12-01; every record names that digest and the Experiment A3, B3 and C records also name implementation revision `13018da`), superseding `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44`, `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620`, `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30 refreshes) and `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29);
+- current source digest: `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba` (2026-12-01; every record names that digest and the Experiment A3, B3 and C records also name implementation revision `fae49f8`), superseding `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba`, `385c09b7083f3c657c4bd21c65990d2957cb1c92b84f26a541e0d66cbfa8a620`, `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30 refreshes) and `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29);
 - historical physical digests: run 1 `e04fda57…`; restart run 2 `d70f4dae…`. See the [record for each run](docs/platform-evidence.md#physical-mac--linux-run).
 - physical path boundary: native Mac and Linux kernel processes over SSH-forwarded loopback, not direct LAN and not Kubernetes.
 

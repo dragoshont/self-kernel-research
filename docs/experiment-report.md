@@ -1,14 +1,14 @@
 # Self-kernel experiment: analyst handoff
 
-**Date:** 2026-11-29, refreshed 2026-12-01 (Phase 3 at `13018da`)
-**Decision:** Accept the bounded prototype result. Keep direct-LAN transport open as a separate, unpassed experiment.  
+**Date:** 2026-11-29, refreshed 2026-12-01 (Phase 3 at `fae49f8`)
+**Decision:** Accept the bounded prototype and the first matched workflow round on supported arms. The reviewed installed host still lacks an identified native review-progression boundary. Direct LAN is outside this assignment.
 **Scope:** Original charter [§8: mandatory-review scenario][charter-8], [§9: conformance][charter-9], and [§12: implementation assignment][charter-12].
 
 ## Executive summary
 
 The TypeScript/Node prototype enforced the mandatory review gate on the recorded Darwin, native Linux, and Linux-container profiles. Across two physical machines, the Mac worker reached a protected milestone and stayed blocked when the native Linux reviewer stopped with no result. The worker timed out without advancing. After both processes restarted, it resumed the original task, snapshot and attempt, accepted the assigned reviewer's signed result, and advanced exactly once. This run used mutual TLS over SSH-forwarded loopback.
 
-The native Pi experiment also passed for one pinned, non-interactive extension: Pi 1.7.0 and the kernel adapter loaded identical upstream source, returned matching denial reasons, and called their instrumented executors only for the allowed case. In the current reference run all 141 tests passed on native Linux and in the container with zero skips; Darwin passed 139 with two Linux-only checks skipped. The GitHub workflow passed on both hosted runners.
+The native Pi experiment also passed for one pinned, non-interactive extension: Pi 1.7.0 and the kernel adapter loaded identical upstream source, returned matching denial reasons, and called their instrumented executors only for the allowed case. In the current reference run all 152 tests passed on native Linux and in the container with zero skips; Darwin passed 139 with two Linux-only checks skipped. The GitHub workflow passed on both hosted runners.
 
 The outstanding failure was **direct TCP to the new Linux test listener**. The [retained probe][direct-lan] records a timeout. Operator-run follow-up diagnostics (not retained as machine records) reported that the listener worked locally on Linux and that connection requests from both Mac interfaces reached Linux, but no handshake reply came back. UFW was reported active with default-deny inbound; those observations point to the Linux ingress policy, though no individual drop rule was attributed. The existing SSH workaround remains verified. No firewall, routing, Kubernetes, or Flux changes were made. Direct-LAN ingress repair is explicitly out of scope for this phase; the SSH transport profile stays the supported route.
 
@@ -16,10 +16,10 @@ The outstanding failure was **direct TCP to the new Linux test listener**. The [
 
 | Item | Recorded value |
 |---|---|
-| Implementation | [self-kernel at `13018da`][implementation] (the revision named by the A3, B3 and C records); first public evidence at `a565d87`/`cb10a49` |
+| Implementation | [self-kernel at `fae49f8`][implementation] (the revision named by the A3, B3 and C records); first public evidence at `a565d87`/`cb10a49` |
 | Research records | [self-kernel-research at `main`][research] |
-| Current evidence source digest | `ce4249fc42245852bfbbf1eb0f2f1e581a336c2b562f884fe7078ff6d83701b5` (2026-12-01) |
-| Superseded reference digests | `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44`, `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30 refreshes) and `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29), retained for lineage |
+| Current evidence source digest | `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba` (2026-12-01) |
+| Superseded reference digests | `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba`, `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`, `e7f87119a238df1877973f375b3abeb3ccb79a9a5aeb576546c2539b6ff3e505` and `cad80272f9f9133f4d7ac4f2689052128a3dc14b6ec4c914c2119bca0cda3d13` (2026-11-30 refreshes) and `d70f4daed88b1644677be67102ebb859375fd2b9feb4f929eea3efb827a801a8` (2026-11-29), retained for lineage |
 | Digest scope | Canonical relative paths and raw bytes of package metadata, lockfile, TypeScript/Vitest configuration, `packages/`, and `scripts/` |
 | Darwin | arm64, Darwin kernel 27.2.0, Node 26.10.0 |
 | Native Linux | Ubuntu 24.04.5, x86-64, Linux 6.8.0-149-generic, Node 22.23.1 |
@@ -32,11 +32,11 @@ The current digest matches across the Darwin, native Linux, and container record
 
 | Profile | Test outcome | End-to-end scenario |
 |---|---|---|
-| [Darwin][darwin] | 141 tests: 139 passed, 0 failed, 2 Linux-only checks skipped (42 suites) | Single-host, two logical kernels over loopback mTLS; approval, one advance, and zero tool effects after veto |
-| [Native Linux][linux] | 141 passed, 0 failed, 0 skipped (42 suites) | Same protected trace; additionally, local work advances independently while a remote review with overlapping run and milestone IDs is pending |
-| [Linux container][container] | 141 passed, 0 failed, 0 skipped (42 suites) | Same protected trace in Docker/Alpine recorded as the unprivileged image user; separate result from the native Linux run |
+| [Darwin][darwin] | 152 tests: 150 passed, 0 failed, 2 Linux-only checks skipped (46 suites) | Single-host, two logical kernels over loopback mTLS; approval, one advance, and zero tool effects after veto |
+| [Native Linux][linux] | 152 passed, 0 failed, 0 skipped (46 suites) | Same protected trace; additionally, local work advances independently while a remote review with overlapping run and milestone IDs is pending |
+| [Linux container][container] | 152 passed, 0 failed, 0 skipped (46 suites) | Same protected trace in Docker/Alpine recorded as the unprivileged image user; separate result from the native Linux run |
 | [Physical Mac–Linux][physical] | Scenario passed through SSH | Native processes on separate machines; pending reviewer stop, worker timeout, restart, approval, and negative cases (historical source digest `d70f4dae…`) |
-| [GitHub CI][ci] | Success on hosted macOS and Ubuntu | Build/typecheck, conformance, evidence validation, and loopback demo |
+| [Prior GitHub CI][ci] | Success on hosted macOS and Ubuntu at `88d8b8e` | Superseded publication; the current source was re-recorded separately |
 
 The three local profiles share this protected event order: `milestone.proposed → review.dispatched → review.received → milestone.advanced → tool.denied`. Task identifiers, certificate fingerprints, timings and ports are allowed to differ. The [paired comparison][comparison] verifies source identity, ordered traces, and the C09-01 and C09-14 conformance assertions (C09-14 is Linux-only).
 
@@ -86,9 +86,9 @@ The unchanged upstream `permission-gate.ts` from Pi commit `fb0fe823539f6d04850f
 
 | Profile | Worker startup | Review latency | Policy decisions: review / Pi | Peak RSS | User / system CPU |
 |---|---:|---:|---:|---:|---:|
-| Darwin | 53.5 ms | 94.9 ms | 0 / 1 ms | 100,720 KiB | 299.3 / 45.1 ms |
-| Native Linux | 245.7 ms | 229.3 ms | 5 / 1 ms | 103,748 KiB | 1,014.4 / 96.1 ms |
-| Linux container | 51.7 ms | 102.0 ms | 1 / 0 ms | 122,840 KiB | 441.4 / 119.6 ms |
+| Darwin | 51.4 ms | 96.2 ms | 0 / 0 ms | 100,448 KiB | 296.1 / 50.4 ms |
+| Native Linux | 211.2 ms | 206.4 ms | 1 / 1 ms | 103,692 KiB | 962.2 / 86.6 ms |
+| Linux container | 45.1 ms | 95.1 ms | 0 / 0 ms | 121,772 KiB | 342.7 / 70.7 ms |
 
 Values are rounded to 0.1 ms and RSS to the nearest KiB. Startup covers worker initialization through extension activation. Review latency is proposal through acceptance of the signed result. Policy timings are per milestone decision at millisecond resolution; a zero means below the measured resolution. CPU and peak RSS cover the demo process, including both logical kernels. Each row is one observation under a different host/runtime profile; these figures do not establish comparative performance, throughput or tail latency.
 
@@ -158,7 +158,7 @@ The reference evidence was re-recorded end to end at source digest `cad80272…`
 
 Recorded from implementation source digest `939f0fa43516fe02cf90ff0c8631d9a2162b3d3534fad8ef1d002d4337f49250`. Evidence files live in `self-kernel/evidence/`. This supersedes the `cad80272…` platform counts and Experiment A bullet in §6.
 
-The record paths named in this section are live paths that were re-recorded at `ce4249fc42245852bfbbf1eb0f2f1e581a336c2b562f884fe7078ff6d83701b5` (§8), so the files at those paths no longer contain this section's recordings. Every number below, including Experiment C's single-served-model outcome, describes the `939f0fa4…` recording (source revision `fce50c1`, published at evidence commit `13d71e9`) and is superseded by §8, where C ran two distinct local models.
+The record paths named in this section are live paths that were re-recorded at `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba` (§8), so the files at those paths no longer contain this section's recordings. Every number below, including Experiment C's single-served-model outcome, describes the `939f0fa4…` recording (source revision `fce50c1`, published at evidence commit `13d71e9`) and is superseded by §8, where C ran two distinct local models.
 
 ### A — native OpenCode permission and fault behavior
 
@@ -217,7 +217,7 @@ Darwin typecheck exited 0. The two Darwin skips are the Linux-only C09-14 checks
 
 ## 8. 2026-12-01 Phase 3: installed CLI, two-machine effect and two-model routing
 
-Recorded from implementation source digest `ce4249fc42245852bfbbf1eb0f2f1e581a336c2b562f884fe7078ff6d83701b5` at `self-kernel` recording revision `13018da`. This supersedes §7 for the current counts and for Experiments A3, B3 and C. Historical physical runs remain at their own digests.
+Recorded from implementation source digest `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba` at `self-kernel` recording revision `fae49f8`. This supersedes §7 for the current counts and for Experiments A3, B3 and C. Historical physical runs remain at their own digests.
 
 ### A3 — installed OpenCode CLI with a kernel bridge
 
@@ -247,7 +247,7 @@ Record: `self-kernel/evidence/experiments/experiment-b3.json`, also retained as 
 Record: `self-kernel/evidence/experiments/experiment-c.json`.
 
 - Live pre-request routing on the installed OpenCode CLI `v2.0.31` over two declared task classes.
-- The lanes resolved to two distinct local models: `local-omlx/Qwen3.8-Flash-Next-oQ5e-WLSRefit-MTP` (2,645 ms) and `local-qwen-4b/qwen3-4b-q4` (4,388 ms). Both host-recorded effective provider/model pairs matched their declared routes.
+- The lanes resolved to two distinct local models: `local-omlx/Qwen3.8-Flash-Next-oQ5e-WLSRefit-MTP` (17,012 ms) and `local-qwen-4b/qwen3-4b-q4` (4,191 ms). Both host-recorded effective provider/model pairs matched their declared routes.
 - Deny-all was verified through `session.get` before prompts. 2/2 lanes and 7/7 zero-funded negative controls passed.
 - Gate probes remain in-process and separate from generation; this is not a remote cloud-provider claim and not native host-to-kernel enforcement of generation.
 
@@ -255,9 +255,9 @@ Record: `self-kernel/evidence/experiments/experiment-c.json`.
 
 | Profile | Suites | Tests | Passed | Skipped | Failed |
 |---|---:|---:|---:|---:|---:|
-| Darwin arm64, Node 26.10.0 | 42 | 141 | 139 | 2 (C09-14 Linux-only) | 0 |
-| Native Linux x86-64, Node 22.23.1 | 42 | 141 | 141 | 0 | 0 |
-| Linux container, Docker 29.5.2 (Colima) arm64, Alpine/Node 26.10.0 | 42 | 141 | 141 | 0 | 0 |
+| Darwin arm64, Node 26.10.0 | 46 | 152 | 150 | 2 (C09-14 Linux-only) | 0 |
+| Native Linux x86-64, Node 22.23.1 | 46 | 152 | 152 | 0 | 0 |
+| Linux container, Docker 29.5.2 (Colima) arm64, Alpine/Node 26.10.0 | 46 | 152 | 152 | 0 | 0 |
 
 Darwin typecheck exited 0. The container image ID is recorded separately from the runtime source digest.
 
@@ -269,26 +269,42 @@ Darwin typecheck exited 0. The container image ID is recorded separately from th
 - No remote cloud-provider or cross-provider routing from C; both lanes used local models.
 - No direct-LAN, Kubernetes, sandbox or external-protocol-conformance claim.
 
+## 9. Original conference assignment: boundary and experiment plan
+
+**A — portable mandatory review: partial, with a supported-API boundary.** The installed OpenCode 2.0.31 record demonstrates `permission.evaluate` authority over a named shell action. The [server plugin API](https://opencode.ai/docs/build/plugins/server/) and the pinned SDK/plugin 2.4.3 types distinguish that mutable permission decision from session prompt/context transforms, the experimental idle notification, and interruption. None of the reviewed hooks exposes a host-owned transition keyed to a run, immutable snapshot and review attempt, with a durable defer and a single-use resume. Calling `session.interrupt` is not that transition. The reusable review module handles milestone subjects and explicitly allows tool subjects; the A3 bridge sends tool subjects only. Wrapping a shell or running an external orchestrator could gate a new, application-owned operation, but would not demonstrate mandatory review of OpenCode's own progression. The corresponding installed-host acceptance scenarios were not executed. This is a finding about the reviewed API and versions, not a proof about all harnesses.
+
+**B — live matched coding workflow: one bounded round on the supported arms.** [The B4 record](../evidence/experiments/experiment-b4.json) uses the frozen 12-milestone TypeScript task-list state layer instead of the original Svelte task, which was not present in the two repositories. This substitutes comparable state, persistence and review boundaries; it does not measure UI implementation. One local model served the separate author, reviewer and worker-intent sessions, with the same requirements and independent application checks in all three runnable arms. The host-native and portable-review progression arms were recorded as unavailable and sent no workflow prompts.
+
+| Arm | Milestones admitted | Final independent checks | Reviewer rejects | Unauthorized progressions |
+|---|---:|---:|---:|---:|
+| Prompt-only instructions | 12/12 | 17/17 | 0 | 0 |
+| Reference kernel, gate disabled | 12/12 | 17/17 | 0 | 0 |
+| Reference kernel, gate enabled | 12/12 | 17/17 | 0 | 0 |
+
+There was no human intervention and no repair attempt. Usage was unavailable in the recorded transport, so there is no token or cost comparison. The first run completed the three arms but had an invalid grader: expected-error cases did not invoke the candidate. That raw run was retained locally, the grader was corrected and regression-tested, and the published round was run from scratch. The corrected round does not distinguish the arms on application quality or rejection behavior. B/B3 remain separate procedural and failure controls.
+
+**C — router replaceability at the caller boundary.** The comparison selects a fixed route or a task-class route through one interface, before the same host adapter creates a session. Both arms passed the same pinned TypeScript array-trace task, with confirmed distinct local provider/model pairs. The recorder checks the answer separately from the host's effective model metadata. This comparison does not exercise hosted providers, native switching after session initialization, or migration of a run between models. The kernel-gate probes remain separate from generation.
+
 [charter-8]: ../RESEARCH.md#8-what-the-mandatory-review-demo-must-actually-prove
 [charter-9]: ../RESEARCH.md#9-portability-and-conformance-tests-suggested-by-the-research
 [charter-12]: ../RESEARCH.md#12-architecture-charter-and-addition-to-the-overnight-assignment
-[implementation]: https://github.com/dragoshont/self-kernel/tree/13018da8de6092e4f41bcc93cb549a12bdc8938d
-[impl-conformance]: https://github.com/dragoshont/self-kernel/blob/79fa1e0/docs/conformance.md
+[implementation]: https://github.com/dragoshont/self-kernel/tree/fae49f8409181ed7749367da900ac2a8fd6a937c
+[impl-conformance]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/docs/conformance.md
 [research]: https://github.com/dragoshont/self-kernel-research/tree/main
 [provenance]: provenance.md
 [container-x64]: ../evidence/linux-container/2026-11-29-x86-64/latest.json
-[darwin]: https://github.com/dragoshont/self-kernel/blob/79fa1e0/evidence/latest.json
-[linux]: https://github.com/dragoshont/self-kernel/blob/79fa1e0/evidence/native-linux/latest.json
+[darwin]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/evidence/latest.json
+[linux]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/evidence/native-linux/latest.json
 [container]: ../evidence/linux-container/latest.json
 [physical]: ../evidence/physical-mac-linux/2026-11-29-run2/latest.json
 [direct-lan]: ../evidence/physical-mac-linux/2026-11-29-run2/direct-lan.json
-[comparison]: https://github.com/dragoshont/self-kernel/blob/79fa1e0/evidence/platform-comparison.json
-[pi-test]: https://github.com/dragoshont/self-kernel/blob/79fa1e0/packages/conformance/test/pi-native.test.ts
-[ci]: https://github.com/dragoshont/self-kernel/actions/runs/46395636369
+[comparison]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/evidence/platform-comparison.json
+[pi-test]: https://github.com/dragoshont/self-kernel/blob/fae49f8/packages/conformance/test/pi-native.test.ts
+[ci]: https://github.com/dragoshont/self-kernel/actions/runs/46639792614
 [adr]: adr-0001-extension-boundary.md
-[contract]: https://github.com/dragoshont/self-kernel/blob/79fa1e0/docs/contract.md
-[conformance]: https://github.com/dragoshont/self-kernel/blob/79fa1e0/docs/conformance.md
-[claims]: https://github.com/dragoshont/self-kernel/blob/79fa1e0/docs/claim-to-evidence.md
+[contract]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/docs/contract.md
+[conformance]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/docs/conformance.md
+[claims]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/docs/claim-to-evidence.md
 [wasm]: wasm-evaluation.md
 [standards]: comparison-existing-standards.md
 [review]: adversarial-review.md
