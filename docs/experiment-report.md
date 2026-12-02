@@ -352,8 +352,8 @@ For each of the 12 installed-host milestones, the recorder matched the actual cu
 [ci]: https://github.com/dragoshont/self-kernel/actions/runs/46639792614
 [adr]: adr-0001-extension-boundary.md
 [contract]: https://github.com/dragoshont/self-kernel/blob/c514ae2/docs/contract.md
-[conformance]: https://github.com/dragoshont/self-kernel/blob/f828497/docs/conformance.md
-[claims]: https://github.com/dragoshont/self-kernel/blob/f828497/docs/claim-to-evidence.md
+[conformance]: https://github.com/dragoshont/self-kernel/blob/5b4580f/docs/conformance.md
+[claims]: https://github.com/dragoshont/self-kernel/blob/5b4580f/docs/claim-to-evidence.md
 [wasm]: wasm-evaluation.md
 [standards]: comparison-existing-standards.md
 [review]: adversarial-review.md
