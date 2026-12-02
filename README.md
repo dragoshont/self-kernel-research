@@ -22,7 +22,7 @@ Start with the [platform results](docs/platform-evidence.md), [physical restart 
 
 Every claim is tied to a source digest, command/test, environment and transport profile:
 
-- Current source digest: `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba` (2026-12-01; A3, B3, B4 and C also name implementation revision `fae49f8`). This supersedes `ce4249fc42245852bfbbf1eb0f2f1e581a336c2b562f884fe7078ff6d83701b5` (the prior 2026-12-01 publication), `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44`, the earlier 2026-11-30 refreshes (`385c09b7…`, `939f0fa4…`, `e7f87119…`, `cad80272…`), and the 2026-11-29 paired run (`d70f4dae…`).
+- Current source digest: `8568929193fc6dc1dcbe960670cff1b7025da21859f0ffc7aa7f7be1d84fc374` (2026-12-02; source implementation `c514ae2`). Live B6 and the independent-host follow-up name their own evidence revisions `d97038a` and `c514ae2` respectively. This supersedes the prior `96aa6d5d…`, `92b3e873…` and `76085a7…` platform lines, earlier 2026-11 refreshes, and the 2026-11-29 paired run (`d70f4dae…`).
 - historical physical digests: run 1 `e04fda57…`; restart run 2 `d70f4dae…`. See the [record for each run](docs/platform-evidence.md#physical-mac--linux-run).
 - physical path boundary: native Mac and Linux kernel processes over SSH-forwarded loopback, not direct LAN and not Kubernetes.
 

@@ -13,7 +13,7 @@ function record(id: string) {
   }));
 }
 
-console.log(`Recorded results | research ${publication.slice(0, 7)} | implementation fae49f8`);
+console.log(`Recorded results | Phase 3 research ${publication.slice(0, 7)} | current workflow implementation d97038a`);
 console.log('\n1. Same shell action in installed OpenCode 2.0.31. Did the file survive?');
 const shell = record('a3');
 for (const id of ['ungated-deny-effect', 'deny-effect']) {
@@ -30,8 +30,8 @@ for (const profile of ['pending', 'reject-control', 'setup-kill']) {
 
 console.log('\n3. Four matched MAI Code 2 max arms, including the installed workflow:');
 const workflow = JSON.parse(readFileSync(new URL('../evidence/experiments/experiment-b6.json', import.meta.url), 'utf8'));
-if (workflow.source?.revision !== 'c9d84a17d8dd5a45c54bccf0d6392eb7536accad' || workflow.result !== 'COLLECTED') {
-  throw new Error('The B6 replay needs the collected record at c9d84a1');
+if (workflow.source?.revision !== 'd97038a929f6fd14b6133b67b5a768cb16bf9d52' || workflow.result !== 'COLLECTED') {
+  throw new Error('The B6 replay needs the collected record at d97038a');
 }
 for (const arm of workflow.arms) {
   const { finalChecks, milestonesAdmitted } = arm.summary;
@@ -40,7 +40,7 @@ for (const arm of workflow.arms) {
 const installedArm = workflow.arms.find((arm: { arm: string }) => arm.arm === 'opencode-portable-review');
 const boundAdvances = installedArm.steps.filter((step: { progression: { hostProofComplete: boolean; durableKernelTransition: boolean } }) =>
   step.progression.hostProofComplete && step.progression.durableKernelTransition).length;
-console.log(`Installed OpenCode: ${boundAdvances} bound durable advances; ${workflow.budgetAccounting.portableAdapterPrompts} added submissions`);
+console.log(`Installed OpenCode: ${boundAdvances} bound durable advances; ${workflow.budgetAccounting.portableAdapterPrompts} added submissions, ${(workflow.budgetAccounting.portableAdapterDurationMs / 1000).toFixed(1)} s; host-reported $${workflow.usage.hostReportedCostUsd.toFixed(4)} total`);
 
 console.log('\n4. Same TypeScript task, different router selected by the caller:');
 const routing = JSON.parse(readFileSync(new URL('../evidence/experiments/experiment-c-hosted.json', import.meta.url), 'utf8'));

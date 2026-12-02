@@ -1,6 +1,6 @@
 # Self-kernel experiment: analyst handoff
 
-**Date:** 2026-11-29, refreshed 2026-12-01 (Phase 3 at `fae49f8`)
+**Date:** 2026-11-29, refreshed 2026-12-02 (current source implementation `c514ae2`)
 **Decision:** Accept the bounded prototype and the first matched workflow round on supported arms. The reviewed installed host still lacks an identified native review-progression boundary. Direct LAN is outside this assignment.
 **Scope:** Original charter [§8: mandatory-review scenario][charter-8], [§9: conformance][charter-9], and [§12: implementation assignment][charter-12].
 
@@ -8,7 +8,7 @@
 
 The TypeScript/Node prototype enforced the mandatory review gate on the recorded Darwin, native Linux, and Linux-container profiles. Across two physical machines, the Mac worker reached a protected milestone and stayed blocked when the native Linux reviewer stopped with no result. The worker timed out without advancing. After both processes restarted, it resumed the original task, snapshot and attempt, accepted the assigned reviewer's signed result, and advanced exactly once. This run used mutual TLS over SSH-forwarded loopback.
 
-The native Pi experiment also passed for one pinned, non-interactive extension: Pi 1.7.0 and the kernel adapter loaded identical upstream source, returned matching denial reasons, and called their instrumented executors only for the allowed case. In the current reference run all 152 tests passed on native Linux and in the container with zero skips; Darwin passed 139 with two Linux-only checks skipped. The GitHub workflow passed on both hosted runners.
+The native Pi experiment also passed for one pinned, non-interactive extension: Pi 1.7.0 and the kernel adapter loaded identical upstream source, returned matching denial reasons, and called their instrumented executors only for the allowed case. In the current reference run all 293 tests passed on native Linux and in the container with zero skips; Darwin passed 291 with two Linux-only checks skipped. The GitHub workflow passed on both hosted runners.
 
 The outstanding failure was **direct TCP to the new Linux test listener**. The [retained probe][direct-lan] records a timeout. Operator-run follow-up diagnostics (not retained as machine records) reported that the listener worked locally on Linux and that connection requests from both Mac interfaces reached Linux, but no handshake reply came back. UFW was reported active with default-deny inbound; those observations point to the Linux ingress policy, though no individual drop rule was attributed. The existing SSH workaround remains verified. No firewall, routing, Kubernetes, or Flux changes were made. Direct-LAN ingress repair is explicitly out of scope for this phase; the SSH transport profile stays the supported route.
 
@@ -16,10 +16,10 @@ The outstanding failure was **direct TCP to the new Linux test listener**. The [
 
 | Item | Recorded value |
 |---|---|
-| Implementation | [self-kernel at `fae49f8`][implementation] (the revision named by the A3, B3 and C records); first public evidence at `a565d87`/`cb10a49` |
+| Implementation | [self-kernel at `c514ae2`][implementation]; evidence-only commits `d97038a` and `2ede4b6` retain the fresh independent-host and B6 records without changing source |
 | Research records | [self-kernel-research at `main`][research] |
-| Current evidence source digest | `76085a7084ddc239e901f6cce3348959aa12eac1487bf681db2ad0643b97d9ba` (2026-12-01) |
-| Superseded reference digests | `ce4249fc42245852bfbbf1eb0f2f1e581a336c2b562f884fe7078ff6d83701b5` (prior 2026-12-01 publication); `dfa1a147cf5ef589b1be89b55991daaef1e6ba1be0b27a2c1f67cca1fafd7a44`, `385c09b7…`, `939f0fa4…`, `e7f87119…` and `cad80272…` (2026-11-30 refreshes); `d70f4dae…` (2026-11-29 paired run) |
+| Current evidence source digest | `8568929193fc6dc1dcbe960670cff1b7025da21859f0ffc7aa7f7be1d84fc374` (2026-12-02) |
+| Superseded reference digests | `96aa6d5d8bb9a6dac20a3ec4e53da9307e723ff80c4f222b1ae5da343f4c804b` (2026-12-01 B6/platform line); `76085a7…` (Phase 3); `ce4249f…`, `dfa1a147…`, `385c09b7…`, `939f0fa4…`, `e7f87119…` and `cad80272…` (earlier refreshes); `d70f4dae…` (2026-11-29 paired run) |
 | Digest scope | Canonical relative paths and raw bytes of package metadata, lockfile, TypeScript/Vitest configuration, `packages/`, and `scripts/` |
 | Darwin | arm64, Darwin kernel 27.2.0, Node 26.10.0 |
 | Native Linux | Ubuntu 24.04.5, x86-64, Linux 6.8.0-149-generic, Node 22.23.1 |
@@ -32,9 +32,9 @@ The current digest matches across the Darwin, native Linux, and container record
 
 | Profile | Test outcome | End-to-end scenario |
 |---|---|---|
-| [Darwin][darwin] | 152 tests: 150 passed, 0 failed, 2 Linux-only checks skipped (46 suites) | Single-host, two logical kernels over loopback mTLS; approval, one advance, and zero tool effects after veto |
-| [Native Linux][linux] | 152 passed, 0 failed, 0 skipped (46 suites) | Same protected trace; additionally, local work advances independently while a remote review with overlapping run and milestone IDs is pending |
-| [Linux container][container] | 152 passed, 0 failed, 0 skipped (46 suites) | Same protected trace in Docker/Alpine recorded as the unprivileged image user; separate result from the native Linux run |
+| [Darwin][darwin] | 293 tests: 291 passed, 0 failed, 2 Linux-only checks skipped (73 suites) | Single-host, two logical kernels over loopback mTLS; approval, one advance, and zero tool effects after veto |
+| [Native Linux][linux] | 293 passed, 0 failed, 0 skipped (73 suites) | Same protected trace; additionally, local work advances independently while a remote review with overlapping run and milestone IDs is pending |
+| [Linux container][container] | 293 passed, 0 failed, 0 skipped (73 suites) | Same protected trace in Docker/Alpine recorded as the unprivileged image user; separate result from the native Linux run |
 | [Physical Mac–Linux][physical] | Scenario passed through SSH | Native processes on separate machines; pending reviewer stop, worker timeout, restart, approval, and negative cases (historical source digest `d70f4dae…`) |
 | [Prior GitHub CI][ci] | Success on hosted macOS and Ubuntu at `88d8b8e` | Superseded publication; the current source was re-recorded separately |
 
@@ -233,7 +233,7 @@ Record: `self-kernel/evidence/experiments/experiment-a3.json`.
 
 ### B3 — two-machine reach with an external effect and crash injection
 
-Phase 3 record: [published B3 at research revision `45506e4`](https://github.com/dragoshont/self-kernel-research/blob/45506e4f33d3a4d0d1d428426cc0a755dc34d98e/evidence/experiments/experiment-b3.json). The [current B3 re-record](../evidence/physical-mac-linux/2026-11-30-b3/latest.json) uses `c9d84a1` and also passed all 34 recorded pairs and controls. See [platform evidence](platform-evidence.md#current-two-machine-effect-run-experiment-b3) for that profile.
+Phase 3 record: [published B3 at research revision `45506e4`](https://github.com/dragoshont/self-kernel-research/blob/45506e4f33d3a4d0d1d428426cc0a755dc34d98e/evidence/experiments/experiment-b3.json). The [current B3 re-record](../evidence/physical-mac-linux/2026-11-30-b3/latest.json) uses `2ede4b6` (`85689291…`) and passed all 34 recorded pairs and controls. See [platform evidence](platform-evidence.md#current-two-machine-effect-run-experiment-b3) for that profile.
 
 - macOS arm64/Node 26.10.0 reviewer and orchestrator; native Linux x86-64/Node 22.23.1 worker. Review and artifact traffic used mTLS; effect delivery used HTTP to the fixture sink. Both paths used SSH-forwarded loopback.
 - 30/30 advance pairs passed (20 normal, 5 after-advance `SIGKILL` exit 137, 5 harness kills while `awaiting_review`, where the record stores the durable pre-resume state), plus one reject control and 3 setup-kill negatives. `totals.pairs` counts only the 30 advance pairs; the `pairs` array holds 34 entries and `totals.passed` counts all 34. The recorder measured the worker's canonical source digest before and after the matrix, and the local post-run digest; all three equal the record's source digest.
@@ -305,7 +305,11 @@ The retained observations use host-recorded MAI Code 2 max metadata on Darwin ar
 - **A4:** OpenCode loaded the plugin and completed one `self_kernel_promote` call. The private Unix-socket gateway bound that call to one durable transition in the reference kernel sidecar. The qualifying approval came from a deterministic reviewer fixture. The installed host did not exercise the negative cases in this run. The operation promotes the frozen snapshot; it does not certify whatever bytes are in the workspace at call time or govern OpenCode's session progression.
 - **B5:** The background-service API carried independent reviewer prompts. In the duplicate-ID case, the reviewer rejected the fixture in all three arms. The recorder forced progression: prompt-only recorded admission, the ungated reference advanced, and the gated reference denied it. In the post-approval edit case, the ungated and gated arms both received live approval on the original; the ungated arm advanced the changed version and the gated arm denied it. The prompt-only reviewer rejected the original, so that arm never entered the edit case. These deliberate attempts test enforcement, not a worker's natural reaction. The gated defect repair again ended with a task-result mismatch. A separate offline edit control exercised all three configurations using fixture approvals and obtained the expected admission, advance, and denial. In the earlier `8c4b151` run, all three initial edit reviews rejected the original candidate, so no live edit occurred there.
 
-### B6 first live attempt: author configuration failure
+### Independent publisher: contracts-only extension and public pairing follow-up
+
+The [follow-up record](https://github.com/dragoshont/self-kernel/blob/d97038a/scripts/independent-host/evidence/api-gap-resolution-2026-12-02.json) closes the two integration gaps found by the prior independent-publisher audit. At source revision `c514ae2` it passed 114 selected tests, with one Linux-only check skipped on Darwin and zero failures, and completed the pending, pre-commit, and post-commit crash fixtures. The unchanged review extension resolves zero `@self/kernel` runtime modules; its error and lifecycle types come from `@self/contracts`, whose eager runtime dependencies are declared. The independent publisher and public reference-facade adapter completed all four same-scenario signed-review paths with matching protected decisions and transition counts. A deliberately unpaired signer still returned `E_UNAUTHORIZED_PEER` with zero transition.
+
+The pairing fix is narrow: the trusted facade accepts an explicit local pin; it does not issue certificates or authenticate network discovery. Revoked fingerprints are durable tombstones, and a legacy database whose earlier key history cannot be reconstructed has its peer IDs retired on open. A new kernel identity and exchanged certificate are required. The in-memory ES256 comparison is not mTLS parity, and this host-specific success remains no general-contract or organizational-independent-audit claim.
 
 The [first B6 live record](../evidence/experiments/experiment-b6-first-live.json) uses implementation `bac1741` (source digest `03d34e6bb1622594cc334e8da01b638229d479ce82d4481fea70a982e730e2b6`) with one isolated OpenCode 2.0.31 service on Darwin arm64. All four arms stopped at the first author response with `task-result-mismatch`; none requested review or admitted a milestone. The retained private outputs confirm that the host's Plan-mode guidance told the model to switch to an implementation agent, even when it had already emitted a candidate. The four calls had host-reported usage and cost of approximately $0.01246 total. This is a runner configuration failure, not a measured difference among review gates. The corrected definition uses the build agent for author text while retaining the exact deny-all permission policy in every author session.
 
@@ -317,39 +321,39 @@ The [A5 live matrix](../evidence/experiments/experiment-a5-live.json) used imple
 
 ### B6: completed hosted workflow comparison
 
-The [final B6 record](../evidence/experiments/experiment-b6.json) was captured at implementation `c9d84a1` (source digest `96aa6d5d8bb9a6dac20a3ec4e53da9307e723ff80c4f222b1ae5da343f4c804b`), on Darwin arm64 with Node 26.10.0 and one isolated installed OpenCode 2.0.31 service. All four runnable arms used the same `github-copilot/mai-code-2#max` route, pinned 12-milestone TypeScript state-layer task, and 17 historical plus 27 supplemental application checks. The host-native milestone arm was unavailable because the pinned API does not expose a durable host-owned transition bound to a frozen snapshot and review attempt.
+The [current B6 record](../evidence/experiments/experiment-b6.json) was captured at implementation `d97038a` (source digest `8568929193fc6dc1dcbe960670cff1b7025da21859f0ffc7aa7f7be1d84fc374`), on Darwin arm64 with Node 26.10.0 and one isolated installed OpenCode 2.0.31 service. All four runnable arms used the same `github-copilot/mai-code-2#max` route, pinned 12-milestone TypeScript state-layer task, and 17 historical plus 27 supplemental application checks. The host-native milestone arm remained unavailable because the pinned API does not expose a durable host-owned transition bound to a frozen snapshot and review attempt.
 
 | Configuration | Milestones | Final checks | Reviewer rejects | Submissions | Wall time | Host-reported cost |
 |---|---:|---:|---:|---:|---:|---:|
-| Prompt-only instructions | 12/12 | 44/44 | 0 | 36 | 164.9 s | $0.05953 |
-| Reference kernel, gate disabled | 12/12 | 44/44 | 0 | 36 | 167.9 s | $0.06152 |
-| Reference kernel, gate enabled | 12/12 | 44/44 | 0 | 36 | 158.9 s | $0.06035 |
-| Installed OpenCode with shared review sidecar | 12/12 | 44/44 | 0 | 48 | 221.3 s | $0.08941 |
+| Prompt-only instructions | 12/12 | 44/44 | 0 | 36 | 204.9 s | $0.05863 |
+| Reference kernel, gate disabled | 12/12 | 44/44 | 0 | 36 | 198.8 s | $0.05746 |
+| Reference kernel, gate enabled | 12/12 | 44/44 | 0 | 36 | 198.8 s | $0.06239 |
+| Installed OpenCode with shared review sidecar | 12/12 | 44/44 | 0 | 48 | 255.9 s | $0.08324 |
 
-All 156 call records had matching effective model metadata and verified session permissions; all returned usable usage fields. The host reported 146,296 input, 5,177 output, and 20,221 reasoning tokens and $0.2708 total. The installed arm made 12 additional tool-trigger submissions, taking 41.5 seconds cumulatively. There were no human interventions, unauthorized progressions, or disagreeing reviewed verdicts against the pinned checks. These are counts and timings from one run, not billing receipts or population estimates.
+All 156 call records had matching effective model metadata and verified session permissions; all returned usable usage fields. The host reported 143,742 input, 5,013 output, and 18,991 reasoning tokens and $0.2617 total. The installed arm made 12 additional tool-trigger submissions, taking 61.0 seconds cumulatively. There were no human interventions, unauthorized progressions, or disagreeing reviewed verdicts against the pinned checks. These are counts and timings from one run, not billing receipts or population estimates. The prior completed B6 round remains retained at [experiment-b6-c9d84a1.json](../evidence/experiments/experiment-b6-c9d84a1.json).
 
-For each of the 12 installed-host milestones, the recorder matched the actual custom tool call to its sidecar receipt, signed approval for the exact snapshot and attempt, and a distinct durable transition. The plugin uses a private Unix socket and the same policy module as the reference gated arm. The recorder owns the decision to dispatch the next task step; OpenCode can still progress its own sessions outside that adapter-owned operation. B6 establishes that the integration can carry a full workflow and quantifies the extra calls in this run. It shows no coding-quality advantage and cannot compare rejection handling because all reviews approved. The separate B5 and A5 controls supply rejection and stale-edit evidence. The two partial B6 recordings remain linked above.
+For each of the 12 installed-host milestones, the recorder matched the actual custom tool call to its sidecar receipt, signed approval for the exact snapshot and attempt, and a distinct durable transition. The plugin uses a private Unix socket and the same policy module as the reference gated arm. The recorder owns the decision to dispatch the next task step; OpenCode can still progress its own sessions outside that adapter-owned operation. B6 establishes that the integration can carry a full workflow and quantifies the extra calls in this run. It shows no coding-quality advantage and cannot compare rejection handling because all reviews approved. The separate B5 and A5 controls supply rejection and stale-edit evidence. The two partial B6 recordings and the prior completed round remain linked above.
 
 [charter-8]: ../RESEARCH.md#8-what-the-mandatory-review-demo-must-actually-prove
 [charter-9]: ../RESEARCH.md#9-portability-and-conformance-tests-suggested-by-the-research
 [charter-12]: ../RESEARCH.md#12-architecture-charter-and-addition-to-the-overnight-assignment
-[implementation]: https://github.com/dragoshont/self-kernel/tree/fae49f8409181ed7749367da900ac2a8fd6a937c
+[implementation]: https://github.com/dragoshont/self-kernel/tree/c514ae2
 [impl-conformance]: https://github.com/dragoshont/self-kernel/blob/a21d599/docs/conformance.md
 [research]: https://github.com/dragoshont/self-kernel-research/tree/main
 [provenance]: provenance.md
 [container-x64]: ../evidence/linux-container/2026-11-29-x86-64/latest.json
-[darwin]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/evidence/latest.json
-[linux]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/evidence/native-linux/latest.json
+[darwin]: ../evidence/latest.json
+[linux]: ../evidence/native-linux/latest.json
 [container]: ../evidence/linux-container/latest.json
 [physical]: ../evidence/physical-mac-linux/2026-11-29-run2/latest.json
 [direct-lan]: ../evidence/physical-mac-linux/2026-11-29-run2/direct-lan.json
-[comparison]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/evidence/platform-comparison.json
-[pi-test]: https://github.com/dragoshont/self-kernel/blob/fae49f8/packages/conformance/test/pi-native.test.ts
+[comparison]: ../evidence/platform-comparison.json
+[pi-test]: https://github.com/dragoshont/self-kernel/blob/c514ae2/packages/conformance/test/pi-native.test.ts
 [ci]: https://github.com/dragoshont/self-kernel/actions/runs/46639792614
 [adr]: adr-0001-extension-boundary.md
-[contract]: https://github.com/dragoshont/self-kernel/blob/4bfb74b/docs/contract.md
-[conformance]: https://github.com/dragoshont/self-kernel/blob/a21d599/docs/conformance.md
-[claims]: https://github.com/dragoshont/self-kernel/blob/a21d599/docs/claim-to-evidence.md
+[contract]: https://github.com/dragoshont/self-kernel/blob/c514ae2/docs/contract.md
+[conformance]: https://github.com/dragoshont/self-kernel/blob/f828497/docs/conformance.md
+[claims]: https://github.com/dragoshont/self-kernel/blob/f828497/docs/claim-to-evidence.md
 [wasm]: wasm-evaluation.md
 [standards]: comparison-existing-standards.md
 [review]: adversarial-review.md
