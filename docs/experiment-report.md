@@ -339,7 +339,7 @@ For each of the 12 installed-host milestones, the recorder matched the actual cu
 [charter-12]: ../RESEARCH.md#12-architecture-charter-and-addition-to-the-overnight-assignment
 [implementation]: https://github.com/dragoshont/self-kernel/tree/c514ae2
 [impl-conformance]: https://github.com/dragoshont/self-kernel/blob/a21d599/docs/conformance.md
-[research]: https://github.com/dragoshont/self-kernel-research/tree/main
+[research]: https://github.com/dragoshont/self-kernel-research/tree/a33e9b57c0c40754786cb0433583e3764da08ddb
 [provenance]: provenance.md
 [container-x64]: ../evidence/linux-container/2026-11-29-x86-64/latest.json
 [darwin]: ../evidence/latest.json
