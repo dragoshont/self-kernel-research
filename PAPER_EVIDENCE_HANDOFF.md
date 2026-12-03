@@ -56,3 +56,9 @@ Use the local commits and exact source/record manifest named in `PHASE2_HANDOVER
 ## Related-work verification backlog
 
 Before a publication novelty/standards claim, independently verify exact current DeepSeek Harness/Cordis repository/release/license, relevant Pi/OpenCode versions and APIs, documentation-level Codex/Copilot claims, workflow substrate (Temporal/Dapr) scope, and component/capability runtime guarantees. The older standards comparison is desk research, not a fresh standards audit. Do not fill missing verification with invented features or absence assertions.
+
+## Final package disposition
+
+H1 is PARTIAL, H2's benefit criterion FAILS for this case, and H3–H5 are PARTIAL with narrower positive observations. The independent-context review accepted these narrowed conclusions after explicit adjudication, stricter retained-artifact grading, corrected descriptive statistics, private/public redaction lineage and new strong executor/import controls. All 15 publication-integrity checks passed; this is not an all-pass scientific conformance claim.
+
+The local runtime/evidence tip is `6b59b835f36288a84dbfbfcf561312fd6537d6d8`; final experiment source digest `9443270affc187aac23d5dedb10222f3da6ebd4618cfb387ff227234443877f5`. New artifacts are local, not at a public Phase 2 URL. There are 65 JSON files including the self-excluding final inventory. Full citations, baselines, reproduction steps and unsupported conclusions are in `PHASE2_HANDOVER.md` and `CLAIM_TO_EVIDENCE.md`.
