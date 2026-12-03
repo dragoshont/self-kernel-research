@@ -31,3 +31,7 @@ Workers own disjoint experimental directories. No experiment modifies either pub
 ## End-of-run accounting
 
 Final elapsed intervals, child outcomes, local inference counts and local commit references are consolidated in `PHASE2_HANDOVER.md`. Any unavailable metric remains explicitly unknown; planned ceilings are not reported as measured consumption.
+
+## Subsequent publication authorization
+
+After completion and local review, the operator explicitly requested “commit and push” and asked which Markdown file to upload to the architect. That request authorizes pushing the two sanitized Phase 2 branches, not merging them into the preserved baseline main branches, rerunning experiments, transferring the private raw archive, or submitting a paper/deck. Publication-link edits are research-document metadata only; runtime source, scored records, inventory hashes and scientific outcomes remain unchanged. Collection-time no-push statements in immutable records retain their historical meaning.

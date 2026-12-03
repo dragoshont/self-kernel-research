@@ -1,6 +1,6 @@
 # Phase 2 experimental results
 
-Date: 2026-12-03. Execution assignment: Revision 2 autonomous brief. These are local research artifacts/commits; nothing was pushed or submitted. The published original assignment remains unchanged at implementation `4f2e40a` and research `2e10a5c`.
+Date: 2026-12-03. Execution assignment: Revision 2 autonomous brief. These artifacts were collected/committed locally; the operator subsequently authorized publishing the sanitized [runtime branch](https://github.com/dragoshont/self-kernel/tree/phase2/2026-12-03-runtime) and [research branch](https://github.com/dragoshont/self-kernel-research/tree/phase2/2026-12-03-research). No main-branch merge or paper/deck submission is included. The published original assignment remains unchanged at implementation `4f2e40a` and research `2e10a5c`.
 
 ## Decision memo
 

@@ -4,11 +4,11 @@ Date: 2026-12-03. Assignment: `Self_Kernel_Phase_2_OpenCode_Execution_Prompt_202
 
 ## 1. Delivery and central conclusion
 
-The prioritized local investigative package has been executed, independently reviewed in a separate model context, corrected/adjudicated, and preserved in local experimental branches. **Scientific outcome is mixed/partial, not an all-pass portability or product result. No Phase 2 public push, submission or remote-host execution occurred.**
+The prioritized investigative package has been executed, independently reviewed in a separate model context, corrected/adjudicated, and preserved in experimental branches. **Scientific outcome is mixed/partial, not an all-pass portability or product result.** The experiment round was completed locally under the original no-push instruction. The operator subsequently authorized committing and pushing both Phase 2 branches; publication links are below. No main-branch merge, paper/deck submission, or remote-host experiment was authorized or performed.
 
 > For the tested summary-generation component, existing native hooks and direct shared implementation reuse suffice. The extra contract layer showed no incremental adoption/change advantage in this case. Real source reuse still encountered host semantic differences. A model-free useful core is feasible in the recorded reference path, but neither a globally minimal core nor complete cross-host authority/lifecycle interoperability was demonstrated.
 
-This document includes results so the receiving agent need not access GitHub or the prior conversation. Raw sanitized records/source live in the adjacent runtime worktree; public baseline links are historical context, not locations of new unpublished artifacts.
+This document includes results so the receiving architect/agent need not access GitHub or the prior conversation. **Upload this file as the primary Phase 2 handover**, not the earlier original A/B/C handover. Sanitized records/source are available in the runtime Phase 2 branch and adjacent local worktree; baseline main-branch links remain historical context.
 
 ## 2. Repositories, worktrees and exact source references
 
@@ -20,8 +20,11 @@ This document includes results so the receiving agent need not access GitHub or 
 | Original canonical runtime digest | `8568929193fc6dc1dcbe960670cff1b7025da21859f0ffc7aa7f7be1d84fc374` |
 | Phase 2 runtime worktree/branch | sibling `self-kernel-phase2`, `phase2/2026-12-03-runtime` |
 | Phase 2 research worktree/branch | sibling `self-kernel-research-phase2`, `phase2/2026-12-03-research` |
+| Phase 2 runtime on GitHub | https://github.com/dragoshont/self-kernel/tree/phase2/2026-12-03-runtime |
+| Phase 2 research on GitHub | https://github.com/dragoshont/self-kernel-research/tree/phase2/2026-12-03-research |
 | Final experimental code/review-correction payload | `6e45d9ade93860d62dbfdc30cf8ec8e3fa490954` |
-| Final local runtime/evidence tip | `6b59b835f36288a84dbfbfcf561312fd6537d6d8` |
+| Published runtime/evidence tip | `6b59b835f36288a84dbfbfcf561312fd6537d6d8` |
+| Reviewed research/results payload before publication-link update | `0a10c1cca27d26b01ae8204c12b3f1f7bab63720` |
 | Final experiment-tree source digest | `9443270affc187aac23d5dedb10222f3da6ebd4618cfb387ff227234443877f5` |
 | Scored transplant source snapshot | `b92793e`; scoped digest `1e0dc76d2cd8e673b0e7e8fe9869a4f2bb8b1779e19f8c336b73abda2708b5ea` |
 | Original core-fixture source snapshot before privacy/scope correction | `f4af536` |
@@ -125,7 +128,7 @@ Recorder now sanitizes recursively and writes exclusively. Cleanup rejects unown
 
 Global Phase 2 no-emit compilation passes after type-only staged declarations/literal narrowing. Historical source snapshots remain available; old record hashes were not edited to match new code. Placement-staged donor JS whitespace is intentionally preserved, not formatted away.
 
-The final publication gate validates data/hash/privacy/type/reproduction structure. It does **not** turn the two replay failures or partial/failed hypotheses into a green conformance suite. Original baseline hosted CI is green at its own published revision; no Phase 2 hosted CI was triggered because nothing was pushed.
+The final publication gate validates data/hash/privacy/type/reproduction structure. It does **not** turn the two replay failures or partial/failed hypotheses into a green conformance suite. Original baseline hosted CI is green at its own published revision. At the scientific collection cutoff no Phase 2 branch CI had run; any CI triggered by the later authorized push is a separate publication check, with current status available in repository Actions. It does not replace the scoped local Phase 2 evidence.
 
 ## 9. Resources, permissions and stops
 
@@ -135,9 +138,9 @@ The corrected autonomous prompt superseded the earlier PLAN_ONLY file. Missing e
 
 Operator clarified existing GitHub Copilot subscription/available credits and explicitly authorized proceeding with GHC. Two GHC-backed worker/review contexts and one explicitly requested local Qwen helper context were used, plus the operator-selected coordinator. Actual effective worker models/tokens/credit amounts were not exposed; unknown is not zero. Catalog USD prices are not invoices. Test-process zero hosted inference is separate from model-assisted construction/review.
 
-No new subscription/provider purchase, billing change, paid-overage enablement, remote access, public push, network/firewall/production modification or private-artifact transfer occurred. No B6/full original suite/broad platform matrix was repeated. The one targeted Darwin regression run had 114 passes/one Linux-only skip/no failures. Execution finished well inside the six-hour maximum planning boundary; final manifest records the file-creation-to-finalization wall interval, not active developer time.
+During experimental collection, no new subscription/provider purchase, billing change, paid-overage enablement, remote access, public push, network/firewall/production modification or private-artifact transfer occurred. The later operator request authorized publishing the sanitized Phase 2 branches only; historical records' no-push fields retain their original collection-time meaning. No B6/full original suite/broad platform matrix was repeated. The one targeted Darwin regression run had 114 passes/one Linux-only skip/no failures. Execution finished well inside the six-hour maximum planning boundary; final manifest records the file-creation-to-finalization wall interval, not active developer time.
 
-Installed compaction stopped after two bounded attempts: parser defect, then HTTP400; no installed receipt claimed, no hook-absence conclusion. P1 loop/routing expansions, P2 quality, remote cleanup and external runtime campaigns remained deferred/not run. Public push or paper/deck submission still requires a separate instruction.
+Installed compaction stopped after two bounded attempts: parser defect, then HTTP400; no installed receipt claimed, no hook-absence conclusion. P1 loop/routing expansions, P2 quality, remote cleanup and external runtime campaigns remained deferred/not run. The operator's subsequent publication authorization does not authorize a main-branch merge, additional experiments, or paper/deck submission.
 
 ## 10. Artifacts and safe reproduction
 
@@ -181,8 +184,19 @@ Final runtime/evidence commit: **`6b59b835f36288a84dbfbfcf561312fd6537d6d8`**. C
 - Inventory: **64 record hashes** plus the manifest itself (**65 JSON files**). The inventory excludes its own bytes to avoid self-reference. Inventoried records total 29,045,497 bytes before adding the manifest.
 - Publication integrity: **15 checks passed, zero failed**; this does not change scientific H1–H5 statuses.
 - Protocol-file creation `2026-12-03T14:22:51.784Z` to manifest finalization `2026-12-03T15:36:12.199Z` is about 73 minutes, not active developer time or total preceding read-only preflight time.
-- Original hosted CI remains `46953768677` on the published baseline; no new hosted CI or public push is claimed.
+- Original hosted CI remains `46953768677` on the published baseline; later branch CI and push status must be distinguished from the experiment collection cutoff.
 
 Two privacy/import records reference recorder hash `744cdde1f17e4c6cdb6ee59c09e1001e2a23e5ec7f0cec706e6e364a4900add6`, before a provenance-comment correction. Exact historical reconstruction is documented in `ADVERSARIAL_REVIEW.md`; do not relabel it as current source. Source code changes after scoring are otherwise pinned above and in the final manifest.
 
-The final local research tip is recorded by `git log -1` and the delivery message; this file is part of that commit and cannot contain its own self-referential commit hash. Both experimental branches are local and recoverable. The next agent should read this handover and the claim/adjudication records, not repeat the experiments by default.
+The final research tip is recorded by `git log -1`, the GitHub Phase 2 branch and the delivery message; this file is part of that commit and cannot contain its own self-referential commit hash. Both experimental branches are recoverable locally and on the authorized GitHub remotes. The next agent should read this handover and the claim/adjudication records, not repeat the experiments by default.
+
+## Architect upload and supporting links
+
+Upload **`PHASE2_HANDOVER.md`** first: it contains the conclusions, failures, scope, provenance, resource notes and reproduction instructions without requiring GitHub access. If more attachments are useful, add `PHASE2_EXPERIMENT_RESULTS.md` and `REUSE_COST_COMPARISON.md`. The architect does not need the private raw archive; do not upload it.
+
+- [Research/results branch](https://github.com/dragoshont/self-kernel-research/tree/phase2/2026-12-03-research)
+- [Pinned runtime/source](https://github.com/dragoshont/self-kernel/tree/6b59b835f36288a84dbfbfcf561312fd6537d6d8/experiments/phase2)
+- [Pinned sanitized evidence](https://github.com/dragoshont/self-kernel/tree/6b59b835f36288a84dbfbfcf561312fd6537d6d8/evidence/phase2/2026-12-03)
+- [Artifact inventory](https://github.com/dragoshont/self-kernel/blob/6b59b835f36288a84dbfbfcf561312fd6537d6d8/evidence/phase2/2026-12-03/artifact-manifest-01.json)
+
+Suggested receiving instruction: “Evaluate the Phase 2 findings and what they justify architecturally. Preserve H1 PARTIAL, H2 FAIL for the tested case, and H3–H5 PARTIAL; do not interpret artifact-integrity success as every hypothesis passing. Recommend the next useful scope rather than repeating completed experiments or assuming a new kernel must win.”
